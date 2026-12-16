@@ -87,6 +87,38 @@ main{padding:12px 14px}
 .rmb.arm{background:var(--urgent);color:#fff}
 #catedit{display:flex;gap:8px;margin-top:10px}
 #catedit input{flex:1;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mi{flex:1;min-width:0}.mi b{display:block}.mi small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.sbtn{font-size:13px;font-weight:700;padding:8px 12px;border-radius:10px;background:var(--bg);color:var(--ink)}
+.sbtn.red{color:var(--urgent)}.sbtn.arm{background:var(--urgent);color:#fff}
+.perms{display:grid;gap:6px;margin-top:10px}
+.pchk{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--bg);border-radius:10px;font-weight:600;font-size:14px}
+.pchk input{width:20px;height:20px;accent-color:var(--brand2);flex:0 0 auto}
+.rs{margin-top:10px}
+.linkbox{display:flex;gap:8px;margin-top:12px}
+.linkbox input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px}
+.inv{display:flex;align-items:center;gap:8px;font-size:13px;padding:9px 0;border-top:1px solid var(--line);color:var(--muted)}
+.inv{flex-wrap:wrap}.inv span{flex:1;min-width:60%}
+.shr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.shr .sbtn{padding:11px 8px;text-align:center;text-decoration:none;display:block}
+.shr .full{grid-column:1/-1;background:var(--brand);color:#fff}
+.ok{color:var(--done);font-weight:700}.bad{color:var(--urgent);font-weight:700}
+.hright{display:flex;align-items:center;gap:8px}
+.hbtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.hbtn svg{width:22px;height:22px}
+#sheet .box{max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hrow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hrow:last-child{border-bottom:0}
+.ht{font-weight:800;font-size:15px;min-width:46px}
+.hb{flex:1;min-width:0;font-size:14px}
+.hb .hl{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.hb .hi{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.hb .hi b{font-weight:800;white-space:nowrap}
+.hb small{color:var(--muted);display:block;margin-top:4px}
+.pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
+.pill.open{background:var(--open)}.pill.prep{background:var(--prep)}.pill.way{background:var(--way)}.pill.done{background:var(--done)}
+.msel{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;margin-bottom:10px}
 .tip{font-size:13px;color:var(--muted);margin:-4px 0 8px}
 .tile:active{transform:scale(.96)}
 .tile.custom{border-style:dashed;color:var(--tintInk);justify-content:center;font-weight:700}
@@ -163,7 +195,7 @@ header{background:#16271f}
 <div class="wrapall">
   <header>
     <div class="brand"><b>Replen</b><small id="sub">Prototype</small></div>
-    <button id="who" data-act="sheet"></button>
+    <div class="hright"><button id="hist" class="hbtn" data-act="hist" aria-label="Replen history" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button><button id="who" data-act="sheet"></button></div>
   </header>
   <main id="main"></main>
 </div>
@@ -172,14 +204,19 @@ header{background:#16271f}
 <div id="toast"></div>
 
 <script>
-const KEY='replen-proto-v3';
+const KEY='replen-proto-v4';
+const PERMS=[['viewStats','View Manager tab'],['viewHistory','View replen history'],['manageItems','Add & remove items'],['editReplen','Edit replens'],['deleteReplen','Delete replens'],['manageUsers','Add & remove users'],['invite','Send invite links']];
+const ROLE={main:'Admin',manager:'Manager',staff:'Staff'};
+const RANKR={main:3,manager:2,staff:1};
+const allP=v=>Object.fromEntries(PERMS.map(p=>[p[0],v]));
 const LOCS=['Shop Floor','Packing Area','Lower Ground','Café','Other'];
 const UNITS=['units','small bag','large bag'];
 const UL={'units':'Units','small bag':'Small bag','large bag':'Large bag'};
 const ST={open:'Open',prep:'Preparing',way:'On the way',done:'Done'};
 const RANK={open:0,prep:1,way:2,done:3};
 const $=s=>document.querySelector(s);
-let S, delArm=null, delTimer=null, editCat=false, catArm=null;
+let S, delArm=null, delTimer=null, editCat=false, catArm=null, teamArm=null, lastInvite=null, activeJoin=null;
+const EXP=[[3600000,'1 hour'],[86400000,'24 hours'],[604800000,'7 days']];
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -189,9 +226,36 @@ function initials(n){return n.split(/[\s\-–()]+/).filter(Boolean).slice(0,2).m
 function colorOf(n){const c=S.catalogue.find(c=>c.name===n);return c?c.color:'#d9d3c7'}
 function txtOn(hex){const h=hex.replace('#','');const r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return (r*299+g*587+b*114)/1000<140?'#fff':'#1d1d1b'}
 function shade(hex,a){const h=hex.replace('#','');const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return '#'+[0,2,4].map(i=>f(parseInt(h.substr(i,2),16)).toString(16).padStart(2,'0')).join('')}
-function art(kind,c,name){
+const AMAP=[
+  [/pin/i,n=>/dove/i.test(n)?['pindove','#7fa7c9']:/bear/i.test(n)?['pinbear','#f3e1c4']:['pinbrunch','#f2c14e']],
+  [/sticker/i,['stickers','#d9cfbd']],
+  [/key ?chain|bag charm|flat white|coffee/i,['flatwhite','#b9824f']],
+  [/extra large bag/i,['bagxl','#1f3a2e']],[/large bag/i,['bagl','#1f3a2e']],[/medium bag/i,['bagm','#1f3a2e']],[/small bag/i,['bags','#1f3a2e']],[/bag/i,['bag','#1f3a2e']],
+  [/gelato|ice cream/i,['gelato','#ef7a92']],
+  [/egg.*toast|avocado on toast/i,['eggtoast','#f0c98a']],
+  [/french toast/i,['frenchtoast','#d99a4e']],
+  [/granola/i,['granola','#bcd6e6']],
+  [/shakshuka/i,['shakshuka','#d4432b']],
+  [/chocolate cake/i,['chococake','#4a2a1a']],
+  [/cake/i,['cake','#f08aa0']],
+  [/croissant/i,['croissant','#e2b065']],[/avocado/i,['avocado','#5f8f4a']],
+  [/turtle/i,['turtle','#6fa36b']],[/lemon/i,['lemon','#f6d23a']],
+  [/dove/i,['dove','#c9d3df']],[/blossom bunny/i,['bunny','#efb8c6']],[/bunny/i,['bunny','#d9c6a8']],
+  [/peach.*bear|bear.*peach/i,['bear','#f2a98a']],[/bear/i,['bear','#a9774b']],
+  [/lion/i,['lion','#e3b25a']],[/elephant/i,['elephant','#aab2bd']],[/tissue/i,['tissue','#d8d0bf']]
+];
+function artFor(n){for(const [re,v] of AMAP)if(re.test(n))return typeof v==='function'?v(n):v;return null}
+function artBody(kind,c,name){
   const d=shade(c,-.35),l=shade(c,.5),k='#2b2622';
-  const eyes=(y,a,b)=>`<circle cx="${a}" cy="${y}" r="3.2" fill="${k}"/><circle cx="${b}" cy="${y}" r="3.2" fill="${k}"/>`;
+  const eyes=(y,a,b,r)=>`<circle cx="${a}" cy="${y}" r="${r||3.2}" fill="${k}"/><circle cx="${b}" cy="${y}" r="${r||3.2}" fill="${k}"/>`;
+  const smile=(x,y,w)=>`<path d="M${x-w} ${y} Q${x} ${y+w*.8} ${x+w} ${y}" stroke="${k}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const cheeks=(y,a,b)=>`<circle cx="${a}" cy="${y}" r="3.5" fill="#f29a9a" opacity=".55"/><circle cx="${b}" cy="${y}" r="3.5" fill="#f29a9a" opacity=".55"/>`;
+  const pin=inner=>`<path d="M50 12 L50 22" stroke="#9aa1a8" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="54" r="36" fill="#c9ced4"/><circle cx="50" cy="54" r="31" fill="${c}"/><g transform="translate(26 30) scale(.48)">${inner}</g><path d="M27 40 Q35 27 50 25" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(kind==='pindove')return pin(artBody('dove','#eef2f7'));
+  if(kind==='pinbear')return pin(artBody('bear','#f2a98a'));
+  if(kind==='pinbrunch')return pin(`<path d="M18 50 Q16 20 50 20 Q86 18 82 52 Q86 84 50 82 Q14 84 18 50Z" fill="#fff"/><circle cx="50" cy="50" r="17" fill="#f6b21b"/>${eyes(48,43,57,3)}${smile(50,55,5)}`);
+  const bagAt=(sc,lab)=>`<g transform="translate(${50-50*sc} ${52-50*sc}) scale(${sc})"><path d="M36 34 Q36 13 50 13 Q64 13 64 34" stroke="${shade(c,.35)}" stroke-width="5" fill="none"/><rect x="20" y="32" width="60" height="58" rx="6" fill="${c}"/><rect x="20" y="32" width="60" height="10" rx="4" fill="${shade(c,.15)}"/>${lab?`<text x="50" y="76" text-anchor="middle" font-size="${lab.length>1?22:26}" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">${lab}</text>`:''}</g>`;
+  const cake=(base,top)=>`<rect x="18" y="46" width="64" height="40" rx="10" fill="${base}"/><rect x="18" y="68" width="64" height="5" fill="${shade(base,-.18)}"/><path d="M18 56 Q18 40 50 40 Q82 40 82 56 Q76 63 70 56 Q64 65 58 56 Q52 65 46 56 Q40 65 34 56 Q28 63 18 56Z" fill="${c}"/>${top}${eyes(78,40,60)}${smile(50,82,3.5)}`;
   const A={
     bear:`<circle cx="28" cy="28" r="13" fill="${c}"/><circle cx="72" cy="28" r="13" fill="${c}"/><circle cx="28" cy="28" r="6" fill="${d}"/><circle cx="72" cy="28" r="6" fill="${d}"/><circle cx="50" cy="56" r="32" fill="${c}"/><ellipse cx="50" cy="67" rx="13" ry="10" fill="${l}"/>${eyes(50,39,61)}<ellipse cx="50" cy="62" rx="4.5" ry="3.2" fill="${k}"/>`,
     bunny:`<ellipse cx="37" cy="27" rx="9" ry="24" fill="${c}"/><ellipse cx="63" cy="27" rx="9" ry="24" fill="${c}"/><ellipse cx="37" cy="29" rx="4" ry="16" fill="#f3c6cf"/><ellipse cx="63" cy="29" rx="4" ry="16" fill="#f3c6cf"/><circle cx="50" cy="64" r="28" fill="${c}"/>${eyes(60,40,60)}<ellipse cx="50" cy="69" rx="3.5" ry="2.6" fill="#d98a98"/>`,
@@ -200,38 +264,86 @@ function art(kind,c,name){
     lion:`<circle cx="50" cy="52" r="38" fill="${d}"/><circle cx="31" cy="33" r="8" fill="${c}"/><circle cx="69" cy="33" r="8" fill="${c}"/><circle cx="50" cy="55" r="26" fill="${c}"/><ellipse cx="50" cy="65" rx="11" ry="8" fill="${l}"/>${eyes(51,41,59)}<ellipse cx="50" cy="61" rx="4" ry="3" fill="${k}"/>`,
     croissant:`<path d="M10 66 Q18 28 50 26 Q82 28 90 66 Q80 58 73 67 Q63 50 50 50 Q37 50 27 67 Q20 58 10 66Z" fill="${c}"/><path d="M33 32 Q39 44 36 56 M67 32 Q61 44 64 56" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/>${eyes(40,44,56)}<path d="M46 45 Q50 48 54 45" stroke="${k}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
     elephant:`<ellipse cx="22" cy="48" rx="18" ry="22" fill="${d}"/><ellipse cx="78" cy="48" rx="18" ry="22" fill="${d}"/><circle cx="50" cy="46" r="26" fill="${c}"/><path d="M44 60 Q43 86 56 88 Q63 88 61 82 Q55 80 56 60Z" fill="${c}"/>${eyes(42,40,60)}`,
-    bag:`<path d="M36 34 Q36 13 50 13 Q64 13 64 34" stroke="${shade(c,.35)}" stroke-width="5" fill="none"/><rect x="20" y="32" width="60" height="58" rx="6" fill="${c}"/><rect x="20" y="32" width="60" height="10" rx="4" fill="${shade(c,.15)}"/>`,
-    tissue:`<path d="M16 70 L50 84 L84 70 L50 56Z" fill="${d}"/><path d="M20 58 L50 71 L80 58 L50 45Z" fill="${shade(c,-.15)}"/><path d="M24 46 L50 58 L76 46 L50 33Z" fill="#fff" stroke="${d}"/>`
+    tissue:`<path d="M16 70 L50 84 L84 70 L50 56Z" fill="${d}"/><path d="M20 58 L50 71 L80 58 L50 45Z" fill="${shade(c,-.15)}"/><path d="M24 46 L50 58 L76 46 L50 33Z" fill="#fff" stroke="${d}"/>`,
+    bag:bagAt(1,''),bagxl:bagAt(1,'XL'),bagl:bagAt(.86,'L'),bagm:bagAt(.72,'M'),bags:bagAt(.6,'S'),
+    gelato:`<path d="M30 56 L70 56 L63 90 L37 90Z" fill="#f6e7cf"/><path d="M33 66 L67 66 M35 78 L65 78" stroke="#e2c9a3" stroke-width="3"/><path d="M27 52 Q29 62 34 55 Q38 64 43 56 Q48 65 53 57 Q58 64 62 55 Q67 62 73 52 Z" fill="${c}"/><circle cx="50" cy="44" r="23" fill="${c}"/><circle cx="55" cy="18" r="6.5" fill="#b5122e"/><path d="M56 12 Q60 4 67 5" stroke="#3d6b35" stroke-width="2.5" fill="none" stroke-linecap="round"/>${eyes(42,42,58,2.8)}${smile(50,48,4)}${cheeks(48,36,64)}`,
+    eggtoast:`<path d="M16 36 Q14 14 36 16 Q50 6 64 16 Q86 14 84 36 L82 88 L18 88Z" fill="#c4823f"/><path d="M23 38 Q22 22 38 23 Q50 15 62 23 Q78 22 77 38 L75 82 L25 82Z" fill="${c}"/><path d="M27 66 Q30 54 44 58 Q56 52 66 60 Q76 62 72 74 Q60 80 44 79 Q28 79 27 66Z" fill="#9cc56a"/><circle cx="40" cy="68" r="2" fill="#6f9a45"/><circle cx="58" cy="72" r="2" fill="#6f9a45"/><path d="M32 44 Q32 30 48 31 Q66 28 68 42 Q72 56 52 56 Q30 58 32 44Z" fill="#fff"/><circle cx="50" cy="43" r="9" fill="#f6b21b"/>${eyes(42,46,54,1.8)}${smile(50,46,2.5)}`,
+    frenchtoast:`<g transform="rotate(-8 50 50)"><rect x="16" y="20" width="56" height="50" rx="12" fill="${d}"/><rect x="20" y="24" width="48" height="42" rx="9" fill="${c}"/></g><rect x="28" y="38" width="56" height="50" rx="12" fill="${d}"/><rect x="32" y="42" width="48" height="42" rx="9" fill="${l}"/><rect x="47" y="33" width="16" height="12" rx="3" fill="#fbe7a1"/><path d="M38 46 Q42 54 40 60 M74 46 Q77 56 75 64" stroke="#8a4b16" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>${eyes(64,48,64)}${smile(56,70,4)}`,
+    granola:`<ellipse cx="50" cy="50" rx="37" ry="10" fill="#fffaf0"/><circle cx="33" cy="47" r="4" fill="#b07a43"/><circle cx="44" cy="44" r="3.5" fill="#c58d52"/><circle cx="54" cy="49" r="3" fill="#8c5a2b"/><circle cx="68" cy="49" r="3.5" fill="#b07a43"/><path d="M58 43 Q68 34 78 45 Q68 48 58 43Z" fill="#f4a261"/><path d="M36 40 Q45 31 54 40 Q45 43 36 40Z" fill="#f6b27a"/><path d="M13 50 L87 50 Q85 86 50 88 Q15 86 13 50Z" fill="${c}"/><path d="M13 50 L87 50" stroke="${d}" stroke-width="2"/>${eyes(66,40,60)}${smile(50,73,4)}${cheeks(72,32,68)}`,
+    shakshuka:`<rect x="70" y="50" width="28" height="8" rx="4" fill="#2b2b2b"/><circle cx="44" cy="54" r="34" fill="#333"/><circle cx="44" cy="54" r="28" fill="${c}"/><path d="M22 46 Q26 34 36 38 Q44 34 44 46 Q46 56 34 56 Q22 56 22 46Z" fill="#fff"/><circle cx="34" cy="46" r="6" fill="#f6b21b"/><path d="M44 64 Q48 52 58 56 Q68 54 66 66 Q66 76 54 74 Q42 76 44 64Z" fill="#fff"/><circle cx="55" cy="65" r="6" fill="#f6b21b"/><circle cx="52" cy="40" r="2" fill="#3d8b3d"/><circle cx="28" cy="66" r="2" fill="#3d8b3d"/><circle cx="62" cy="47" r="1.8" fill="#3d8b3d"/><circle cx="40" cy="74" r="1.8" fill="#3d8b3d"/>`,
+    flatwhite:`<circle cx="20" cy="16" r="9" fill="none" stroke="#9aa1a8" stroke-width="3"/><path d="M26 22 L38 38" stroke="#9aa1a8" stroke-width="3"/><path d="M26 40 L74 40 L68 86 Q50 92 32 86Z" fill="#fff" stroke="#d8d0bf" stroke-width="1.5"/><path d="M29 60 L71 60 L69.5 73 L30.5 73Z" fill="${c}"/><ellipse cx="50" cy="40" rx="24" ry="7" fill="#c8915c"/><path d="M50 44 Q42 38 46 36 Q50 35 50 39 Q50 35 54 36 Q58 38 50 44Z" fill="#fff"/>${eyes(51,42,58)}${smile(50,55,3.5)}`,
+    stickers:`<rect x="18" y="12" width="64" height="78" rx="6" fill="#fff" stroke="${d}" stroke-width="2"/><circle cx="36" cy="32" r="11" fill="#f2a98a"/><circle cx="64" cy="32" r="11" fill="#9cc56a"/><circle cx="36" cy="60" r="11" fill="#ef7a92"/><path d="M64 49 L67 56 L75 57 L69 62 L71 70 L64 66 L57 70 L59 62 L53 57 L61 56Z" fill="#f6c343"/><path d="M82 72 L82 90 L64 90Z" fill="${l}"/><path d="M64 90 Q70 76 82 72 Z" fill="#efe9dc" stroke="${d}" stroke-width="1.5"/>${eyes(31,32,40,1.6)}${eyes(31,60,68,1.6)}`,
+    cake:cake('#f6dcc0',`<circle cx="50" cy="32" r="8" fill="#c2132f"/><path d="M51 24 Q55 14 63 14" stroke="#3d6b35" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+    chococake:cake('#a8724f',`<path d="M38 38 Q50 28 62 38" stroke="#f5e6d3" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="48" r="1.8" fill="#f2c14e"/><circle cx="58" cy="46" r="1.8" fill="#ef7a92"/><circle cx="70" cy="50" r="1.8" fill="#9cc56a"/><circle cx="30" cy="50" r="1.8" fill="#fff"/>`),
+    turtle:`<ellipse cx="26" cy="80" rx="8" ry="6" fill="${l}"/><ellipse cx="62" cy="80" rx="8" ry="6" fill="${l}"/><circle cx="80" cy="56" r="13" fill="${l}"/><path d="M10 72 Q12 30 44 28 Q76 30 78 72Z" fill="${c}"/><path d="M10 72 L78 72" stroke="${d}" stroke-width="4" stroke-linecap="round"/><path d="M44 36 L56 46 L52 62 L36 62 L32 46Z" fill="${d}" opacity=".45"/><path d="M20 54 L30 47 M68 54 L58 47" stroke="${d}" stroke-width="3" opacity=".45" stroke-linecap="round"/><circle cx="84" cy="53" r="2.8" fill="${k}"/><path d="M81 61 Q85 64 89 60" stroke="${k}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    lemon:`<path d="M56 24 Q62 8 78 10 Q72 24 56 24Z" fill="#6aa84f"/><path d="M10 54 Q12 44 20 42 Q30 22 52 22 Q76 22 84 42 Q92 46 90 56 Q88 64 80 66 Q70 84 48 82 Q26 82 18 66 Q10 64 10 54Z" fill="${c}"/>${eyes(52,40,60)}${smile(50,60,5)}${cheeks(60,31,69)}`
   };
-  const body=A[kind]||`<rect x="12" y="12" width="76" height="76" rx="18" fill="${c}"/><text x="50" y="60" text-anchor="middle" font-size="28" font-weight="800" fill="${txtOn(c)}" font-family="system-ui,sans-serif">${esc(initials(name))}</text>`;
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  return A[kind]||`<rect x="12" y="12" width="76" height="76" rx="18" fill="${c}"/><text x="50" y="60" text-anchor="middle" font-size="28" font-weight="800" fill="${txtOn(c)}" font-family="system-ui,sans-serif">${esc(initials(name||'?'))}</text>`;
 }
-function icon(n,size){const c=S.catalogue.find(x=>x.name===n);const col=c?c.color:'#d9d3c7';const inner=c&&c.photo?`<img src="${c.photo}" alt="">`:art(c?c.art:'',col,n);return `<span class="ic ${size||''}" style="background:${shade(col,.8)}">${inner}</span>`}
+function art(kind,c,name){return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${artBody(kind,c,name)}</svg>`}
+function icon(n,size){const c=S.catalogue.find(x=>x.name===n);const sp=artFor(n);const col=sp?sp[1]:(c?c.color:'#d9d3c7');const inner=c&&c.photo?`<img src="${c.photo}" alt="">`:art(sp?sp[0]:(c&&c.art)||'',col,n);return `<span class="ic ${size||''}" style="background:${shade(col,.8)}">${inner}</span>`}
 function ago(t){const s=Math.floor((Date.now()-t)/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+' min ago';const h=Math.floor(m/60);return h+'h '+(m%60)+'m ago'}
 function dur(ms){const m=Math.max(1,Math.round(ms/60000));return m<60?m+' min':Math.floor(m/60)+'h '+(m%60)+'m'}
 function qtyText(l){return l.unit==='units'?l.qty+' unit'+(l.qty==1?'':'s'):l.qty+' × '+l.unit}
-function me(){return S.users.find(u=>u.name===S.me)||S.users[0]}
-function isMgr(){return me().role==='manager'}
+function me(){return S.users.find(u=>u.id===S.me)||S.users[0]}
+function can(p,u){u=u||me();return u.role==='main'||!!(u.perms&&u.perms[p])}
+function showTeam(){return can('manageUsers')||can('invite')}
+function rolesICanAssign(){return me().role==='main'?['manager','staff']:['staff']}
+function canManage(t){const u=me();if(t.id===u.id||t.role==='main')return false;if(u.role==='main')return true;return can('manageUsers')&&RANKR[t.role]<RANKR[u.role]}
+function grantable(){return PERMS.filter(([k])=>can(k))}
+function roleLabel(u){return u.role==='staff'?'Staff'+(u.area?' · '+u.area:''):ROLE[u.role]}
+function avc(u){return u.role==='main'?'#c9a7e8':u.role==='manager'?'#e3b25a':'#9cc58a'}
+function D(){return S.editing?S.editDraft:S.draft}
+function isToday(t){return new Date(t).toDateString()===new Date().toDateString()}
+function hm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function ymOf(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function dayStart(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function allReplens(){return [...Object.values(S.archive||{}).flat(),...S.requests]}
+function rollover(){
+  if(!S.archive)S.archive={};
+  const t0=dayStart(Date.now());let n=0;
+  S.requests=S.requests.filter(r=>{if(r.status==='done'&&r.at<t0){const k=ymOf(r.at);(S.archive[k]=S.archive[k]||[]).push(r);n++;return false}return true});
+  if(n){S.lastRollover=Date.now();save()}
+  return n;
+}
+function scheduleMidnight(){const m=new Date();m.setHours(24,0,1,0);setTimeout(()=>{if(rollover())render();scheduleMidnight()},m-Date.now())}
+function ymLabel(ym){const [y,m]=ym.split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
 function find(id){return S.requests.find(r=>r.id===id)}
 function toast(msg,err){const t=$('#toast');t.textContent=msg;t.className='show'+(err?' err':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='',2600)}
 
 function seed(){
   const now=Date.now(),m=60000;
-  const cat=[['Peach Bear','#f2a98a','bear'],['Cooey Dove','#c9d3df','dove'],['Bashful Bunny (Medium)','#d9c6a8','bunny'],['Bashful Bunny (Small)','#e6d6bd','bunny'],['Amuseable Avocado','#5f8f4a','avocado'],['Bartholomew Bear','#a9774b','bear'],['Fuddlewuddle Lion','#e3b25a','lion'],['Amuseable Croissant','#e2b065','croissant'],['Blossom Bunny','#efb8c6','bunny'],['Smudge Elephant','#aab2bd','elephant'],['Gift Bags (Large)','#1f3a2e','bag'],['Tissue Paper','#d8d0bf','tissue']];
+  const NAMES=['Bashful Bunny (Medium)','Amuseable Avocado','Amuseable Croissant','Blossom Bunny','Extra Large Bags','Large Bags','Medium Bags','Amuseables Cherry Gelato','Amuseables Egg and Avocado on Toast','Amuseables French Toast','Amuseables Peach Granola','Amuseables Shakshuka','Bartholomew Bear Peach','Cooey Dove','Amuseables Flat White Key Chain Bag Charm','Brunch Exclusives Stickers','Brunch Pins','Cooey Dove Pins','Bartholomew Bear Peach Pins','Amuseables Cheryl Cherry Cake','Amuseables Glacy Chocolate Cake','Timmy Turtle','Amuseables Lemon'];
+  const cat=NAMES.map(n=>{const a=artFor(n)||['','#d9d3c7'];return [n,a[1],a[0]]});
   const mk=(no,loc,items,by,at,status,claimedBy,urgent,note,t)=>({id:'r'+no,no,loc,items:items.map(([name,qty,unit])=>({name,qty,unit})),by,at:now-at*m,status,updatedBy:claimedBy||null,urgent:!!urgent,note:note||'',times:Object.fromEntries(Object.entries(t||{}).map(([k,v])=>[k,now-v*m]))});
+  function past(){
+    const out=[],names=cat.map(c=>c[0]),locs=['Shop Floor','Packing Area','Lower Ground','Café'],U=['units','small bag','large bag'];
+    const pick=a=>a[Math.floor(Math.random()*a.length)];let n=1;
+    for(let day=20;day>=1;day--){
+      const k=2+Math.floor(Math.random()*3);
+      for(let j=0;j<k;j++){
+        const d0=new Date();d0.setHours(9,30,0,0);const at=d0.getTime()-day*86400000+j*8100000+Math.floor(Math.random()*1800000);
+        const items=[];const c=1+Math.floor(Math.random()*2);for(let q=0;q<c;q++){const u=pick(U);items.push({name:pick(names),qty:u==='units'?5*(1+Math.floor(Math.random()*4)):1,unit:u})}
+        out.push({id:'r'+n,no:n,loc:pick(locs),items,by:pick(['Priya','Tom','Sam']),at,status:'done',updatedBy:pick(['K','Jess']),urgent:Math.random()<.2,note:'',times:{prep:at+300000,way:at+720000,done:at+1200000+Math.floor(Math.random()*900000)}});
+        n++;
+      }
+    }
+    return out;
+  }
   return {
-    me:'K',view:'board',filter:'active',seq:105,
-    users:[{name:'Sam',role:'manager',area:'Floor manager'},{name:'K',role:'staff',area:'Replen'},{name:'Jess',role:'staff',area:'Replen'},{name:'Priya',role:'staff',area:'Shop Floor'},{name:'Tom',role:'staff',area:'Packing Area'}],
+    me:'u3',view:'board',filter:'active',seq:105,invites:[],editing:null,editDraft:null,
+    users:[{id:'u1',name:'Sarah',role:'main',area:'',perms:allP(true)},{id:'u2',name:'Sam',role:'manager',area:'',perms:allP(true)},{id:'u3',name:'K',role:'staff',area:'Replen',perms:allP(false)},{id:'u4',name:'Jess',role:'staff',area:'Replen',perms:allP(false)},{id:'u5',name:'Priya',role:'staff',area:'Shop Floor',perms:allP(false)},{id:'u6',name:'Tom',role:'staff',area:'Packing Area',perms:allP(false)}],
     catalogue:cat.map((c,i)=>({id:'c'+i,name:c[0],color:c[1],art:c[2]})),
     draft:{loc:'',items:[],urgent:false,note:''},
     requests:[
-      mk(104,'Shop Floor',[['Peach Bear',1,'large bag']],'Priya',4,'open',null,true,'Display nearly empty'),
-      mk(103,'Packing Area',[['Cooey Dove',20,'units'],['Bashful Bunny (Small)',1,'small bag']],'Tom',11,'prep','K',false,'',{prep:6}),
+      ...past(),
+      mk(104,'Shop Floor',[['Bartholomew Bear Peach',1,'large bag']],'Priya',4,'open',null,true,'Display nearly empty'),
+      mk(103,'Packing Area',[['Cooey Dove',20,'units'],['Amuseables Lemon',1,'small bag']],'Tom',11,'prep','K',false,'',{prep:6}),
       mk(102,'Lower Ground',[['Amuseable Avocado',2,'small bag']],'Priya',25,'way','Jess',false,'',{prep:19,way:3}),
-      mk(101,'Shop Floor',[['Bartholomew Bear',1,'large bag'],['Blossom Bunny',12,'units']],'Priya',70,'done','K',false,'',{prep:66,way:58,done:52}),
-      mk(100,'Packing Area',[['Gift Bags (Large)',1,'large bag'],['Tissue Paper',1,'small bag']],'Tom',95,'done','Jess',true,'',{prep:93,way:88,done:85}),
+      mk(101,'Shop Floor',[['Amuseables Cherry Gelato',1,'large bag'],['Blossom Bunny',12,'units']],'Priya',70,'done','K',false,'',{prep:66,way:58,done:52}),
+      mk(100,'Packing Area',[['Large Bags',50,'units'],['Medium Bags',50,'units']],'Tom',95,'done','Jess',true,'',{prep:93,way:88,done:85}),
       mk(99,'Café',[['Amuseable Croissant',15,'units']],'Sam',140,'done','K',false,'For café counter display',{prep:130,way:122,done:118}),
-      mk(98,'Shop Floor',[['Peach Bear',1,'large bag'],['Fuddlewuddle Lion',1,'small bag']],'Priya',180,'done','Jess',false,'',{prep:175,way:168,done:160})
+      mk(98,'Shop Floor',[['Bartholomew Bear Peach Pins',10,'units'],['Timmy Turtle',1,'small bag']],'Priya',180,'done','Jess',false,'',{prep:175,way:168,done:160})
     ]
   };
 }
@@ -239,16 +351,18 @@ function seed(){
 /* ---------- RENDER ---------- */
 function render(){
   const u=me();
-  $('#who').innerHTML=`<span class="av" style="background:${u.role==='manager'?'#e3b25a':'#9cc58a'}">${esc(initials(u.name))}</span><span><b>${esc(u.name)}</b><small>${u.role==='manager'?'Manager':'Staff · '+esc(u.area)}</small></span><span class="chev">▾</span>`;
+  $('#who').innerHTML=`<span class="av" style="background:${avc(u)}">${esc(initials(u.name))}</span><span><b>${esc(u.name)}</b><small>${esc(roleLabel(u))}</small></span><span class="chev">▾</span>`;
+  $('#hist').style.display=can('viewHistory')?'':'none';
   const act=S.requests.filter(r=>r.status!=='done');
   $('#sub').textContent=`${act.length} active · ${act.filter(r=>r.urgent).length} urgent`;
-  if(S.view==='stats'&&!isMgr())S.view='board';
-  const tabs=[['board','📋','Board'],['new','＋','New replen'],...(isMgr()?[['stats','📊','Manager']]:[])];
+  if(S.view==='stats'&&!can('viewStats'))S.view='board';
+  if(S.view==='team'&&!showTeam())S.view='board';
+  const tabs=[['board','📋','Board'],['new','＋',S.editing?'Editing':'New replen'],...(can('viewStats')?[['stats','📊','Manager']]:[]),...(showTeam()?[['team','👥','Team']]:[])];
   $('#nav').innerHTML=tabs.map(([v,i,l])=>`<button class="${v==='new'?'plus ':''}${S.view===v?'on':''}" data-act="view" data-v="${v}"><span class="ico">${i}</span>${l}</button>`).join('');
-  if(S.view==='new')renderNew();else if(S.view==='stats')renderStats();else renderBoard();
+  if(S.view==='new')renderNew();else if(S.view==='stats')renderStats();else if(S.view==='team')renderTeam();else if(S.view==='join')renderJoin();else renderBoard();
 }
 
-function matches(r,f){const n=me().name;return f==='active'?r.status!=='done':f==='mine'?r.by===n:r.status===f}
+function matches(r,f){const n=me().name;if(r.status==='done'&&!isToday(r.times.done||r.at))return false;return f==='active'?r.status!=='done':f==='mine'?r.by===n:r.status===f}
 
 function renderBoard(){
   const f=S.filter;
@@ -261,30 +375,30 @@ function renderBoard(){
 }
 
 function card(r){
-  const u=me(),mgr=isMgr();
   let action='';
   const next={open:'▶ Start preparing',prep:'🚚 Mark on the way',way:'✅ Mark delivered'}[r.status];
   if(next)action=`<button class="btn primary" data-act="adv" data-id="${r.id}">${next}</button>`;
   if(r.status!=='open')action+=`<button class="btn ghost" data-act="back" data-id="${r.id}">Undo</button>`;
-  const del=mgr?`<button class="btn ghost danger" data-act="del" data-id="${r.id}">${delArm===r.id?'Tap to confirm':'Delete'}</button>`:'';
+  const del=(can('editReplen')?`<button class="btn ghost" data-act="redit" data-id="${r.id}">Edit</button>`:'')+(can('deleteReplen')?`<button class="btn ghost danger" data-act="del" data-id="${r.id}">${delArm===r.id?'Tap to confirm':'Delete'}</button>`:'');
   const steps=['open','prep','way','done'].map(s=>`<span class="${RANK[s]<=RANK[r.status]?'on':''}"></span>`).join('');
   return `<article class="card ${r.urgent&&r.status!=='done'?'urgent':''} st-${r.status}">
     <div class="row1"><span class="tag">📍 ${esc(r.loc)}</span>${r.urgent?'<span class="urg">URGENT</span>':''}<span class="stat ${r.status}">${ST[r.status]}</span></div>
     <ul class="items">${r.items.map(l=>`<li>${icon(l.name)}<span class="nm">${esc(l.name)}</span><span class="q">${esc(qtyText(l))}</span></li>`).join('')}</ul>
     ${r.note?`<div class="note">“${esc(r.note)}”</div>`:''}
     <div class="steps">${steps}</div><div class="slabels">${['open','prep','way','done'].map(x=>`<span class="${x===r.status?'cur':''}">${ST[x]}</span>`).join('')}</div>
-    <div class="meta">#${r.no} · by ${esc(r.by)} · ${ago(r.at)}${r.updatedBy?` · updated by ${esc(r.updatedBy)}`:''}${r.status==='done'?` · done in ${dur(r.times.done-r.at)}`:''}</div>
+    <div class="meta">#${r.no} · by ${esc(r.by)} · ${ago(r.at)}${r.updatedBy?` · updated by ${esc(r.updatedBy)}`:''}${r.editedBy?` · edited by ${esc(r.editedBy)}`:''}${r.status==='done'?` · done in ${dur(r.times.done-r.at)}`:''}</div>
     ${(action||del)?`<div class="acts">${action}${del}</div>`:''}
   </article>`;
 }
 
 function renderNew(){
-  const d=S.draft;
+  if(S.editing&&!find(S.editing)){S.editing=null;S.editDraft=null}
+  const d=D(),er=S.editing&&find(S.editing);
   $('#main').innerHTML=`<section class="form">
-    <h2>New replen</h2>
+    <h2>${er?'Edit replen #'+er.no:'New replen'}</h2>
     <label class="lbl">Deliver to</label>
     <div class="chips wrap" id="locs">${LOCS.map(l=>`<button class="chip big ${d.loc===l?'on':''}" data-act="loc" data-v="${esc(l)}">${esc(l)}</button>`).join('')}</div>
-    <label class="lbl">Items <span id="lc"></span>${isMgr()?`<button class="editbtn" data-act="editcat">${editCat?'Done editing':'Edit item list'}</button>`:''}</label>
+    <label class="lbl">Items <span id="lc"></span>${can('manageItems')?`<button class="editbtn" data-act="editcat">${editCat?'Done editing':'Edit item list'}</button>`:''}</label>
     <div id="lines"></div>
     ${editCat?`<div class="tip" style="margin-top:10px">Editing the item list. Add new items, remove old ones or add a photo. In the live version, changes would show for everyone.</div><div id="catedit"><input id="newcat2" class="search" placeholder="New item name"><button class="btn primary" style="flex:0 0 auto" data-act="catadd2">Add</button></div>`:''}
     <input id="q" class="search" placeholder="🔍 Search or type an item name…" autocomplete="off">
@@ -292,7 +406,8 @@ function renderNew(){
     <label class="lbl">Note (optional)</label>
     <input id="note" class="search" style="margin-top:0" placeholder="e.g. top shelf, aisle 3 in B5" value="${esc(d.note)}">
     <button class="toggle ${d.urgent?'on':''}" data-act="urgent" id="urg"><span class="sw"></span>Mark as urgent</button>
-    <button class="btn primary block" data-act="post">Post replen</button>
+    <button class="btn primary block" data-act="post">${er?'Save changes':'Post replen'}</button>
+    ${er?'<button class="btn ghost block" style="margin-top:8px" data-act="ecancel">Cancel</button>':''}
   </section>`;
   renderLines();renderGrid('');
   $('#q').addEventListener('input',e=>renderGrid(e.target.value));
@@ -300,7 +415,7 @@ function renderNew(){
 }
 
 function renderLines(){
-  const d=S.draft;
+  const d=D();
   $('#lc').textContent=d.items.length?`(${d.items.length})`:'';
   $('#lines').innerHTML=d.items.length?d.items.map((l,i)=>`<div class="line">
     <div class="lt">${icon(l.name,'md')}<b>${esc(l.name)}</b><button class="x" data-act="rm" data-i="${i}">✕</button></div>
@@ -320,7 +435,7 @@ function renderGrid(raw){
 }
 
 function renderStats(){
-  const R=S.requests,done=R.filter(r=>r.status==='done');
+  const R=S.requests.filter(r=>isToday(r.at)||r.status!=='done'),done=R.filter(r=>r.status==='done');
   const avg=done.length?done.reduce((a,r)=>a+(r.times.done-r.at),0)/done.length:0;
   const count=(arr,key)=>{const m={};arr.forEach(k=>m[k]=(m[k]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
   const items=count(R.flatMap(r=>r.items.map(l=>l.name))).slice(0,6);
@@ -338,23 +453,138 @@ function renderStats(){
     <div class="panel"><h3>Most requested items</h3>${bars(items)}</div>
     <div class="panel"><h3>Requests by location</h3>${bars(locs)}</div>
     <div class="panel"><h3>Marked delivered by</h3>${bars(ppl)}</div>
-    <div class="panel"><h3>Item catalogue</h3><div class="tip">Add a real photo of each product so staff can spot it instantly when making a replen.</div>
+    ${can('manageItems')?`<div class="panel"><h3>Item catalogue</h3><div class="tip">Add a real photo of each product so staff can spot it instantly when making a replen.</div>
       ${S.catalogue.map(c=>`<div class="catrow">${icon(c.name)}<span class="n">${esc(c.name)}</span><label class="phbtn">${c.photo?'Change photo':'Add photo'}<input type="file" accept="image/*" data-photo="${c.id}" style="position:absolute;width:1px;height:1px;opacity:0"></label><button class="x" data-act="catdel" data-v="${c.id}">✕</button></div>`).join('')}
       <div class="addrow"><input id="newcat" class="search" placeholder="New item name"><button class="btn primary" data-act="catadd">Add</button></div>
-    </div>
+    </div>`:''}
   </section>`;
 }
 
 function openSheet(){
   const u=me();
   $('#sheetbox').innerHTML=`<h3>Switch user (demo)</h3>
-    ${S.users.map(x=>`<button class="urow ${x.name===u.name?'on':''}" data-act="as" data-v="${esc(x.name)}"><span class="av" style="background:${x.role==='manager'?'#e3b25a':'#9cc58a'}">${esc(initials(x.name))}</span><span><b>${esc(x.name)}</b><small>${x.role==='manager'?'Manager – can delete, see stats, edit items':'Staff · '+esc(x.area)}</small></span></button>`).join('')}
+    ${S.users.slice().sort((a,b)=>RANKR[b.role]-RANKR[a.role]).map(x=>`<button class="urow ${x.id===u.id?'on':''}" data-act="as" data-v="${x.id}"><span class="av" style="background:${avc(x)}">${esc(initials(x.name))}</span><span><b>${esc(x.name)}</b><small>${esc(roleLabel(x))}</small></span></button>`).join('')}
     <div class="divider"></div>
     <button class="urow" data-act="sim"><span class="av" style="background:#cfd8e3">🔔</span><span><b>Simulate an incoming replen</b><small>Shows how a new request appears</small></span></button>
     <button class="urow" data-act="reset"><span class="av" style="background:#f2c4d0">↺</span><span><b>Reset demo data</b><small>Back to the starting example</small></span></button>`;
   $('#sheet').classList.add('show');
 }
 function closeSheet(){$('#sheet').classList.remove('show')}
+
+
+function permBox(checked,onlyGrantable){
+  const list=onlyGrantable===false?PERMS:grantable();
+  return `<div class="perms">${list.map(([k,l])=>`<label class="pchk"><input type="checkbox" data-p="${k}" ${checked&&checked[k]?'checked':''}><span>${l}</span></label>`).join('')}</div>${me().role==='main'?'':'<div class="tip" style="margin-top:8px">You can only give permissions that you have yourself.</div>'}`;
+}
+function roleSeg(sel){const r=rolesICanAssign();sel=r.includes(sel)?sel:r[r.length-1];return `<div class="seg rs">${r.map(x=>`<button class="${x===sel?'on':''}" data-act="rolepick" data-v="${x}">${ROLE[x]}</button>`).join('')}</div>`}
+function readForm(pnl){const on=pnl.querySelector('.rs button.on');const perms=allP(false);pnl.querySelectorAll('[data-p]').forEach(c=>perms[c.dataset.p]=c.checked);return {role:on?on.dataset.v:'staff',perms}}
+function inviteURL(t){return location.href.split('#')[0]+'#join-'+t}
+function left(ms){const m=Math.ceil(ms/60000);if(m<60)return m+' min';const h=Math.ceil(m/60);return h<48?h+'h':Math.ceil(h/24)+' days'}
+function invStatus(x){
+  if(x.used)return {k:'joined',t:'Joined as '+x.usedBy,cls:'ok'};
+  if(x.cancelled)return {k:'cancelled',t:'Cancelled',cls:'bad'};
+  if(x.opened)return {k:'opened',t:'Link already opened – not joined',cls:'bad'};
+  if(Date.now()>x.exp)return {k:'expired',t:'Expired',cls:'bad'};
+  return {k:'active',t:'Active · expires in '+left(x.exp-Date.now()),cls:'ok'};
+}
+function shareMsg(x){return `You've been invited to join the Replen app as ${ROLE[x.role]}. This link works once and expires in ${left(x.exp-Date.now())}:`}
+function shareBox(t){
+  const x=S.invites.find(i=>i.token===t);if(!x)return '';
+  const url=inviteURL(t),msg=shareMsg(x),both=msg+' '+url;
+  return `<div class="linkbox"><input id="invurl" readonly value="${esc(url)}"><button class="sbtn" data-act="copyinv">Copy</button></div>
+  <div class="shr">
+    <button class="sbtn full" data-act="shareinv" data-v="${t}">Share…</button>
+    <a class="sbtn" href="https://wa.me/?text=${encodeURIComponent(both)}" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="sbtn" href="https://teams.microsoft.com/share?href=${encodeURIComponent(url)}&msgText=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Teams</a>
+    <a class="sbtn" href="mailto:?subject=${encodeURIComponent('Your Replen app invite')}&body=${encodeURIComponent(both)}">Email</a>
+    <a class="sbtn" href="sms:?&body=${encodeURIComponent(both)}">Text message</a>
+  </div>
+  <div class="tip" style="margin-top:8px">The link works once and stops working after it expires. If it's used up or expired, tap Resend to make a new one.</div>`;
+}
+function memberRow(x){
+  const pl=x.role==='main'||PERMS.every(([k])=>x.perms&&x.perms[k])?'All permissions':(PERMS.filter(([k])=>x.perms&&x.perms[k]).map(p=>p[1]).join(' · ')||'Can post and update replens');
+  const m=canManage(x);
+  return `<div class="mrow"><span class="av" style="background:${avc(x)}">${esc(initials(x.name))}</span><div class="mi"><b>${esc(x.name)}${x.id===me().id?' (you)':''}</b><small>${esc(pl)}</small></div>${m?`<button class="sbtn" data-act="medit" data-v="${x.id}">Edit</button><button class="sbtn red ${teamArm===x.id?'arm':''}" data-act="mdel" data-v="${x.id}">${teamArm===x.id?'Confirm':'Remove'}</button>`:''}</div>`;
+}
+function renderTeam(){
+  const u=me();
+  const groups=['main','manager','staff'].map(g=>{const l=S.users.filter(x=>x.role===g);return l.length?`<div class="panel"><h3>${g==='main'?'Admin':g==='manager'?'Managers':'Staff'} (${l.length})</h3>${l.map(memberRow).join('')}</div>`:''}).join('');
+  const add=can('manageUsers')?`<div class="panel newform"><h3>Add a member</h3>
+    <input id="nm" class="search" style="margin-top:0" placeholder="Full name">
+    ${roleSeg('staff')}${permBox(null)}
+    <button class="btn primary block" data-act="madd">Add member</button></div>`:'';
+  let inv='';
+  if(can('invite')){
+    const mine=S.invites.slice(0,6);
+    inv=`<div class="panel newform"><h3>Invite link</h3><div class="tip">Makes a one-time link. The person who opens it types their name and joins with the role and permissions below. Demo: links only work on the phone that made them until the live version.</div>
+      ${roleSeg('staff')}${permBox(null)}
+      <label class="lbl">Link expires after</label>
+      <div class="seg" id="expseg">${EXP.map(([ms,l],i)=>`<button class="${i===1?'on':''}" data-act="exppick" data-v="${ms}">${l}</button>`).join('')}</div>
+      <button class="btn primary block" data-act="minv">Create invite link</button>
+      ${lastInvite?shareBox(lastInvite):''}
+      ${mine.length?'<label class="lbl">Recent invites</label>':''}
+      ${mine.map(x=>{const st=invStatus(x);return `<div class="inv"><span><b>${ROLE[x.role]}</b> · by ${esc(x.by)} · <span class="${st.cls}">${st.t}</span></span>${st.k==='active'?`<button class="sbtn" data-act="showinv" data-v="${x.token}">Share</button><button class="sbtn red" data-act="cancelinv" data-v="${x.token}">Cancel</button>`:st.k==='joined'?'':`<button class="sbtn" data-act="resend" data-v="${x.token}">Resend</button>`}</div>`}).join('')}
+    </div>`;
+  }
+  $('#main').innerHTML=`<section class="stats"><h2>Team</h2>
+    <div class="tip">You're signed in as <b>${esc(u.name)}</b> (${esc(ROLE[u.role])}). ${u.role==='main'?'You can manage everyone.':u.role==='manager'?'You can manage Staff, but not other Managers or the Admin.':'You can add Staff, but not remove anyone.'}</div>
+    ${groups}${add}${inv}</section>`;
+}
+function openMember(id){
+  const x=S.users.find(y=>y.id===id);if(!x||!canManage(x))return;
+  $('#sheetbox').innerHTML=`<h3>Edit ${esc(x.name)}</h3><div class="panel" style="margin:0;padding:0;background:none">
+    ${me().role==='main'?roleSeg(x.role):`<div class="tip">Role: ${ROLE[x.role]}</div>`}
+    ${permBox(x.perms)}
+    <button class="btn primary block" data-act="msave" data-v="${x.id}">Save changes</button></div>`;
+  $('#sheet').classList.add('show');
+}
+function renderJoin(){
+  const inv=S.invites.find(x=>x.token===S.joinToken);
+  let why='';
+  if(!inv)why='This invite link isn\'t valid.';
+  else if(inv.used)why='This invite link has already been used.';
+  else if(inv.cancelled)why='This invite link was cancelled.';
+  else if(Date.now()>inv.exp)why='This invite link has expired.';
+  else if(inv.opened&&activeJoin!==inv.token)why='This invite link has already been opened once, so it no longer works.';
+  if(why){$('#main').innerHTML=`<div class="empty"><b>${why}</b><br>For security, each link works once and only for a limited time. Ask your manager to resend the invite.<br><br><button class="btn primary" data-act="view" data-v="board">Go to the board</button></div>`;return}
+  if(!inv.opened){inv.opened=true;inv.openedAt=Date.now();activeJoin=inv.token;save()}
+  const pl=PERMS.filter(([k])=>inv.perms[k]).map(p=>p[1]);
+  $('#main').innerHTML=`<section class="form"><h2>You're invited</h2>
+    <div class="panel" style="margin-top:0"><b>${esc(inv.by)}</b> invited you to join Replen as <b>${ROLE[inv.role]}</b>.<div class="tip" style="margin:8px 0 0">${pl.length?'You will be able to: '+pl.join(', ')+'.':'You will be able to post and update replens.'}</div></div>
+    <label class="lbl">Your name</label><input id="jn" class="search" style="margin-top:0" placeholder="e.g. Alex">
+    <button class="btn primary block" data-act="join">Join the team</button></section>`;
+}
+
+
+function openHistory(){
+  const today=S.requests.filter(r=>isToday(r.at)).sort((a,b)=>b.at-a.at);
+  const months=[...new Set(allReplens().map(r=>ymOf(r.at)))].sort().reverse();
+  $('#sheetbox').innerHTML=`<h3>Today's replens <span class="meta">· ${new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})} · ${today.length}</span></h3>
+    ${today.length?today.map(r=>`<div class="hrow"><div class="ht">${hm(r.at)}</div><div class="hb">
+      <div class="hl"><span class="tag">${esc(r.loc)}</span><span class="pill ${r.status}">${ST[r.status]}</span>${r.urgent?'<span class="urg">URGENT</span>':''}</div>
+      ${r.items.map(l=>`<div class="hi"><span>${esc(l.name)}</span><b>${esc(qtyText(l))}</b></div>`).join('')}
+      <small>#${r.no} · by ${esc(r.by)}${r.times.done?' · delivered '+hm(r.times.done):''}</small></div></div>`).join(''):'<div class="empty small">No replens yet today.</div>'}
+    <div class="divider"></div>
+    <label class="lbl" style="margin-top:4px">Monthly history file</label>
+    <select id="mon" class="msel">${months.map(m=>`<option value="${m}">${ymLabel(m)}</option>`).join('')}</select>
+    <button class="btn primary block" style="margin-top:0" data-act="csv">Download month (.csv)</button>
+    <div class="tip" style="margin-top:8px">At midnight each day, that day's finished replens are added to the monthly file and cleared from today's list. Unfinished ones stay on the board until done. Download a month any time – one line per item, opens in Excel or Google Sheets.${S.lastRollover?' Last saved: '+new Date(S.lastRollover).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.':''}</div>`;
+  $('#sheet').classList.add('show');
+  $('#sheetbox').scrollTop=0;
+}
+function downloadMonth(ym){
+  const rows=[['Date','Time posted','Replen #','Deliver to','Item','Quantity','Size / unit','Urgent','Status','Posted by','Delivered at','Last updated by','Edited by','Note']];
+  allReplens().filter(r=>ymOf(r.at)===ym).sort((a,b)=>a.at-b.at).forEach(r=>r.items.forEach(l=>rows.push([new Date(r.at).toLocaleDateString('en-GB'),hm(r.at),r.no,r.loc,l.name,l.qty,l.unit==='units'?'Units':UL[l.unit],r.urgent?'Yes':'No',ST[r.status],r.by,r.times.done?hm(r.times.done):'',r.updatedBy||'',r.editedBy||'',r.note||''])));
+  if(rows.length<2){toast('No replens in that month',1);return}
+  const csv='﻿'+rows.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),name=`Replen-history-${ym}.csv`;
+  try{
+    const f=new File([blob],name,{type:'text/csv'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod/.test(navigator.userAgent)){navigator.share({files:[f],title:name}).catch(()=>{});return}
+  }catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast(`${name} downloaded`);
+}
 
 /* ---------- ACTIONS ---------- */
 function adv(id){
@@ -369,16 +599,21 @@ function back(id){
   delete r.times[r.status];r.updatedBy=me().name;r.status=pv;save();toast(`#${r.no} moved back to ${ST[pv]}`);render();
 }
 function post(){
-  const d=S.draft;
+  const d=D();
   if(!d.loc){toast('Pick where it needs to go',1);buzz(60);return}
   if(!d.items.length){toast('Add at least one item',1);buzz(60);return}
+  if(S.editing){
+    const r=find(S.editing);
+    if(r){r.loc=d.loc;r.items=d.items.map(l=>({...l,qty:Math.max(1,+l.qty||1)}));r.urgent=d.urgent;r.note=d.note.trim();r.editedBy=me().name;toast(`Replen #${r.no} updated`)}
+    S.editing=null;S.editDraft=null;S.view='board';save();render();window.scrollTo(0,0);return;
+  }
   const no=++S.seq;
   S.requests.push({id:'r'+no,no,loc:d.loc,items:d.items.map(l=>({...l,qty:Math.max(1,+l.qty||1)})),by:me().name,at:Date.now(),status:'open',updatedBy:null,urgent:d.urgent,note:d.note.trim(),times:{}});
   S.draft={loc:'',items:[],urgent:false,note:''};S.view='board';S.filter='active';save();buzz(30);
   toast(`Replen #${no} posted – everyone on shift can see it`);render();window.scrollTo(0,0);
 }
 function simulate(){
-  const staff=S.users.filter(u=>u.role==='staff'&&u.name!==me().name);
+  let staff=S.users.filter(u=>u.role==='staff'&&u.id!==me().id);if(!staff.length)staff=S.users.filter(u=>u.id!==me().id);if(!staff.length)staff=[me()];
   const by=staff[Math.floor(Math.random()*staff.length)];
   const pool=S.catalogue.slice().sort(()=>Math.random()-.5).slice(0,1+Math.floor(Math.random()*2));
   const no=++S.seq;
@@ -389,10 +624,10 @@ function simulate(){
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
-  const a=b.dataset.act,id=b.dataset.id,v=b.dataset.v,i=+b.dataset.i,d=S.draft;
+  const a=b.dataset.act,id=b.dataset.id,v=b.dataset.v,i=+b.dataset.i,d=D();
   if(a==='closesheet'&&e.target!==b)return;
   switch(a){
-    case 'view':editCat=false;catArm=null;S.view=v;save();render();window.scrollTo(0,0);break;
+    case 'view':editCat=false;catArm=null;teamArm=null;S.editing=null;S.editDraft=null;S.view=v;save();render();window.scrollTo(0,0);break;
     case 'filter':S.filter=v;save();renderBoard();break;
     case 'adv':adv(id);break;
     case 'back':back(id);break;
@@ -414,10 +649,66 @@ document.addEventListener('click',e=>{
     case 'post':post();break;
     case 'sheet':openSheet();break;
     case 'closesheet':closeSheet();break;
-    case 'as':editCat=false;S.me=v;save();closeSheet();render();toast(`Now using the app as ${v}`);break;
+    case 'as':{editCat=false;lastInvite=null;S.editing=null;S.me=v;const nu=me();if(S.view==='join')S.view='board';save();closeSheet();render();toast(`Now using the app as ${nu.name}`);break}
     case 'sim':simulate();break;
     case 'reset':S=seed();save();closeSheet();render();toast('Demo data reset');break;
     case 'catdel':S.catalogue=S.catalogue.filter(c=>c.id!==v);save();renderStats();break;
+    case 'redit':{const r=find(id);if(!r)break;S.editing=id;S.editDraft=JSON.parse(JSON.stringify({loc:r.loc,items:r.items,urgent:r.urgent,note:r.note}));S.view='new';editCat=false;save();render();window.scrollTo(0,0);break}
+    case 'ecancel':S.editing=null;S.editDraft=null;S.view='board';save();render();window.scrollTo(0,0);break;
+    case 'rolepick':{
+      b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      const pnl=b.closest('.newform');if(pnl)pnl.querySelectorAll('[data-p]').forEach(c=>c.checked=v==='manager');
+      break}
+    case 'madd':{
+      const pnl=b.closest('.panel'),n=pnl.querySelector('#nm').value.trim();
+      if(!n){toast('Type a name first',1);return}
+      if(S.users.some(x=>x.name.toLowerCase()===n.toLowerCase())){toast('Someone already has that name',1);return}
+      const f=readForm(pnl);S.users.push({id:'u'+Date.now(),name:n,role:f.role,area:'',perms:f.perms});save();renderTeam();toast(`${n} added as ${ROLE[f.role]}`);break}
+    case 'medit':openMember(v);break;
+    case 'msave':{
+      const x=S.users.find(y=>y.id===v);if(!x||!canManage(x))break;
+      const pnl=b.closest('.panel'),f=readForm(pnl);
+      if(me().role==='main')x.role=f.role;
+      grantable().forEach(([k])=>x.perms[k]=f.perms[k]);
+      save();closeSheet();renderTeam();toast(`${x.name} updated`);break}
+    case 'mdel':
+      if(teamArm===v){const x=S.users.find(y=>y.id===v);if(x&&canManage(x)){S.users=S.users.filter(y=>y.id!==v);save();toast(`${x.name} removed`)}teamArm=null}
+      else{teamArm=v;setTimeout(()=>{if(teamArm===v){teamArm=null;if(S.view==='team')renderTeam()}},3000)}
+      renderTeam();break;
+    case 'minv':{
+      const pnl=b.closest('.panel'),f=readForm(pnl);
+      const token=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+      const eb=$('#expseg button.on'),ttl=eb?+eb.dataset.v:86400000;
+      S.invites.unshift({token,role:f.role,perms:f.perms,by:me().name,at:Date.now(),exp:Date.now()+ttl,ttl,used:false});
+      lastInvite=token;save();renderTeam();toast('One-time invite link created');break}
+    case 'copyinv':{
+      const el=$('#invurl'),url=el.value;
+      const fb=()=>{el.select();try{document.execCommand('copy');toast('Link copied')}catch(err){toast('Press and hold the link to copy it')}};
+      try{navigator.clipboard.writeText(url).then(()=>toast('Link copied'),fb)}catch(err){fb()}
+      break}
+    case 'exppick':b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));break;
+    case 'showinv':lastInvite=v;renderTeam();setTimeout(()=>{const e=$('#invurl');e&&e.scrollIntoView({block:'center'})},50);break;
+    case 'shareinv':{
+      const x=S.invites.find(i=>i.token===v);if(!x)break;const url=inviteURL(v);
+      if(navigator.share){navigator.share({title:'Replen invite',text:shareMsg(x),url}).catch(()=>{})}
+      else{toast('Sharing isn\'t available here – use Copy',1)}
+      break}
+    case 'resend':{
+      const o=S.invites.find(i=>i.token===v);if(!o)break;o.cancelled=o.cancelled||!o.used;
+      const token=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4),ttl=o.ttl||86400000;
+      S.invites.unshift({token,role:o.role,perms:o.perms,by:me().name,at:Date.now(),exp:Date.now()+ttl,ttl,used:false});
+      S.invites=S.invites.filter(i=>i!==o);lastInvite=token;save();renderTeam();toast('New invite link created – share it again');break}
+    case 'cancelinv':{const x=S.invites.find(i=>i.token===v);if(x)x.cancelled=true;if(lastInvite===v)lastInvite=null;save();renderTeam();toast('Invite cancelled');break}
+    case 'join':{
+      const inv=S.invites.find(x=>x.token===S.joinToken);if(!inv||inv.used||inv.cancelled||Date.now()>inv.exp||activeJoin!==inv.token){renderJoin();break}
+      const n=$('#jn').value.trim();if(!n){toast('Type your name',1);return}
+      if(S.users.some(x=>x.name.toLowerCase()===n.toLowerCase())){toast('Someone already has that name',1);return}
+      const nu={id:'u'+Date.now(),name:n,role:inv.role,area:'',perms:inv.perms};
+      S.users.push(nu);inv.used=true;inv.usedBy=n;activeJoin=null;S.me=nu.id;S.joinToken=null;S.view='board';lastInvite=null;
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}
+      save();render();window.scrollTo(0,0);toast(`Welcome to the team, ${n}!`);break}
+    case 'hist':if(can('viewHistory'))openHistory();break;
+    case 'csv':downloadMonth($('#mon').value);break;
     case 'editcat':editCat=!editCat;catArm=null;renderNew();break;
     case 'catrm':
       if(catArm===v){const c=S.catalogue.find(x=>x.id===v);S.catalogue=S.catalogue.filter(x=>x.id!==v);catArm=null;save();toast(`${c.name} removed from list`)}else{catArm=v;setTimeout(()=>{if(catArm===v){catArm=null;if(S.view==='new'&&$('#grid'))renderGrid($('#q').value)}},3000)}
@@ -445,12 +736,18 @@ document.addEventListener('change',e=>{
   fr.readAsDataURL(e.target.files[0]);
 });
 document.addEventListener('input',e=>{
-  if(e.target.classList.contains('qty')){const i=+e.target.dataset.i;S.draft.items[i].qty=e.target.value;save()}
+  if(e.target.classList.contains('qty')){const i=+e.target.dataset.i;D().items[i].qty=e.target.value;save()}
 });
 
-S=load()||seed();
+function migrate(){try{const r=localStorage.getItem('replen-proto-v3');if(!r)return null;const o=JSON.parse(r),n=seed();if(o.catalogue)n.catalogue=o.catalogue;return n}catch(e){return null}}
+S=load()||migrate()||seed();
+if(!S.invites)S.invites=[];
+rollover();
+S.users.forEach(u=>{if(u.perms&&u.perms.viewHistory===undefined)u.perms.viewHistory=u.role!=='staff'});
+if(location.hash.indexOf('#join-')===0){S.joinToken=location.hash.slice(6);S.view='join'}
 render();
-setInterval(()=>{if(S.view==='board')renderBoard()},30000);
+setInterval(()=>{if(rollover()){render();return}if(S.view==='board')renderBoard()},30000);
+scheduleMidnight();
 </script>
 </body>
 </html>
