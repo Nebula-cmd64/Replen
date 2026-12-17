@@ -119,6 +119,8 @@ main{padding:12px 14px}
 .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
 .pill.open{background:var(--open)}.pill.prep{background:var(--prep)}.pill.way{background:var(--way)}.pill.done{background:var(--done)}
 .msel{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;margin-bottom:10px}
+body.locked nav,body.locked #who,body.locked #hist{display:none!important}
+body.locked .wrapall{padding-bottom:20px}
 .tip{font-size:13px;color:var(--muted);margin:-4px 0 8px}
 .tile:active{transform:scale(.96)}
 .tile.custom{border-style:dashed;color:var(--tintInk);justify-content:center;font-weight:700}
@@ -219,7 +221,7 @@ let S, delArm=null, delTimer=null, editCat=false, catArm=null, teamArm=null, las
 const EXP=[[3600000,'1 hour'],[86400000,'24 hours'],[604800000,'7 days']];
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S.view==='join'?{...S,view:'board'}:S))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms||15)}catch(e){}}
 function initials(n){return n.split(/[\s\-–()]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()}
@@ -331,7 +333,7 @@ function seed(){
     return out;
   }
   return {
-    me:'u3',view:'board',filter:'active',seq:105,invites:[],editing:null,editDraft:null,
+    me:'u3',catv:2,view:'board',filter:'active',seq:105,invites:[],editing:null,editDraft:null,
     users:[{id:'u1',name:'Sarah',role:'main',area:'',perms:allP(true)},{id:'u2',name:'Sam',role:'manager',area:'',perms:allP(true)},{id:'u3',name:'K',role:'staff',area:'Replen',perms:allP(false)},{id:'u4',name:'Jess',role:'staff',area:'Replen',perms:allP(false)},{id:'u5',name:'Priya',role:'staff',area:'Shop Floor',perms:allP(false)},{id:'u6',name:'Tom',role:'staff',area:'Packing Area',perms:allP(false)}],
     catalogue:cat.map((c,i)=>({id:'c'+i,name:c[0],color:c[1],art:c[2]})),
     draft:{loc:'',items:[],urgent:false,note:''},
@@ -350,6 +352,7 @@ function seed(){
 
 /* ---------- RENDER ---------- */
 function render(){
+  document.body.classList.toggle('locked',S.view==='join');
   const u=me();
   $('#who').innerHTML=`<span class="av" style="background:${avc(u)}">${esc(initials(u.name))}</span><span><b>${esc(u.name)}</b><small>${esc(roleLabel(u))}</small></span><span class="chev">▾</span>`;
   $('#hist').style.display=can('viewHistory')?'':'none';
@@ -494,8 +497,8 @@ function shareBox(t){
   return `<div class="linkbox"><input id="invurl" readonly value="${esc(url)}"><button class="sbtn" data-act="copyinv">Copy</button></div>
   <div class="shr">
     <button class="sbtn full" data-act="shareinv" data-v="${t}">Share…</button>
-    <a class="sbtn" href="https://wa.me/?text=${encodeURIComponent(both)}" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="sbtn" href="https://teams.microsoft.com/share?href=${encodeURIComponent(url)}&msgText=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Teams</a>
+    <button class="sbtn" data-act="shwa" data-v="${t}">WhatsApp</button>
+    <button class="sbtn" data-act="shteams" data-v="${t}">Teams</button>
     <a class="sbtn" href="mailto:?subject=${encodeURIComponent('Your Replen app invite')}&body=${encodeURIComponent(both)}">Email</a>
     <a class="sbtn" href="sms:?&body=${encodeURIComponent(both)}">Text message</a>
   </div>
@@ -546,7 +549,7 @@ function renderJoin(){
   else if(inv.cancelled)why='This invite link was cancelled.';
   else if(Date.now()>inv.exp)why='This invite link has expired.';
   else if(inv.opened&&activeJoin!==inv.token)why='This invite link has already been opened once, so it no longer works.';
-  if(why){$('#main').innerHTML=`<div class="empty"><b>${why}</b><br>For security, each link works once and only for a limited time. Ask your manager to resend the invite.<br><br><button class="btn primary" data-act="view" data-v="board">Go to the board</button></div>`;return}
+  if(why){S.joinToken=null;$('#main').innerHTML=`<div class="empty"><b>${why}</b><br><br>For security, each invite link works once and only for a limited time. Ask your manager to send you a new invite.<br><br>You can now close this page.<br><br><button class="btn ghost" data-act="closepage">Close page</button></div>`;return}
   if(!inv.opened){inv.opened=true;inv.openedAt=Date.now();activeJoin=inv.token;save()}
   const pl=PERMS.filter(([k])=>inv.perms[k]).map(p=>p[1]);
   $('#main').innerHTML=`<section class="form"><h2>You're invited</h2>
@@ -686,6 +689,17 @@ document.addEventListener('click',e=>{
       const fb=()=>{el.select();try{document.execCommand('copy');toast('Link copied')}catch(err){toast('Press and hold the link to copy it')}};
       try{navigator.clipboard.writeText(url).then(()=>toast('Link copied'),fb)}catch(err){fb()}
       break}
+    case 'closepage':try{window.close()}catch(err){}setTimeout(()=>{$('#main').innerHTML='<div class="empty"><b>You can close this tab now.</b></div>'},300);break;
+    case 'shwa':{
+      const x=S.invites.find(i=>i.token===v);if(!x)break;const txt=encodeURIComponent(shareMsg(x)+' '+inviteURL(v));
+      const t0=Date.now();location.href='whatsapp://send?text='+txt;
+      setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500)location.href='https://api.whatsapp.com/send?text='+txt},1200);
+      break}
+    case 'shteams':{
+      const x=S.invites.find(i=>i.token===v);if(!x)break;const url=inviteURL(v);
+      if(navigator.share){navigator.share({title:'Replen invite',text:shareMsg(x),url}).catch(()=>{});toast('Choose Teams from the list');}
+      else{try{navigator.clipboard.writeText(shareMsg(x)+' '+url)}catch(err){}toast('Link copied – paste it into Teams');setTimeout(()=>{location.href='msteams://'},600)}
+      break}
     case 'exppick':b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));break;
     case 'showinv':lastInvite=v;renderTeam();setTimeout(()=>{const e=$('#invurl');e&&e.scrollIntoView({block:'center'})},50);break;
     case 'shareinv':{
@@ -742,8 +756,10 @@ document.addEventListener('input',e=>{
 function migrate(){try{const r=localStorage.getItem('replen-proto-v3');if(!r)return null;const o=JSON.parse(r),n=seed();if(o.catalogue)n.catalogue=o.catalogue;return n}catch(e){return null}}
 S=load()||migrate()||seed();
 if(!S.invites)S.invites=[];
+if(S.catv!==2){const fresh=seed().catalogue,old=S.catalogue||[];fresh.forEach(c=>{const o=old.find(x=>x.name.toLowerCase()===c.name.toLowerCase());if(o&&o.photo)c.photo=o.photo});S.catalogue=fresh;S.catv=2;if(S.draft)S.draft.items=[];save()}
 rollover();
 S.users.forEach(u=>{if(u.perms&&u.perms.viewHistory===undefined)u.perms.viewHistory=u.role!=='staff'});
+if(S.view==='join')S.view='board';
 if(location.hash.indexOf('#join-')===0){S.joinToken=location.hash.slice(6);S.view='join'}
 render();
 setInterval(()=>{if(rollover()){render();return}if(S.view==='board')renderBoard()},30000);
