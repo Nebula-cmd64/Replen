@@ -288,6 +288,9 @@ body.touring #fab,body.touring #toast{display:none!important}
 .emailopts .sbtn{padding:13px 8px;text-align:center;text-decoration:none;display:block}
 .emailopts .full{grid-column:1/-1;background:var(--brand);color:#fff}
 .reuse{border:2px solid var(--gold);margin-bottom:4px}
+.keepme{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font-weight:700;cursor:pointer}
+.keepme input{width:20px;height:20px;margin-top:2px;accent-color:var(--green,#0f3b2b);flex:none}
+.keepme small{display:block;font-weight:400;opacity:.75;margin-top:2px}
 /* ===== Theme: department-store green & gold + brunch-café pastels ===== */
 :root{--bg:#f7f1e6;--card:#fffdf8;--ink:#1f2a24;--muted:#6f6a5f;--line:#e8dcc6;--brand:#0f3b2b;--brand2:#1d5a41;--gold:#b8935a;--gold2:#d8bd86;--tint:#fbe6e8;--tintInk:#0f3b2b;--butter:#f7e7b4;--open:#d9632b;--prep:#c08a1e;--way:#3a6fb0;--done:#2f7d4f}
 html,body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -502,17 +505,39 @@ function friendly(e){
 function oops(e){console.error(e);toast(friendly(e),1)}
 
 /* ---------- BOOT & AUTH ---------- */
+// Sign-in lifetime: not ticked = until the app/tab is closed (max 12 h); ticked = 14 days.
+const KEEP_DAYS=14,SHIFT_HOURS=12,SKEY='replen-signin';
+function getSI(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
+function markSignIn(keep){try{localStorage.setItem(SKEY,JSON.stringify({at:Date.now(),keep}));sessionStorage.setItem('replen-live','1')}catch(e){}}
+function clearSignIn(){try{localStorage.removeItem(SKEY);sessionStorage.removeItem('replen-live')}catch(e){}}
+function signInExpired(){
+  const r=getSI();if(!r)return true;const age=Date.now()-r.at;
+  if(r.keep==='signup')return age>86400000;
+  if(r.keep===true)return age>KEEP_DAYS*86400000;
+  let live=false;try{live=sessionStorage.getItem('replen-live')==='1'}catch(e){}
+  return !live||age>SHIFT_HOURS*3600000;
+}
+let expiredOut=false;
+async function forceSignOut(){expiredOut=true;clearSignIn();stopAll();try{await signOut(auth)}catch(e){}}
+function watchExpiry(){
+  const chk=()=>{if(auth&&auth.currentUser&&!signingUp&&signInExpired())forceSignOut()};
+  setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+}
 async function boot(){
   if(!CONFIGURED){screen='notconfigured';render();return}
   app=initializeApp(FIREBASE_CONFIG);auth=getAuth(app);db=getFirestore(app);
   if(location.hash.indexOf('#join-')===0)joinToken=location.hash.slice(6);
+  watchExpiry();
   onAuthStateChanged(auth,async u=>{
     if(signingUp)return;
+    if(u&&signInExpired()){await forceSignOut();return}
     authUser=u;stopAll();
     if(!u){
       if(joinToken){await openJoin();screen='join'}
       else{await checkSetup();screen='login'}
-      render();return;
+      render();
+      if(expiredOut&&!joinToken){expiredOut=false;toast('Please sign in to continue')}
+      return;
     }
     if(joinToken){screen='joinSignedIn';render();return}
     if(!u.emailVerified){try{await u.reload();if(auth.currentUser&&auth.currentUser.emailVerified)await auth.currentUser.getIdToken(true)}catch(e){}}
@@ -556,7 +581,7 @@ function retryProfile(){
   return true;
 }
 function enterApp(isRetry){
-  if(!isRetry)profRetry=0;
+  if(!isRetry)profRetry=0;{const r=getSI();if(r&&r.keep==='signup')markSignIn(false)}
   screen='loading';render();
   if(profUnsub){profUnsub();profUnsub=null}
   profUnsub=onSnapshot(doc(db,'users',authUser.uid),s=>{
@@ -650,6 +675,7 @@ function renderAuth(){
   if(screen==='notconfigured'){m.innerHTML=`<div class="empty"><b>Not connected to a database yet.</b><br><br>Paste your Firebase settings into the <code>FIREBASE_CONFIG</code> section at the top of this file, then upload it again.</div>`;return}
   if(screen==='login'){m.innerHTML=`<form class="form auth" data-form="login"><h2>Sign in</h2>
     ${field('em','Email','email','email')}${field('pw','Password','password','current-password')}
+    <label class="keepme"><input type="checkbox" id="keep"><span>Keep me signed in for ${KEEP_DAYS} days<small>Only tick this on your own phone. Otherwise you'll sign in each time you open the app.</small></span></label>
     <button class="btn primary block" type="submit">Sign in</button>
     <button class="btn ghost block" style="margin-top:8px" type="button" data-act="forgot">Forgot password?</button>
     <div class="tip" style="margin-top:14px">New staff join with an invite link from a manager.</div>
@@ -936,14 +962,15 @@ function val(id){const e=document.getElementById(id);return e?e.value.trim():''}
 function pwCheck(pw,pw2){if(pw.length<8)return 'Password must be at least 8 characters.';if(pw2!==undefined&&pw!==pw2)return 'The two passwords don\'t match.';return ''}
 async function doLogin(){
   const em=val('em'),pw=document.getElementById('pw').value;if(!em||!pw)return toast('Enter your email and password',1);
-  busy=true;try{await signInWithEmailAndPassword(auth,em,pw)}catch(e){oops(e)}busy=false;
+  const keep=!!(document.getElementById('keep')||{}).checked;
+  busy=true;markSignIn(keep);try{await signInWithEmailAndPassword(auth,em,pw)}catch(e){clearSignIn();oops(e)}busy=false;
 }
 async function doSetup(){
   const nm=val('nm')||'Admin',em=val('em'),pw=document.getElementById('pw').value,pw2=document.getElementById('pw2').value;
   const bad=!em?'Enter an email address.':pwCheck(pw,pw2);if(bad)return toast(bad,1);
   signingUp=true;
   try{
-    const cred=await createUserWithEmailAndPassword(auth,em,pw);const u=cred.user;
+    markSignIn('signup');const cred=await createUserWithEmailAndPassword(auth,em,pw);const u=cred.user;
     const b=writeBatch(db);
     b.set(doc(db,'meta','config'),{adminUid:u.uid,createdAt:serverTimestamp()});
     b.set(doc(db,'users',u.uid),{name:nm,role:'main',perms:allP(true),createdAt:serverTimestamp()});
@@ -976,6 +1003,7 @@ async function doJoin(){
   if(!joinInv||Date.now()>ms(joinInv.exp))return toast('This invite has expired. Ask your manager to resend it.',1);
   signingUp=true;let u,reused=false;
   try{
+    markSignIn('signup');
     try{u=(await createUserWithEmailAndPassword(auth,em,pw)).user}
     catch(e){
       if(e.code!=='auth/email-already-in-use')throw e;
@@ -1062,7 +1090,7 @@ document.addEventListener('click',async e=>{
     case 'gologin':screen='login';render();break;
     case 'verified':checkVerified(true);break;
     case 'resendmail':if(Date.now()-lastVerifySent<60000)break;try{await sendVerify(auth.currentUser);toast('Email sent again – check Junk / Spam too')}catch(err){oops(err)}updateResendBtn();break;
-    case 'signout':closeSheet();view='board';editing=null;editCat=false;lastInvite=null;permSig='';try{await signOut(auth)}catch(err){}break;
+    case 'signout':closeSheet();view='board';editing=null;editCat=false;lastInvite=null;permSig='';clearSignIn();try{await signOut(auth)}catch(err){}break;
     case 'skipjoin':joinToken=null;clearHash();if(auth.currentUser&&auth.currentUser.emailVerified)enterApp();else{screen='verify';render()}break;
     case 'closepage':try{window.close()}catch(err){}setTimeout(()=>{$('#main').innerHTML='<div class="empty"><b>You can close this tab now.</b></div>'},300);break;
     /* app */
