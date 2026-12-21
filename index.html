@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Replen">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="no-referrer">
-<title>Replen</title>
+<title>Replen v2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -291,6 +291,41 @@ body.touring #fab,body.touring #toast{display:none!important}
 .keepme{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font-weight:700;cursor:pointer}
 .keepme input{width:20px;height:20px;margin-top:2px;accent-color:var(--green,#0f3b2b);flex:none}
 .keepme small{display:block;font-weight:400;opacity:.75;margin-top:2px}
+/* ===== v2 ===== */
+.t-list{margin:6px 0 0;padding-left:20px}.t-list li{margin:3px 0;line-height:1.35}
+.tapfx{position:fixed;z-index:60;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(201,164,92,.55);border:3px solid #fff;box-shadow:0 0 0 3px rgba(15,59,43,.5);pointer-events:none;animation:tapfx .9s ease-out forwards}
+@keyframes tapfx{0%{transform:scale(.4);opacity:1}60%{transform:scale(1);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.swipefx{position:fixed;z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;color:#fff;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.6);animation:swipefx 1.3s ease-in-out 2}
+.swipefx span{font-size:40px}
+@keyframes swipefx{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(-160px);opacity:0}}
+.pulse{animation:pulseb .65s ease-in-out 4}
+@keyframes pulseb{50%{transform:scale(1.25);box-shadow:0 0 0 6px rgba(201,164,92,.5)}}
+.card.practice{border:2px dashed var(--gold)!important}
+.practag{background:var(--gold);color:#1b1b1b;font-weight:800;font-size:12px;border-radius:8px;padding:4px 8px;margin-bottom:8px;text-align:center}
+.waitnote{font-size:13px;font-weight:700;opacity:.75;align-self:center}
+.delnote{margin-top:6px;color:#c0392b;font-size:13px}
+.hrow.deleted .hb>*:not(.delnote):not(.sbtn){opacity:.55;text-decoration:line-through}
+.arowctl{display:flex;gap:8px;flex-wrap:wrap}.arowctl .search{flex:1 1 160px;margin-top:8px}
+.arow{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.arow .at{font-size:12px;font-weight:800;min-width:46px;opacity:.8}
+.arow .ab{flex:1;min-width:0;font-size:14px;line-height:1.35}.arow small{display:block;opacity:.7;margin-top:2px}
+.arow details{margin-top:4px;font-size:13px}.arow details summary{cursor:pointer;font-weight:700;color:var(--brand)}
+.arow.t-replen-delete .ab>div:first-child,.arow.t-user-remove .ab>div:first-child{color:#c0392b;font-weight:700}
+#bellc{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d94848;color:#fff;font:800 11px/18px Nunito,sans-serif;font-style:normal;display:none}
+.permview{background:var(--bg);border-radius:12px;padding:10px 12px;margin:4px 0 8px;font-size:14px}.permview ul{margin:6px 0 0;padding-left:20px}
+.pinin{letter-spacing:6px;font-size:20px;text-align:center}
+.pinpanel{border:2px solid var(--gold)}
+.roleguide summary{cursor:pointer}.rg{padding:8px 0;border-bottom:1px solid var(--line)}.rg small{display:block;opacity:.75}
+.pchk.fixed{opacity:.6}
+.card.edited-new{border:2.5px solid var(--gold)!important;box-shadow:0 0 0 4px rgba(201,164,92,.3);animation:editglow 1.6s ease-in-out infinite}
+@keyframes editglow{50%{box-shadow:0 0 0 8px rgba(201,164,92,.12)}}
+.card.flash{animation:flashc .4s ease-in-out 4}
+@keyframes flashc{50%{transform:scale(1.02)}}
+.editbanner{background:#fff6df;color:#3a2b05;border:1.5px solid var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.editbanner .ebtxt{margin:4px 0 8px;line-height:1.4}.editbanner .btn{margin-top:0}
+#editbar{position:fixed;left:10px;right:10px;bottom:84px;z-index:7;background:#fff6df;color:#3a2b05;border:2px solid var(--gold);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(0,0,0,.18);font-size:14px;max-width:560px;margin:0 auto}
+#editbar span{flex:1;min-width:0}
+.bkrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.bkrow>div{flex:1;min-width:0}.bkrow small{display:block;opacity:.75;margin-top:2px}
 /* ===== Theme: department-store green & gold + brunch-café pastels ===== */
 :root{--bg:#f7f1e6;--card:#fffdf8;--ink:#1f2a24;--muted:#6f6a5f;--line:#e8dcc6;--brand:#0f3b2b;--brand2:#1d5a41;--gold:#b8935a;--gold2:#d8bd86;--tint:#fbe6e8;--tintInk:#0f3b2b;--butter:#f7e7b4;--open:#d9632b;--prep:#c08a1e;--way:#3a6fb0;--done:#2f7d4f}
 html,body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -340,7 +375,7 @@ nav button.on{color:var(--tintInk)}
 <div class="wrapall">
   <header>
     <div class="brand"><b>Replen</b><small id="sub"></small></div>
-    <div class="hright"><button id="helpbtn" class="hbtn" data-act="help" aria-label="Show the tour" style="display:none;font-size:20px;font-weight:800;font-family:inherit">?</button><button id="inst" class="hbtn" data-act="install" aria-label="Add to Home Screen" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7"/><path d="M8.5 11.5 12 15l3.5-3.5"/></svg></button><button id="hist" class="hbtn" data-act="hist" aria-label="Replen history" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button><button id="who" data-act="sheet"></button></div>
+    <div class="hright"><button id="bell" class="hbtn" data-act="bell" aria-label="Notifications" style="display:none;position:relative;font-size:18px">🔔<i id="bellc"></i></button><button id="helpbtn" class="hbtn" data-act="help" aria-label="Show the tour" style="display:none;font-size:20px;font-weight:800;font-family:inherit">?</button><button id="inst" class="hbtn" data-act="install" aria-label="Add to Home Screen" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7"/><path d="M8.5 11.5 12 15l3.5-3.5"/></svg></button><button id="stockbtn" class="hbtn" data-act="products" aria-label="Out of stock" style="display:none;font-size:18px">📦</button><button id="hist" class="hbtn" data-act="hist" aria-label="Replen history" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button><button id="who" data-act="sheet"></button></div>
   </header>
   <main id="main"><div class="empty">Loading…</div></main>
 </div>
@@ -349,10 +384,11 @@ nav button.on{color:var(--tintInk)}
 <button id="fab" data-act="gopost" style="display:none"></button>
 <div id="donebar" style="display:none"><span id="pcount"></span><button class="btn primary" data-act="pdone">Done</button></div>
 <div id="tour" style="display:none"><div class="t-hole"></div><div class="t-card" role="dialog" aria-live="polite"><button class="t-x" data-tour="skip" aria-label="Skip tour">✕</button><div class="t-step"></div><h3 class="t-title"></h3><p class="t-text"></p><div class="t-btns"><button class="t-skip" data-tour="skip">Skip tour</button><span style="flex:1"></span><button class="btn ghost t-back" data-tour="back">Back</button><button class="btn primary t-next" data-tour="next">Next</button></div></div></div>
+<div id="editbar" style="display:none"></div>
 <div id="toast"></div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail,EmailAuthProvider,reauthenticateWithCredential} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {getFirestore,doc,collection,query,where,onSnapshot,getDoc,getDocs,setDoc,updateDoc,deleteDoc,writeBatch,runTransaction,serverTimestamp,Timestamp,deleteField} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 /* =====================================================================
@@ -433,11 +469,32 @@ function art(kind,c,name){return `<svg viewBox="0 0 100 100" xmlns="http://www.w
 
 /* ---------- APP STATE ---------- */
 const CONFIGURED=!!(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.apiKey.indexOf('PASTE')!==0&&FIREBASE_CONFIG.projectId);
-const PERMS=[['viewStats','View Manager tab'],['viewHistory','View replen history'],['manageItems','Add & remove items'],['manageStock','Set out of stock & limits'],['editReplen','Edit replens'],['deleteReplen','Delete replens'],['manageUsers','Edit & remove users'],['invite','Send invite links']];
-const ROLE={main:'Admin',manager:'Manager',staff:'Staff'};
-const RANKR={main:3,manager:2,staff:1};
-const allP=v=>Object.fromEntries(PERMS.map(p=>[p[0],v]));
-const MGR_DEFAULT=allP(true);
+const PERMS=[['moveReplen','Update replen status (prepare & deliver)'],['editOwn','Edit their own replens (until on the way)'],['editReplen',"Edit replens (team leaders: own side only)"],['deleteReplen','Delete replens (team leaders: own side only)'],['viewHistory',"See today's replens list"],['exportExcel','Download the monthly Excel file'],['viewStats','View Manager tab'],['manageItems','Add & remove products'],['manageStock','Set out of stock / back in stock'],['manageLimits','Change Shop Floor limits'],['viewAudit','View activity log'],['invite','Send invite links'],['removeUsers','Remove users'],['changeRole','Promote / change account type (same side)'],['bothSides','Invite & remove on both sides (S Ops & Retail)'],['managePerms','Change individual permissions']];
+const PK=PERMS.map(p=>p[0]);
+// role order (lowest first). 'staff' is the original Staff role = S Ops Staff.
+const ROLES=['retail_staff','staff','retail_tl','sops_tl','retail_mgr','sops_mgr','manager','main'];
+const ROLE={retail_staff:'Retail Staff',staff:'S Ops Staff',retail_tl:'Retail Team Leader',sops_tl:'S Ops Team Leader',retail_mgr:'Retail Manager',sops_mgr:'S Ops Manager',manager:'Manager',main:'Admin'};
+const ROLE_ABOUT={
+  retail_staff:'Posts replens and edits their own until they’re on the way. Can’t prepare, deliver or delete.',
+  staff:'Posts replens, prepares and delivers them. Edits their own until they’re on the way.',
+  retail_tl:'Retail Staff + edit and delete Retail replens, and see today’s replens list.',
+  sops_tl:'S Ops Staff + edit and delete S Ops replens, today’s replens list, and set products out of stock.',
+  retail_mgr:'Runs Retail: add & remove products, Manager tab, activity log, Excel file, invites, removes and promotes Retail people.',
+  sops_mgr:'Runs S Ops: products, out of stock, Shop Floor limits, Manager tab, activity log, Excel file, invites, removes and promotes S Ops people.',
+  manager:'Full access on both sides: invites, removes and promotes anyone up to S Ops / Retail Manager. No Admin-only actions.',
+  main:'Everything, including Admin-only actions protected by a PIN.'};
+const LV={retail_staff:1,staff:1,retail_tl:2,sops_tl:2,retail_mgr:3,sops_mgr:3,manager:4,main:5};
+const SIDE={retail_staff:'retail',retail_tl:'retail',retail_mgr:'retail',staff:'sops',sops_tl:'sops',sops_mgr:'sops',manager:'all',main:'all'};
+const PRESET_ON={
+  retail_staff:['editOwn'],
+  staff:['moveReplen','editOwn'],
+  retail_tl:['editOwn','editReplen','deleteReplen','viewHistory'],
+  sops_tl:['moveReplen','editOwn','editReplen','deleteReplen','viewHistory','manageStock'],
+  retail_mgr:['editOwn','editReplen','deleteReplen','viewHistory','exportExcel','viewStats','manageItems','viewAudit','invite','removeUsers','changeRole'],
+  sops_mgr:['moveReplen','editOwn','editReplen','deleteReplen','viewHistory','exportExcel','viewStats','manageItems','manageStock','manageLimits','viewAudit','invite','removeUsers','changeRole'],
+  manager:PK.filter(k=>k!=='managePerms'),main:PK};
+const PRESET=Object.fromEntries(Object.entries(PRESET_ON).map(([r,on])=>[r,Object.fromEntries(PK.map(k=>[k,on.includes(k)]))]));
+const allP=v=>Object.fromEntries(PK.map(k=>[k,v]));
 const LOCS=['Shop Floor','Lower Ground / Order Building Room','Lower Ground Stockroom 2','Other'];
 const FIXED_LOCS=LOCS.slice(0,3);
 let deferredPrompt=null;
@@ -458,11 +515,12 @@ let app,auth,db;
 let screen='loading',authUser=null,prof=null,users=[],items=[],invites=[],setupDone=true,signingUp=false;
 let rToday=new Map(),rActive=new Map(),curDay='',dataUnsubs=[],rUnsubs=[],profUnsub=null,seeded=false,seen=null,loadedA=false,loadedT=false;
 let prodPage=0,gridPage=0,verifyTimer=null,lastVerifySent=0,resendTimer=null;
+let dailyBackupDoneX=0,notices=[],noticesLoaded=false,auditUnsub=null,auditDay=null,auditRows=[],auditF='all';
 let view='board',filter='active',editing=null,editDraft=null,editCat=false,catArm=null,delArm=null,teamArm=null,lastInvite=null;
 let msaveArm=null,joinToken=null,joinInv=null,joinWhy='',busy=false,permSig='';
 let draft={loc:'',items:[],urgent:false,note:''};
 try{const d=JSON.parse(localStorage.getItem('replen-draft')||'null');if(d&&Array.isArray(d.items))draft=d}catch(e){}
-function saveDraft(){try{localStorage.setItem('replen-draft',JSON.stringify(draft))}catch(e){}}
+function saveDraft(){if(tourDemo)return;try{localStorage.setItem('replen-draft',JSON.stringify(draft))}catch(e){}}
 
 /* ---------- SMALL HELPERS ---------- */
 function pad(n){return String(n).padStart(2,'0')}
@@ -477,15 +535,48 @@ function ms(t){return t&&t.toMillis?t.toMillis():(+t||0)}
 function qtyText(l){return l.unit==='units'?l.qty+' unit'+(l.qty==1?'':'s'):l.qty+' × '+(UL[l.unit]||l.unit)}
 function toast(msg,err){const t=$('#toast');t.textContent=msg;t.className='show'+(err?' err':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='',3000)}
 function randToken(){const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')}
-function can(p){return !!prof&&(prof.role==='main'||!!(prof.perms&&prof.perms[p]))}
-function showTeam(){return can('manageUsers')||can('invite')}
-function canProducts(){return can('manageItems')||can('manageStock')}
-function showMgr(){return can('viewStats')||canProducts()}
-function canManage(t){if(!prof||t.id===prof.id||t.role==='main')return false;if(prof.role==='main')return true;return can('manageUsers')&&RANKR[t.role]<RANKR[prof.role]}
-function rolesICanAssign(){return prof.role==='main'?['manager','staff']:['staff']}
-function grantable(){return PERMS.filter(([k])=>can(k))}
+function permOf(u,k){if(!u)return false;if(u.role==='main')return true;const p=u.perms||{};if(k in p)return !!p[k];if(k==='removeUsers'&&('manageUsers' in p))return !!p.manageUsers;return !!(PRESET[u.role]||{})[k]}
+function effPerms(u){return Object.fromEntries(PK.map(k=>[k,permOf(u,k)]))}
+function can(p){return permOf(prof,p)}
+function lv(r){return LV[r]||0}
+function isAdmin(){return !!prof&&prof.role==='main'}
+function mySide(){return prof?SIDE[prof.role]||'none':'none'}
+function sideOk(r){return mySide()==='all'||SIDE[r]===mySide()||can('bothSides')}
+// people you can invite / remove: below you on your side (or either side with "both sides"); with "both sides" also the other side's equal
+function reach(r){if(!prof||r==='main')return false;if(lv(r)<lv(prof.role)&&sideOk(r))return true;return can('bothSides')&&mySide()!=='all'&&lv(r)===lv(prof.role)&&SIDE[r]!==mySide()}
+function basic(){return !prof||lv(prof.role)<=1}
+function showTeam(){return can('removeUsers')||can('invite')||can('managePerms')||isAdmin()}
+function showMgr(){return can('viewStats')||can('viewAudit')}
+function canProducts(){return can('manageItems')||can('manageStock')||can('manageLimits')}
+function canRemove(t){if(!prof||t.id===prof.id||t.role==='main')return false;return reach(t.role)&&(isAdmin()||can('removeUsers'))}
+function canEditPerms(t){if(!prof||t.id===prof.id||t.role==='main')return false;if(isAdmin())return true;return (can('managePerms')||can('changeRole'))&&lv(t.role)<lv(prof.role)&&sideOk(t.role)&&rolesFor(t).length>1}
+// account types you may move someone to: Admin any; others only within that person's side and below yourself
+function rolesFor(t){if(isAdmin())return ROLES.filter(r=>r!=='main');return ROLES.filter(r=>r!=='main'&&lv(r)<lv(prof.role)&&SIDE[r]===SIDE[t.role]&&sideOk(r))}
+function canManage(t){return canRemove(t)||canEditPerms(t)}
+function rolesICanInvite(){if(!prof||!can('invite'))return[];return ROLES.filter(r=>reach(r))}
+
+function canCustomPerms(){return isAdmin()||can('managePerms')}
+function mySideOf(){return mySide()}
+function replenSide(r){return r.side||''}
+function sideReplenOk(r){return lv(prof.role)>=3||replenSide(r)===mySide()}
+function grantable(){return isAdmin()?PERMS:PERMS.filter(([k])=>can(k))}
+function samePerms(a,b){return PK.every(k=>!!a[k]===!!b[k])}
+function needsPinFor(role,perms){return isAdmin()&&(lv(role)>=3||!samePerms(perms,PRESET[role]))}
 function roleLabel(u){return ROLE[u.role]||'Staff'}
-function avc(u){return u.role==='main'?'#c9a7e8':u.role==='manager'?'#e3b25a':'#9cc58a'}
+function avc(u){return u.role==='main'?'#c9a7e8':lv(u.role)>=3?'#e3b25a':SIDE[u.role]==='retail'?'#f2a7b8':'#9cc58a'}
+function canMove(){return can('moveReplen')}
+function canEditR(r){return !!r&&!r.deleted&&r.id!=='demo'&&((can('editReplen')&&sideReplenOk(r))||(can('editOwn')&&r.byUid===authUser.uid&&(r.status==='open'||r.status==='prep')))}
+function canDelR(r){return !!r&&!r.deleted&&r.id!=='demo'&&can('deleteReplen')&&sideReplenOk(r)}
+function itemsText(list){return (list||[]).map(l=>`${l.name} – ${qtyText(l)}`).join('; ')}
+function auditRec(b,type,o){
+  // every change is written in the same batch as an activity-log entry (the database rules insist on it for replens & people)
+  const now=Date.now(),ref=o.id?doc(db,'audit',o.id):doc(collection(db,'audit'));
+  const rec={type,target:o.target||'',targetName:String(o.name||'').slice(0,120),summary:String(o.summary||'').slice(0,600),by:prof.name,byUid:authUser.uid,byRole:prof.role,at:now,day:todayKey(now),ym:ymKey(now)};
+  if(o.before!==undefined)rec.before=String(o.before).slice(0,600);if(o.after!==undefined)rec.after=String(o.after).slice(0,600);
+  b.set(ref,rec);
+  if(o.notify){b.set(doc(collection(db,'notices')),{type,summary:rec.summary,targetName:rec.targetName,by:prof.name,byUid:authUser.uid,byRole:prof.role,at:now,ym:rec.ym,audit:ref.id})}
+  return ref.id;
+}
 function D(){return editing?editDraft:draft}
 function itemByName(n){return items.find(x=>x.name.toLowerCase()===String(n).toLowerCase())}
 function itemLimit(n){const c=itemByName(n);return c&&c.maxShop>0?c.maxShop:0}
@@ -493,31 +584,40 @@ function limitFor(d,n){return d.loc===LIMIT_LOC?itemLimit(n):0}
 function enforceLimits(d,say){let hit='';d.items.forEach(l=>{const lim=limitFor(d,l.name);if(!lim)return;if(l.unit!=='units'){l.unit='units';l.qty=lim;hit=l.name}if((+l.qty||0)>lim){l.qty=lim;hit=l.name}});if(hit&&say)toast(`${hit}: max ${itemLimit(hit)} units to ${LIMIT_LOC}`);return hit}
 function isOOS(n){const c=itemByName(n);return !!(c&&c.oos)}
 function icon(n,size){const c=itemByName(n);const sp=artFor(n);const col=sp?sp[1]:'#d9d3c7';const key=String(n).toLowerCase(),bp=PHOTOS[key],wb=!!bp&&WHITE_BG.has(key)&&!(c&&c.photo);const inner=c&&c.photo?`<img src="${esc(c.photo)}" alt="">`:bp?`<img class="pp${wb?' pw':''}" src="${bp}" alt="">`:art(sp?sp[0]:'',col,n);return `<span class="ic ${size||''}" style="background:${wb?'#fff':shade(col,.8)}">${inner}</span>`}
-function reqs(){return [...new Map([...rActive,...rToday]).values()]}
+function reqsAll(){return [...new Map([...rActive,...rToday]).values()]}
+function reqs(){return reqsAll().filter(r=>!r.deleted)}
 function getR(id){return rToday.get(id)||rActive.get(id)}
 function clearHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function inviteURL(t){return location.origin+location.pathname+'#join-'+t}
 function friendly(e){
   const c=(e&&e.code)||'';
-  const M={'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email address doesn\'t look right.','auth/email-already-in-use':'An account with that email already exists. Try signing in instead.','auth/weak-password':'Password is too weak – use at least 8 characters.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection. Check your signal and try again.','auth/user-disabled':'This account has been disabled.','permission-denied':'You don\'t have permission to do that.','unavailable':'Can\'t reach the database. Check your internet connection.','invite-failed':'This invite link can no longer be used. Ask your manager to resend it.','setup-failed':'The Admin account has already been set up. Please sign in instead.','already-member':'You already have an account in this team – just sign in instead.'};
+  const M={'auth/too-many-requests':'Too many attempts – sign-in is paused for a while. Wait a few minutes, or tap Forgot password.','auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email address doesn\'t look right.','auth/email-already-in-use':'An account with that email already exists. Try signing in instead.','auth/weak-password':'Password is too weak – use at least 8 characters.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection. Check your signal and try again.','auth/user-disabled':'This account has been disabled.','permission-denied':'You don\'t have permission to do that.','unavailable':'Can\'t reach the database. Check your internet connection.','invite-failed':'This invite link can no longer be used. Ask your manager to resend it.','setup-failed':'The Admin account has already been set up. Please sign in instead.','already-member':'You already have an account in this team – just sign in instead.'};
   return M[c]||M[c.replace('firestore/','')]||('Something went wrong'+(c?' ('+c+')':'')+'. Please try again.');
 }
 function oops(e){console.error(e);toast(friendly(e),1)}
 
 /* ---------- BOOT & AUTH ---------- */
-// Sign-in lifetime: not ticked = until the app/tab is closed (max 12 h); ticked = 14 days.
-const KEEP_DAYS=14,SHIFT_HOURS=12,SKEY='replen-signin';
+// Sign-in lifetime: not ticked = until the app/tab is closed, or 3 hours with no activity; ticked = 14 days.
+const APP_VERSION='2.5';
+const LOGIN_TRIES=5,LOCK_MIN=15,PIN_TRIES=5;
+const KEEP_DAYS=14,IDLE_HOURS=3,SKEY='replen-signin',AKEY='replen-act';
+let lastActW=0;
+function touchAct(force){const n=Date.now();if(!force&&n-lastActW<20000)return;lastActW=n;try{localStorage.setItem(AKEY,String(n))}catch(e){}}
+function lastAct(){try{return +localStorage.getItem(AKEY)||0}catch(e){return 0}}
+['pointerdown','keydown','touchstart','wheel','scroll'].forEach(ev=>window.addEventListener(ev,()=>touchAct(),{passive:true,capture:true}));
 function getSI(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
-function markSignIn(keep){try{localStorage.setItem(SKEY,JSON.stringify({at:Date.now(),keep}));sessionStorage.setItem('replen-live','1')}catch(e){}}
+function markSignIn(keep){touchAct(true);try{localStorage.setItem(SKEY,JSON.stringify({at:Date.now(),keep}));sessionStorage.setItem('replen-live','1')}catch(e){}}
 function clearSignIn(){try{localStorage.removeItem(SKEY);sessionStorage.removeItem('replen-live')}catch(e){}}
 function signInExpired(){
   const r=getSI();if(!r)return true;const age=Date.now()-r.at;
   if(r.keep==='signup')return age>86400000;
   if(r.keep===true)return age>KEEP_DAYS*86400000;
   let live=false;try{live=sessionStorage.getItem('replen-live')==='1'}catch(e){}
-  return !live||age>SHIFT_HOURS*3600000;
+  const idle=Date.now()-Math.max(lastAct(),r.at);
+  if(live&&idle>IDLE_HOURS*3600000){expiredWhy='idle';return true}
+  return !live;
 }
-let expiredOut=false;
+let expiredOut=false,expiredWhy='';
 async function forceSignOut(){expiredOut=true;clearSignIn();stopAll();try{await signOut(auth)}catch(e){}}
 function watchExpiry(){
   const chk=()=>{if(auth&&auth.currentUser&&!signingUp&&signInExpired())forceSignOut()};
@@ -536,7 +636,7 @@ async function boot(){
       if(joinToken){await openJoin();screen='join'}
       else{await checkSetup();screen='login'}
       render();
-      if(expiredOut&&!joinToken){expiredOut=false;toast('Please sign in to continue')}
+      if(expiredOut&&!joinToken){expiredOut=false;toast(expiredWhy==='idle'?`Signed out after ${IDLE_HOURS} hours with no activity – please sign in again`:'Please sign in to continue');expiredWhy=''}
       return;
     }
     if(joinToken){screen='joinSignedIn';render();return}
@@ -592,6 +692,7 @@ function enterApp(isRetry){
     const sig=prof.role+JSON.stringify(prof.perms||{});
     if(sig!==permSig||screen!=='app'){permSig=sig;startData()}
     const first=screen!=='app';screen='app';render();
+    if(first&&isAdmin()&&Date.now()-lastFull()>7*86400000)setTimeout(()=>{if(screen==='app'&&!tourOn)toast('💾 Time for a full backup – Team tab → Download full backup')},4000);
     if(first){let seen=false;try{seen=localStorage.getItem('replen-tour-'+authUser.uid)==='1'}catch(e){}if(!seen)setTimeout(()=>{if(screen==='app'&&!tourOn)startTour()},900)}
   },e=>{console.error(e);if(retryProfile())return;screen='noaccess';render()});
 }
@@ -603,10 +704,55 @@ function startData(){
     items=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((a.order??0)-(b.order??0))||a.name.localeCompare(b.name));
     if(!items.length&&prof&&prof.role==='main'&&!seeded){seeded=true;seedItems()}
     else if(items.length&&prof&&prof.role==='main'&&!seeded){seeded=true;syncItems()}
+    if(items.length)autoDailyBackup();
     refreshItems();
   },onErr));
   if(can('invite'))dataUnsubs.push(onSnapshot(collection(db,'invites'),s=>{invites=s.docs.map(d=>({token:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));if(screen==='app'&&view==='team')renderMain()},onErr));
   subReplens();
+  if(isAdmin()&&pinSet===null)loadPinSet();
+  notices=[];noticesLoaded=false;
+  if(lv(prof.role)>=3){const n=new Date(),yms=[ymKey(n),ymKey(new Date(n.getFullYear(),n.getMonth()-1,1))];
+    dataUnsubs.push(onSnapshot(query(collection(db,'notices'),where('ym','in',yms)),x=>{
+      const list=x.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);
+      if(noticesLoaded){const old=new Set(notices.map(y=>y.id));const fresh=list.filter(y=>!old.has(y.id)&&y.byUid!==authUser.uid);if(fresh.length){buzz([30,40,30]);toast('🔔 '+fresh[0].summary+' – by '+fresh[0].by)}}
+      notices=list;noticesLoaded=true;if(screen==='app')renderHeader()},onErr))}
+}
+function seenKey(){return 'replen-seen-'+(authUser?authUser.uid:'')}
+function unreadNotices(){let t=0;try{t=+localStorage.getItem(seenKey())||0}catch(e){}return notices.filter(x=>x.at>t&&x.byUid!==authUser.uid).length}
+const AICON={'replen.create':'🆕','replen.status':'🔄','replen.edit':'✏️','replen.delete':'🗑','item.add':'📦','item.remove':'📦','item.stock':'📦','item.limit':'📦','item.photo':'📦','user.remove':'🚫','user.perms':'🔑','invite.create':'✉️','invite.cancel':'✖️','admin.pin':'🔒','item.restore':'🗂','admin.backup':'💾'};
+const AF=[['all','All'],['replen','Replens'],['delete','Deleted'],['edit','Edits'],['team','Team'],['item','Products']];
+function aMatch(x,f){return f==='all'||(f==='replen'&&x.type.startsWith('replen.'))||(f==='delete'&&x.type==='replen.delete')||(f==='edit'&&x.type==='replen.edit')||(f==='team'&&(x.type.startsWith('user.')||x.type.startsWith('invite.')||x.type==='admin.pin'||x.type==='admin.backup'))||(f==='item'&&x.type.startsWith('item.'))}
+function auditRow(x,withDate){return `<div class="arow t-${x.type.replace('.','-')}"><div class="at">${withDate?new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'<br>':''}${hm(x.at)}</div><div class="ab"><div><span class="aic">${AICON[x.type]||'•'}</span> ${esc(x.summary)}</div><small>by <b>${esc(x.by)}</b> · ${esc(ROLE[x.byRole]||x.byRole||'')}</small>${x.before||x.after?`<details><summary>Details</summary>${x.before?`<div><b>Before:</b> ${esc(x.before)}</div>`:''}${x.after?`<div><b>After:</b> ${esc(x.after)}</div>`:''}</details>`:''}</div></div>`}
+function openNotices(){
+  try{localStorage.setItem(seenKey(),String(Date.now()))}catch(e){}renderHeader();
+  $('#sheetbox').innerHTML=`<h3>🔔 Notifications</h3><div class="tip">People removed, permission changes, deleted replens, product restores and Admin PIN changes from the last two months.</div>
+    ${notices.length?notices.slice(0,60).map(x=>auditRow(x,true)).join(''):'<div class="empty small">Nothing yet.</div>'}
+    ${can('viewAudit')?'<button class="btn primary block" data-act="goaudit">Open the full activity log</button>':''}<button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Close</button>`;
+  $('#sheet').classList.add('show');$('#sheetbox').scrollTop=0;
+}
+function stopAudit(){if(auditUnsub){auditUnsub();auditUnsub=null}}
+function subAudit(){stopAudit();auditRows=[];auditUnsub=onSnapshot(query(collection(db,'audit'),where('day','==',auditDay)),x=>{auditRows=x.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);if(view==='audit')renderAList()},onErr)}
+function renderAudit(){
+  if(!auditDay)auditDay=todayKey();
+  $('#main').innerHTML=`<section class="stats"><h2>Activity log</h2><div class="tip">Every replen posted, moved, edited or deleted, plus team and product changes – with who did it and when. Entries can’t be changed or deleted.</div>
+    <div class="arowctl"><input type="date" id="aday" class="search" value="${auditDay}" max="${todayKey()}"><input id="aq" class="search" placeholder="🔍 Search name, #, item…" autocomplete="off"></div>
+    <div class="chips">${AF.map(([k,l])=>`<button class="chip ${auditF===k?'on':''}" data-act="afilter" data-v="${k}">${l}</button>`).join('')}</div>
+    <div id="alist"></div></section>`;
+  $('#aq').addEventListener('input',renderAList);
+  $('#aday').addEventListener('change',e=>{if(!e.target.value)return;auditDay=e.target.value;subAudit();renderAList()});
+  subAudit();renderAList();
+}
+function renderAList(){
+  const el=$('#alist');if(!el)return;const q=($('#aq')&&$('#aq').value||'').trim().toLowerCase();
+  const l=auditRows.filter(x=>aMatch(x,auditF)&&(!q||[x.summary,x.by,x.targetName,x.before,x.after].join(' ').toLowerCase().includes(q)));
+  el.innerHTML=l.length?l.map(x=>auditRow(x,false)).join(''):`<div class="empty small">No activity${auditF!=='all'||q?' matches':''} on this day.</div>`;
+}
+async function openReplenLog(id){
+  const r=getR(id);
+  $('#sheetbox').innerHTML=`<h3>Every change to ${r?'#'+r.no:'this replen'}</h3><div id="rlogl"><div class="empty small">Loading…</div></div><button class="btn ghost block" data-act="closesheet">Close</button>`;
+  $('#sheet').classList.add('show');$('#sheetbox').scrollTop=0;
+  try{const x=await getDocs(query(collection(db,'audit'),where('target','==',id)));const l=x.docs.map(d=>d.data()).sort((a,b)=>a.at-b.at);
+    $('#rlogl').innerHTML=l.length?l.map(y=>auditRow(y,true)).join(''):'<div class="empty small">No changes recorded yet. (Replens posted before Replen v2 only have their latest details.)</div>'}catch(e){oops(e)}
 }
 function subReplens(){
   rUnsubs.forEach(u=>u());rUnsubs=[];curDay=todayKey();rToday=new Map();rActive=new Map();seen=null;loadedA=loadedT=false;
@@ -619,7 +765,7 @@ function onReplens(){
   if(seen){const fresh=all.filter(r=>!seen.has(r.id)&&r.byUid!==authUser.uid&&r.status==='open');if(fresh.length){buzz([40,60,40]);toast(`New replen #${fresh[0].no} from ${fresh[0].by}`)}}
   seen=new Set(all.map(r=>r.id));
   if(screen!=='app')return;
-  renderHeader();
+  renderHeader();updateEditBar();
   if(view==='board')renderBoard();else if(view==='stats')renderStats();
 }
 function refreshItems(){if(screen!=='app')return;if(view==='products'){if(!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.lim))renderPList();return}if(view==='new'&&$('#grid')){renderGrid($('#q').value);renderLines()}else if(view==='board')renderBoard();else if(view==='stats')renderStats()}
@@ -635,9 +781,128 @@ async function syncItems(){
       if(c.maxShop===undefined&&DEFAULT_LIMITS.test(nm))upd.maxShop=10;
       if(Object.keys(upd).length){b.update(doc(db,'items',c.id),upd);n++}
     });
-    SEED_ITEMS.forEach((name,i)=>{if(!names.has(name.toLowerCase())){b.set(doc(collection(db,'items')),{name,order:i,oos:false,maxShop:DEFAULT_LIMITS.test(name)?10:null});names.add(name.toLowerCase());n++}});
     if(n)await b.commit();
   }catch(e){console.error(e)}
+}
+/* ---------- PRODUCT BACKUPS ---------- */
+function canBackup(){return isAdmin()||can('manageItems')||can('manageStock')||can('manageLimits')}
+function itemsSnapshot(){
+  const list=items.map(c=>{const o={id:c.id,name:c.name,order:c.order??0,oos:!!c.oos};if(c.maxShop>0)o.maxShop=c.maxShop;if(c.photo)o.photo=c.photo;return o});
+  let photos=true;if(JSON.stringify(list).length>850000){list.forEach(o=>delete o.photo);photos=false}
+  return {list,photos};
+}
+async function makeBackup(id,reason){
+  if(!canBackup()||!items.length)return false;
+  try{const ref=doc(db,'itemBackups',id);const ex=await getDoc(ref);if(ex.exists())return false;
+    const {list,photos}=itemsSnapshot();
+    await setDoc(ref,{at:Date.now(),by:prof.name,byUid:authUser.uid,reason,count:list.length,oosCount:list.filter(x=>x.oos).length,photos,items:list});return true}
+  catch(e){console.error(e);return false}
+}
+let dailyBackupDone=false;
+function autoDailyBackup(){if(dailyBackupDone||!canBackup()||!items.length)return;dailyBackupDone=true;makeBackup('day-'+todayKey(),'Daily automatic backup')}
+function beforeChangeBackup(){const d=new Date();return makeBackup(`hr-${todayKey()}-${pad(d.getHours())}`,'Automatic backup before removing products')}
+async function openBackups(){
+  $('#sheetbox').innerHTML=`<h3>🗂 Product backups</h3><div class="tip">A copy of the whole product list (names, out of stock, limits, photos) is saved every day, before products are removed (at most once an hour), and whenever someone taps Back up now. Backups can’t be changed or deleted.${isAdmin()?' You can restore any of them with your Admin PIN.':' Only the Admin can restore a backup.'}</div>
+    <button class="btn primary block" data-act="backupnow">Back up now</button><div id="bklist"><div class="empty small">Loading…</div></div><button class="btn ghost block" data-act="closesheet">Close</button>`;
+  $('#sheet').classList.add('show');$('#sheetbox').scrollTop=0;
+  try{const x=await getDocs(collection(db,'itemBackups'));const l=x.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at).slice(0,60);
+    const cur=new Set(items.map(c=>c.name.toLowerCase()));
+    $('#bklist').innerHTML=l.length?l.map(b=>{const names=(b.items||[]).map(i=>i.name.toLowerCase());const miss=names.filter(n=>!cur.has(n)).length,extra=[...cur].filter(n=>!names.includes(n)).length;
+      return `<div class="bkrow"><div><b>${new Date(b.at).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})} ${hm(b.at)}</b> · ${b.count} products${b.oosCount?` · ${b.oosCount} out of stock`:''}<small>${esc(b.reason||'')} · by ${esc(b.by||'')}${b.photos===false?' · without photos':''}</small><small>${miss||extra?`Differs from now: ${miss?miss+' product'+(miss>1?'s':'')+' no longer on the list':''}${miss&&extra?', ':''}${extra?extra+' added since':''}`:'Same products as now'}</small></div>${isAdmin()?`<button class="sbtn" data-act="restore" data-v="${b.id}">Restore</button>`:''}</div>`}).join(''):'<div class="empty small">No backups yet.</div>'}
+  catch(e){oops(e)}
+}
+async function restoreBackup(id){
+  if(!isAdmin())return;
+  let b;try{const x=await getDoc(doc(db,'itemBackups',id));if(!x.exists())return toast('Backup not found',1);b=x.data()}catch(e){return oops(e)}
+  if(!await requirePin('Restoring a product backup replaces the whole product list – it needs your Admin PIN.'))return;
+  await makeBackup('pre-restore-'+Date.now(),'Automatic backup taken just before a restore');
+  try{
+    const keep=new Set((b.items||[]).map(i=>i.id)),ops=[];
+    (b.items||[]).forEach(i=>{const cur=items.find(c=>c.id===i.id);const data={name:i.name,order:i.order??0,oos:!!i.oos,maxShop:i.maxShop>0?i.maxShop:null};if(i.photo)data.photo=i.photo;else if(cur&&cur.photo&&b.photos===false)data.photo=cur.photo;ops.push(['set',i.id,data])});
+    items.forEach(c=>{if(!keep.has(c.id))ops.push(['del',c.id])});
+    for(let i=0;i<ops.length;i+=400){const bt=writeBatch(db);ops.slice(i,i+400).forEach(([t,iid,data])=>t==='set'?bt.set(doc(db,'items',iid),data):bt.delete(doc(db,'items',iid)));
+      if(i===0)auditRec(bt,'item.restore',{target:id,name:'Product list',notify:true,summary:`Restored the product list from the backup of ${new Date(b.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} (${b.count} products)`});
+      await bt.commit()}
+    closeSheet();toast(`Product list restored – ${b.count} products`);
+  }catch(e){oops(e)}
+}
+/* ---------- FULL BACKUP (Admin) ---------- */
+function lastFull(){try{return +localStorage.getItem('replen-fullbk-'+authUser.uid)||0}catch(e){return 0}}
+function fullBackupPanel(){
+  if(!isAdmin())return '';const t=lastFull(),days=t?Math.floor((Date.now()-t)/86400000):null;
+  return `<div class="panel"><h3>💾 Full backup</h3><div class="tip">Downloads one password-protected Excel file with everything: products, every replen, the activity log, the team list, invites, notifications and product backups. Keep it somewhere safe (your laptop, OneDrive, Google Drive) – it’s your copy if anything ever happens to the database.</div>
+    <div class="tip" style="margin-top:6px">${t?`Last downloaded on this device: <b>${new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</b>${days>=7?' – <b style="color:#c0392b">time for a new one</b>':''}`:'<b style="color:#c0392b">Not downloaded on this device yet.</b>'} We suggest once a week.</div>
+    <button class="btn primary block" data-act="fullbackup">Download full backup</button></div>`;
+}
+async function fullBackup(){
+  if(!isAdmin())return;
+  if(!await requirePin('Downloading a full backup of all the data needs your Admin PIN.'))return;
+  $('#sheetbox').innerHTML=`<h3>🔒 Password for the backup file</h3><div class="tip">Excel will ask for this password every time the file is opened. Use at least 8 characters. <b>Write it down somewhere safe – it can’t be recovered.</b></div>
+    <input id="fbpw" class="search" type="password" autocomplete="new-password" placeholder="Password (at least 8 characters)"><input id="fbpw2" class="search" type="password" autocomplete="new-password" placeholder="Type it again">
+    <button class="btn primary block" data-act="fullbackupgo">Download protected backup</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Cancel</button>`;
+  $('#sheet').classList.add('show');setTimeout(()=>{const e=$('#fbpw');e&&e.focus()},150);
+}
+async function fullBackupGo(){
+  const pw=document.getElementById('fbpw').value,pw2=document.getElementById('fbpw2').value;
+  if(pw.length<8)return toast('Use at least 8 characters',1);if(pw!==pw2)return toast('The two passwords don’t match',1);
+  closeSheet();toast('Preparing the backup… this can take a few seconds');
+  const get=async(name)=>{try{const x=await getDocs(collection(db,name));return x.docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.error(name,e);return []}};
+  const [products,replens,acts,team,invs,nots,pbk]=await Promise.all(['items','replens','audit','users','invites','notices','itemBackups'].map(get));
+  try{if(!window.ExcelJS)await loadScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');if(!window.XlsxPopulate)await loadScript('https://cdn.jsdelivr.net/npm/xlsx-populate@1.21.0/browser/xlsx-populate.min.js')}
+  catch(e){return toast('Couldn’t load the Excel maker – check your internet and try again',1)}
+  const wb=new ExcelJS.Workbook();wb.creator='Replen';wb.created=new Date();
+  const XD=t=>{const v=ms(t);return v?new Date(v-new Date(v).getTimezoneOffset()*60000):null};
+  const GREEN='FF0F3B2B',RED='FFC0392B',thin={style:'thin',color:{argb:'FFBFBFBF'}},D='dd/mm/yyyy',T='hh:mm',DT='dd/mm/yyyy hh:mm';
+  const sheet=(name,title,cols,rows,after)=>{
+    const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:3}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+    ws.mergeCells(1,1,1,Math.max(2,cols.length));const t=ws.getCell(1,1);t.value=title;t.font={bold:true,size:15,color:{argb:GREEN}};ws.getRow(1).height=24;
+    const s2=ws.getCell(2,1);s2.value=`Full backup made ${new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})} by ${prof.name} · ${rows.length} rows`;s2.font={italic:true,size:10,color:{argb:'FF666666'}};
+    const data=rows.length?rows:[cols.map(()=>'')];
+    ws.addTable({name:'T'+name.replace(/[^A-Za-z]/g,''),ref:'A3',headerRow:true,style:{theme:'TableStyleMedium7',showRowStripes:true},columns:cols.map(c=>({name:c.h,filterButton:true})),rows:data});
+    cols.forEach((c,i)=>{const col=ws.getColumn(i+1);let w=c.h.length+5;data.forEach(r=>{const v=r[i];const len=v instanceof Date?(c.fmt===DT?17:c.fmt===D?11:6):String(v??'').length;if(len+3>w)w=len+3});col.width=Math.min(c.max||45,Math.max(c.min||8,w))});
+    ws.getRow(3).height=22;
+    for(let r=3;r<=3+data.length;r++){const row=ws.getRow(r);cols.forEach((c,i)=>{const cell=row.getCell(i+1);cell.border={top:thin,left:thin,bottom:thin,right:thin};
+      if(r===3){cell.font={bold:true,color:{argb:'FFFFFFFF'}};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:GREEN}};cell.alignment={vertical:'middle',wrapText:true}}
+      else{cell.alignment={vertical:'top',wrapText:!!c.wrap,horizontal:c.num?'center':undefined};if(c.fmt)cell.numFmt=c.fmt}})}
+    if(after)after(ws,data);
+  };
+  const yn=v=>v?'Yes':'No';
+  // About
+  const about=wb.addWorksheet('About');about.getColumn(1).width=28;about.getColumn(2).width=70;
+  [['Replen – full backup',''],['Made',new Date().toLocaleString('en-GB')],['Made by',prof.name],['App version',APP_VERSION],['Products',products.length],['Replens',replens.length],['Activity log entries',acts.length],['People in the team',team.length],['Invites',invs.length],['Product list backups',pbk.length],['',''],['Not included','Passwords, email addresses, the Admin PIN and product photos are never included.'],['Keep it safe','This file contains staff names and the full replen history. Don’t share it.']]
+    .forEach((r,i)=>{const row=about.getRow(i+1);row.getCell(1).value=r[0];row.getCell(2).value=r[1];row.getCell(1).font={bold:true,color:{argb:GREEN},size:i===0?16:11};row.getCell(2).alignment={wrapText:true,vertical:'top'}});
+  // Products
+  sheet('Products','Products',[{h:'Product',min:28},{h:'Order',num:1},{h:'Out of stock',num:1,min:12},{h:'Set out of stock by'},{h:'Set out of stock at',fmt:DT,min:17},{h:'Max to Shop Floor',num:1,min:12},{h:'Has own photo',num:1,min:12},{h:'ID',min:12}],
+    products.sort((a,b)=>(a.order??0)-(b.order??0)).map(c=>[c.name,c.order??0,yn(c.oos),c.oosBy||'',c.oos?XD(c.oosAt):null,c.maxShop>0?c.maxShop:'',yn(c.photo),c.id]));
+  // Replens
+  const R=[];replens.sort((a,b)=>a.at-b.at).forEach(r=>{const t=r.times||{};(r.items&&r.items.length?r.items:[{name:'',qty:'',unit:''}]).forEach(l=>R.push([XD(r.at),XD(r.at),r.no,r.loc,{retail:'Retail',sops:'S Ops',all:'Manager / Admin'}[r.side]||'',l.name,+l.qty||'',l.unit==='units'?'Units':UL[l.unit]||l.unit||'',yn(r.urgent),ST[r.status]||r.status,r.by,XD(t.prep),XD(t.way),XD(t.done),r.updatedBy||'',r.editedBy||'',XD(r.editedAt),r.editSummary||'',yn(r.deleted),r.deletedBy||'',XD(r.deletedAt),r.note||'',r.id]))});
+  sheet('Replens','Every replen',[{h:'Date',fmt:D,min:12},{h:'Posted',fmt:T,min:9},{h:'Replen #',num:1,min:10},{h:'Deliver to'},{h:'Posted by side',min:12},{h:'Item',min:22},{h:'Quantity',num:1,min:10},{h:'Size / unit',min:14},{h:'Urgent',num:1},{h:'Status',min:11},{h:'Posted by'},{h:'Prepared at',fmt:T,min:12},{h:'On the way at',fmt:T,min:14},{h:'Delivered at',fmt:T,min:13},{h:'Last updated by'},{h:'Edited by'},{h:'Edited at',fmt:DT,min:17},{h:'What was edited',wrap:1,max:45,min:20},{h:'Deleted',num:1},{h:'Deleted by'},{h:'Deleted at',fmt:DT,min:17},{h:'Note',wrap:1,max:45,min:16},{h:'ID',min:12}],R,
+    (ws,data)=>data.forEach((r,i)=>{if(r[18]==='Yes')ws.getRow(4+i).eachCell(c=>{c.font={color:{argb:RED},italic:true}})}));
+  // Activity
+  sheet('Activity','Activity log',[{h:'Date',fmt:D,min:12},{h:'Time',fmt:T,min:9},{h:'Who'},{h:'Role',min:12},{h:'Action',min:14},{h:'What happened',wrap:1,max:60,min:30},{h:'Before',wrap:1,max:45,min:16},{h:'After',wrap:1,max:45,min:16}],
+    acts.sort((a,b)=>a.at-b.at).map(a=>[XD(a.at),XD(a.at),a.by,ROLE[a.byRole]||a.byRole||'',ALABEL[a.type]||a.type,a.summary||'',a.before||'',a.after||'']));
+  // Team
+  sheet('Team','Team',[{h:'Name',min:16},{h:'Account type',min:16},{h:'Permissions',wrap:1,max:70,min:40},{h:'Joined',fmt:D,min:12},{h:'ID',min:12}],
+    team.map(u=>[u.name,ROLE[u.role]||u.role,u.role==='main'?'All permissions':permList(effPerms(u)).join(', '),XD(u.createdAt),u.id]));
+  // Invites
+  sheet('Invites','Invite links (the links themselves are not included)',[{h:'For',min:14},{h:'Account type',min:16},{h:'Made by'},{h:'Made',fmt:DT,min:17},{h:'Status',min:24,max:40},{h:'Joined as'}],
+    invs.sort((a,b)=>(a.at||0)-(b.at||0)).map(x=>[x.forName||'',ROLE[x.role]||x.role,x.by||'',XD(x.at),invStatus(x).t,x.usedBy||'']));
+  // Notifications
+  sheet('Notifications','Notifications',[{h:'Date',fmt:DT,min:17},{h:'Who',min:12},{h:'What happened',wrap:1,max:70,min:40}],nots.sort((a,b)=>a.at-b.at).map(n=>[XD(n.at),n.by||'',n.summary||'']));
+  // Product backups
+  sheet('ProductBackups','Product list backups',[{h:'Date',fmt:DT,min:17},{h:'Made by'},{h:'Why',min:24,max:40},{h:'Products',num:1},{h:'Out of stock',num:1,min:12},{h:'Product list',wrap:1,max:80,min:50}],
+    pbk.sort((a,b)=>a.at-b.at).map(b=>[XD(b.at),b.by||'',b.reason||'',b.count||0,b.oosCount||0,(b.items||[]).map(i=>i.name+(i.oos?' (out of stock)':'')+(i.maxShop>0?` [max ${i.maxShop}]`:'')).join(', ').slice(0,32000)]));
+  let blob;
+  try{const buf=await wb.xlsx.writeBuffer();const x=await XlsxPopulate.fromDataAsync(buf);blob=await x.outputAsync({type:'blob',password:pw})}
+  catch(e){console.error(e);return toast('Couldn’t make the backup file – please try again',1)}
+  const counts={replens:replens.length,products:products.length,log:acts.length,team:team.length};
+  try{const bt=writeBatch(db);auditRec(bt,'admin.backup',{target:'all',name:'Full backup',summary:`Downloaded a password-protected full backup (${counts.replens} replens, ${counts.products} products, ${counts.log} log entries, ${counts.team} people)`});await bt.commit()}catch(e){}
+  try{localStorage.setItem('replen-fullbk-'+authUser.uid,String(Date.now()))}catch(e){}
+  if(view==='team')renderTeam();
+  const name=`Replen-full-backup-${todayKey()}.xlsx`;
+  try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod/.test(navigator.userAgent)){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(`${name} downloaded – password protected`);
 }
 async function seedItems(){
   try{const b=writeBatch(db);SEED_ITEMS.forEach((n,i)=>b.set(doc(collection(db,'items')),{name:n,order:i,oos:false,maxShop:DEFAULT_LIMITS.test(n)?10:null}));await b.commit();toast('Item list created')}catch(e){seeded=false;oops(e)}
@@ -652,20 +917,24 @@ function render(){
   if(view==='stats'&&!showMgr())view='board';
   if(view==='products'&&!canProducts())view='board';
   if(view==='team'&&!showTeam())view='board';
+  if(view==='audit'&&!can('viewAudit'))view='board';
+  if(view!=='audit')stopAudit();
   renderHeader();
   const tabs=[['board','📋','Board'],['new','＋',editing?'Editing':'New replen'],...(showMgr()?[['stats','📊','Manager']]:[]),...(showTeam()?[['team','👥','Team']]:[])];
-  $('#nav').innerHTML=tabs.map(([v,i,l])=>`<button class="${v==='new'?'plus ':''}${view===v||(v==='stats'&&view==='products')?'on':''}" data-act="view" data-v="${v}"><span class="ico">${i}</span>${l}</button>`).join('');
-  renderMain();updateFab();
+  $('#nav').innerHTML=tabs.map(([v,i,l])=>`<button class="${v==='new'?'plus ':''}${view===v||(v==='stats'&&(view==='products'||view==='audit'))?'on':''}" data-act="view" data-v="${v}"><span class="ico">${i}</span>${l}</button>`).join('');
+  renderMain();updateFab();updateEditBar();
 }
 function renderHeader(){
   if(!prof)return;
   $('#who').innerHTML=`<span class="av" style="background:${avc(prof)}">${esc(initials(prof.name||'?'))}</span><span><b>${esc(prof.name)}</b><small>${esc(roleLabel(prof))}</small></span><span class="chev">▾</span>`;
   $('#hist').style.display=can('viewHistory')?'':'none';
+  $('#stockbtn').style.display=canProducts()&&!showMgr()?'':'none';
   $('#helpbtn').style.display='';
+  const bell=$('#bell');bell.style.display=lv(prof.role)>=3?'':'none';const un=lv(prof.role)>=3?unreadNotices():0;$('#bellc').textContent=un?(un>9?'9+':un):'';$('#bellc').style.display=un?'':'none';
   const act=reqs().filter(r=>r.status!=='done');
   $('#sub').textContent=`${act.length} active · ${act.filter(r=>r.urgent).length} urgent`;
 }
-function renderMain(){$('#donebar').style.display=view==='products'?'':'none';if(view==='new')renderNew();else if(view==='products')renderProducts();else if(view==='stats')renderStats();else if(view==='team')renderTeam();else renderBoard()}
+function renderMain(){$('#donebar').style.display=view==='products'?'':'none';if(view==='new')renderNew();else if(view==='products')renderProducts();else if(view==='stats')renderStats();else if(view==='team')renderTeam();else if(view==='audit')renderAudit();else renderBoard()}
 
 /* ---------- RENDER: SIGN-IN SCREENS ---------- */
 function field(id,label,type,ac,val){return `<label class="lbl" for="${id}">${label}</label><input id="${id}" class="search" style="margin-top:0" type="${type}" autocomplete="${ac}" ${val?`value="${esc(val)}"`:''} ${type==='email'?'inputmode="email" autocapitalize="off"':''}>`}
@@ -675,7 +944,7 @@ function renderAuth(){
   if(screen==='notconfigured'){m.innerHTML=`<div class="empty"><b>Not connected to a database yet.</b><br><br>Paste your Firebase settings into the <code>FIREBASE_CONFIG</code> section at the top of this file, then upload it again.</div>`;return}
   if(screen==='login'){m.innerHTML=`<form class="form auth" data-form="login"><h2>Sign in</h2>
     ${field('em','Email','email','email')}${field('pw','Password','password','current-password')}
-    <label class="keepme"><input type="checkbox" id="keep"><span>Keep me signed in for ${KEEP_DAYS} days<small>Only tick this on your own phone. Otherwise you'll sign in each time you open the app.</small></span></label>
+    <label class="keepme"><input type="checkbox" id="keep"><span>Keep me signed in for ${KEEP_DAYS} days<small>Only tick this on your own phone. Otherwise you'll sign in each time you open the app, and after ${IDLE_HOURS} hours without using it.</small></span></label>
     <button class="btn primary block" type="submit">Sign in</button>
     <button class="btn ghost block" style="margin-top:8px" type="button" data-act="forgot">Forgot password?</button>
     <div class="tip" style="margin-top:14px">New staff join with an invite link from a manager.</div>
@@ -713,27 +982,33 @@ function renderAuth(){
 function matches(r,f){if(r.status==='done'&&r.day!==curDay)return false;return f==='active'?r.status!=='done':f==='mine'?r.byUid===authUser.uid:r.status===f}
 function renderBoard(){
   const all=reqs();
-  const fl=prof.role==='staff'?[['active','Active'],['way','On the way']]:[['active','Active'],['open','Unfinished'],['prep','Preparing'],['way','On the way'],['done','Done'],['mine','Posted by me']];
+  const fl=basic()?[['active','Active'],['way','On the way']]:[['active','Active'],['open','Unfinished'],['prep','Preparing'],['way','On the way'],['done','Done'],['mine','Posted by me']];
   if(!fl.some(([k])=>k===filter)){filter='active'}
   const f=filter;
-  const list=all.filter(r=>matches(r,f));
+  let list=all.filter(r=>matches(r,f));
+  if(tourDemo&&demoCard)list=[demoCard,...list];
   list.sort((a,b)=>f==='done'?((b.times&&b.times.done||0)-(a.times&&a.times.done||0)):((a.status==='done')-(b.status==='done'))||(b.urgent-a.urgent)||(a.at-b.at));
   $('#main').innerHTML=`<div class="chips boardchips">${fl.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="filter" data-v="${k}">${l}<i>${all.filter(r=>matches(r,k)).length}</i></button>`).join('')}</div><div class="chiphelp">${{active:'Everything not delivered yet',open:'Not started yet',prep:'Being prepared',way:'On the way',done:'Delivered today',mine:'Replens you posted'}[f]}</div>
     ${list.length?list.map(card).join(''):`<div class="empty">Nothing here 🎉<br><small>Tap <b>＋ New replen</b> to post one.</small></div>`}`;
 }
 function card(r){
-  let action='';const t=r.times||{};
+  let action='';const t=r.times||{};const demo=r.id==='demo';
   const next={open:'▶ Start preparing',prep:'🚚 Mark on the way',way:'✅ Mark delivered'}[r.status];
-  if(next)action=`<button class="btn primary" data-act="adv" data-id="${r.id}">${next}</button>`;
-  if(r.status!=='open')action+=`<button class="btn ghost" data-act="back" data-id="${r.id}">Undo</button>`;
-  const extra=(can('editReplen')?`<button class="btn ghost" data-act="redit" data-id="${r.id}">Edit</button>`:'')+(can('deleteReplen')?`<button class="btn ghost danger" data-act="del" data-id="${r.id}">${delArm===r.id?'Tap to confirm':'Delete'}</button>`:'');
+  if(canMove()){
+    if(next)action=`<button class="btn primary" data-act="adv" data-id="${r.id}">${next}</button>`;
+    if(r.status!=='open')action+=`<button class="btn ghost" data-act="back" data-id="${r.id}">Undo</button>`;
+  }else if(r.status!=='done')action=`<span class="waitnote">${r.status==='open'?'Waiting for S Ops to start':r.status==='prep'?'S Ops are preparing it':'On its way to you'}</span>`;
+  const extra=(canEditR(r)?`<button class="btn ghost" data-act="redit" data-id="${r.id}">Edit</button>`:'')+(canDelR(r)?`<button class="btn ghost danger" data-act="del" data-id="${r.id}">${delArm===r.id?'Tap to confirm':'Delete'}</button>`:'')+(can('viewAudit')&&!demo?`<button class="btn ghost" data-act="rlog" data-id="${r.id}">Log</button>`:'');
   const steps=['open','prep','way','done'].map(s=>`<span class="${RANK[s]<=RANK[r.status]?'on':''}"></span>`).join('');
-  return `<article class="card ${r.urgent&&r.status!=='done'?'urgent':''} st-${r.status}">
+  const lead=!basic();
+  return `<article class="card ${r.urgent&&r.status!=='done'?'urgent':''} st-${r.status} ${demo?'practice':''} ${unseenEdit(r)?'edited-new':''}" id="card-${r.id}">
+    ${demo?'<div class="practag">PRACTICE – this is only an example, it isn’t sent</div>':''}
+    ${unseenEdit(r)?`<div class="editbanner"><div>✏️ <b>Updated by ${esc(r.editedBy||'someone')}</b> at ${hm(r.editedAt)}</div><div class="ebtxt">${esc(r.editSummary||'Details updated')}</div><button class="btn primary block" data-act="ack" data-id="${r.id}">Got it – I’ve seen the change</button></div>`:''}
     <div class="row1"><span class="tag">📍 ${esc(r.loc)}</span>${r.urgent?'<span class="urg">URGENT</span>':''}<span class="stat ${r.status}">${ST[r.status]}</span></div>
     <ul class="items">${(r.items||[]).map(l=>`<li>${icon(l.name)}<span class="nm">${esc(l.name)}${r.status!=='done'&&isOOS(l.name)?' <em class="oosb sm">Out of stock</em>':''}</span><span class="q">${esc(qtyText(l))}</span></li>`).join('')}</ul>
     ${r.note?`<div class="note">“${esc(r.note)}”</div>`:''}
     <div class="steps">${steps}</div><div class="slabels">${['open','prep','way','done'].map(x=>`<span class="${x===r.status?'cur':''}">${ST[x]}</span>`).join('')}</div>
-    <div class="meta">#${r.no} · by ${esc(r.by)} · ${ago(r.at)}${r.updatedBy&&(r.status!=='done'||prof.role!=='staff')?` · updated by ${esc(r.updatedBy)}`:''}${r.editedBy&&prof.role!=='staff'?` · edited by ${esc(r.editedBy)}`:''}${r.status==='done'&&t.done&&prof.role!=='staff'?` · done in ${dur(t.done-r.at)}`:''}</div>
+    <div class="meta">${demo?'Practice':'#'+r.no} · by ${esc(r.by)} · ${ago(r.at)}${r.updatedBy&&(r.status!=='done'||lead)?` · updated by ${esc(r.updatedBy)}`:''}${r.editedBy?` · ✏️ edited by ${esc(r.editedBy)}${r.editedAt?' at '+hm(r.editedAt):''}`:''}${r.status==='done'&&t.done&&lead?` · done in ${dur(t.done-r.at)}`:''}</div>
     <div class="acts">${action}${extra}</div>
   </article>`;
 }
@@ -819,9 +1094,10 @@ function renderStats(){
   const count=arr=>{const m={};arr.forEach(k=>m[k]=(m[k]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
   const bars=rows=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(([n,v])=>`<div class="bar"><span class="bn">${esc(n)}</span><span class="bt"><i style="width:${v/mx*100}%"></i></span><span class="bv">${v}</span></div>`).join('')||'<div class="meta">No data yet</div>'};
   const oos=items.filter(c=>c.oos);
-  const mbtn=canProducts()?`<button class="bigbtn" data-act="products"><span class="bigico">📦</span><span class="bigtx"><b>Manage products</b><small>Add new products · out of stock · Shop Floor limits · photos</small></span><span class="chev2">›</span></button>`:'';
-  if(!can('viewStats')){$('#main').innerHTML=`<section class="stats"><h2>Manager</h2>${mbtn}</section>`;return}
-  $('#main').innerHTML=`<section class="stats"><h2>Manager view</h2>${mbtn}
+  const mbtn=canProducts()?`<button class="bigbtn" data-act="products"><span class="bigico">📦</span><span class="bigtx"><b>Manage products</b><small>${[can('manageItems')&&'Add & remove products · photos',can('manageStock')&&'out of stock',can('manageLimits')&&'Shop Floor limits'].filter(Boolean).join(' · ')}</small></span><span class="chev2">›</span></button>`:'';
+  const abtn=can('viewAudit')?`<button class="bigbtn" data-act="goaudit"><span class="bigico">🧾</span><span class="bigtx"><b>Activity log</b><small>Who posted, moved, edited or deleted what – and team changes</small></span><span class="chev2">›</span></button>`:'';
+  if(!can('viewStats')){$('#main').innerHTML=`<section class="stats"><h2>Manager</h2>${mbtn}${abtn}</section>`;return}
+  $('#main').innerHTML=`<section class="stats"><h2>Manager view</h2>${mbtn}${abtn}
     <div class="kpis">
       <div class="kpi"><b>${R.length}</b><span>Replens today</span></div>
       <div class="kpi"><b>${R.filter(r=>r.status!=='done').length}</b><span>Still active</span></div>
@@ -836,8 +1112,9 @@ function renderStats(){
 }
 
 function renderProducts(){
-  $('#main').innerHTML=`<section class="stats prodview"><h2>Manage products</h2>
+  $('#main').innerHTML=`<section class="stats prodview"><h2>${can('manageItems')?'Manage products':'Out of stock'}</h2>
     ${can('manageItems')?`<div class="panel"><h3>Add a new product</h3><div class="addrow"><input id="newcat2" class="search" maxlength="80" placeholder="Product name"><button class="btn primary" data-act="catadd">Add</button></div><div class="tip" style="margin:8px 0 0">After adding, tap <b>+ Photo</b> on it to add a picture.</div></div>`:''}
+    ${can('manageItems')||isAdmin()?`<button class="sbtn" style="margin:2px 0 6px" data-act="backups">🗂 Product backups</button>`:''}
     <input id="pq" class="search" placeholder="🔍 Search products…" autocomplete="off">
     <div id="plist"></div><div id="ppager" class="pager"></div></section>`;
   prodPage=0;renderPList();$('#pq').addEventListener('input',()=>{prodPage=0;renderPList()});
@@ -856,16 +1133,21 @@ function renderPList(){
   el.style.gridTemplateColumns=wide?`repeat(${cols},minmax(0,1fr))`:'';
   el.innerHTML=list.slice(prodPage*per,prodPage*per+per).map(c=>`<div class="prow ${c.oos?'oos':''}">${icon(c.name,'md')}<div class="pmain"><b>${esc(c.name)}</b>${c.oos?' <em class="oosb sm">Out of stock</em>':''}
     <div class="pctl">
-      ${can('manageStock')?`<button class="sbtn ${c.oos?'':'red'}" data-act="oos" data-v="${c.id}">${c.oos?'Back in stock':'Set out of stock'}</button><label class="limin">Max to ${LIMIT_LOC}<input type="number" min="0" inputmode="numeric" data-lim="${c.id}" value="${c.maxShop>0?c.maxShop:''}" placeholder="None"></label>`:''}
+      ${can('manageStock')?`<button class="sbtn ${c.oos?'':'red'}" data-act="oos" data-v="${c.id}">${c.oos?'Back in stock':'Set out of stock'}</button>`:''}${can('manageLimits')?`<label class="limin">Max to ${LIMIT_LOC}<input type="number" min="0" inputmode="numeric" data-lim="${c.id}" value="${c.maxShop>0?c.maxShop:''}" placeholder="None"></label>`:''}
       ${can('manageItems')?`<label class="phbtn">${c.photo?'Change photo':'+ Photo'}<input type="file" accept="image/*" data-photo="${c.id}" style="position:absolute;width:1px;height:1px;opacity:0"></label><button class="rmb ${catArm===c.id?'arm':''}" data-act="catrm" data-v="${c.id}">${catArm===c.id?'Tap to confirm':'Remove'}</button>`:''}
     </div></div></div>`).join('')||'<div class="empty small">No products match.</div>';
   $('#ppager').innerHTML=pages>1?`<button class="pgb" data-act="ppg" data-v="-1" ${prodPage===0?'disabled':''} aria-label="Previous page">‹</button><span class="pgi">Page ${prodPage+1} of ${pages}<small>${wide?'Use the arrows or ← → keys':'Swipe or tap the arrows'}</small></span><button class="pgb" data-act="ppg" data-v="1" ${prodPage>=pages-1?'disabled':''} aria-label="Next page">›</button>`:'';
 }
 
 /* ---------- RENDER: TEAM ---------- */
-function permBox(checked){return `<div class="perms">${grantable().map(([k,l])=>`<label class="pchk"><input type="checkbox" data-p="${k}" ${checked&&checked[k]?'checked':''}><span>${l}</span></label>`).join('')}</div>${prof.role==='main'?'':'<div class="tip" style="margin-top:8px">You can only give permissions that you have yourself.</div>'}`}
-function roleSeg(sel){const r=rolesICanAssign();sel=r.includes(sel)?sel:r[r.length-1];return `<div class="seg rs">${r.map(x=>`<button class="${x===sel?'on':''}" data-act="rolepick" data-v="${x}">${ROLE[x]}</button>`).join('')}</div>`}
-function readForm(pnl){const on=pnl.querySelector('.rs button.on');const perms={};pnl.querySelectorAll('[data-p]').forEach(c=>perms[c.dataset.p]=c.checked);return {role:on?on.dataset.v:'staff',perms}}
+function permBox(checked){return `<div class="perms"><label class="pchk fixed"><input type="checkbox" checked disabled><span>Post replens (everyone)</span></label>${grantable().map(([k,l])=>`<label class="pchk"><input type="checkbox" data-p="${k}" ${checked&&checked[k]?'checked':''}><span>${l}</span></label>`).join('')}</div>${isAdmin()?'':'<div class="tip" style="margin-top:8px">You can only give permissions that you have yourself.</div>'}`}
+function readPerms(el){const o={};el.querySelectorAll('[data-p]').forEach(c=>o[c.dataset.p]=c.checked);return o}
+function permList(pm){const on=PERMS.filter(([k])=>pm[k]).map(p=>p[1]);return ['Post replens',...on]}
+let invRole=null;
+function invPermsHTML(role){
+  if(canCustomPerms())return `<label class="lbl">Permissions <small style="font-weight:400">· ticked = what a ${ROLE[role]} gets as standard</small></label>${permBox(PRESET[role])}${isAdmin()?'<div class="tip" style="margin-top:6px">🔒 Inviting a manager, or changing the ticks, needs your Admin PIN.</div>':''}`;
+  return `<div class="permview"><b>A ${ROLE[role]} can:</b><ul>${permList(PRESET[role]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="tip">Permissions come with the account type. Only the Admin can change individual permissions.</div>`;
+}
 function opensOf(x){return typeof x.opens==='number'?x.opens:(x.opened?1:0)}
 function invStatus(x){
   if(x.used)return {k:'joined',t:'Joined as '+x.usedBy,cls:'ok'};
@@ -877,7 +1159,7 @@ function invStatus(x){
   return {k:'active',t:`Active · opened ${o} of 2 · expires in ${left(ms(x.exp)-Date.now())}`,cls:'ok'};
 }
 function invWho(x){return x.forName?esc(x.forName):'<i>No name</i>'}
-function shareMsg(x){return `${x.forName?'Hi '+x.forName+', you':'You'}'ve been invited to join the Replen app as ${ROLE[x.role]}. This link makes one account, can be opened twice and expires in ${left(ms(x.exp)-Date.now())}:`}
+function shareMsg(x){return `${x.forName?'Hi '+x.forName+', you':'You'}'ve been invited to join the Replen app as ${ROLE[x.role]||'Staff'}. This link makes one account, can be opened twice and expires in ${left(ms(x.exp)-Date.now())}:`}
 function shareBox(t){
   const x=invites.find(i=>i.token===t);if(!x)return '';
   return `<div class="invcard"><div class="invhead">Link for <b>${invWho(x)}</b> · ${ROLE[x.role]} · made ${hm(x.at)}</div>
@@ -887,74 +1169,200 @@ function shareBox(t){
   <div class="tip" style="margin-top:8px">This link makes one account and can be opened twice. If it expires or is used up, tap <b>New link</b> – the old link then stops working.</div></div>`;
 }
 function memberRow(x){
-  const pl=x.role==='main'||PERMS.every(([k])=>x.perms&&x.perms[k])?'All permissions':(PERMS.filter(([k])=>x.perms&&x.perms[k]).map(p=>p[1]).join(' · ')||'Can post and update replens');
-  const m=canManage(x),showP=x.id===prof.id||prof.role==='main'||(prof.role==='manager'&&x.role==='staff');
-  return `<div class="mrow"><span class="av" style="background:${avc(x)}">${esc(initials(x.name||'?'))}</span><div class="mi"><b>${esc(x.name)}${x.id===prof.id?' (you)':''}</b><small>${showP?esc(pl):esc(ROLE[x.role]||'Staff')}</small></div>${m?`<button class="sbtn" data-act="medit" data-v="${x.id}">Edit</button><button class="sbtn red ${teamArm===x.id?'arm':''}" data-act="mdel" data-v="${x.id}">${teamArm===x.id?'Confirm':'Remove'}</button>`:''}</div>`;
+  const ep=effPerms(x),on=PK.filter(k=>ep[k]);
+  const pl=x.role==='main'||on.length===PK.length?'All permissions':permList(ep).join(' · ');
+  const showP=x.id===prof.id||isAdmin()||canEditPerms(x)||(lv(prof.role)>=3&&lv(x.role)<lv(prof.role)&&sideOk(x.role));
+  return `<div class="mrow"><span class="av" style="background:${avc(x)}">${esc(initials(x.name||'?'))}</span><div class="mi"><b>${esc(x.name)}${x.id===prof.id?' (you)':''}</b><small>${esc(roleLabel(x))}${showP?' · '+esc(pl):''}</small></div>${canEditPerms(x)?`<button class="sbtn" data-act="medit" data-v="${x.id}">Edit</button>`:''}${canRemove(x)?`<button class="sbtn red ${teamArm===x.id?'arm':''}" data-act="mdel" data-v="${x.id}">${teamArm===x.id?'Confirm':'Remove'}</button>`:''}</div>`;
+}
+const GROUPS=[['main','Admin'],['manager','Managers'],['sops_mgr','S Ops Managers'],['retail_mgr','Retail Managers'],['sops_tl','S Ops Team Leaders'],['retail_tl','Retail Team Leaders'],['staff','S Ops Staff'],['retail_staff','Retail Staff']];
+function pinPanel(){
+  if(!isAdmin())return '';
+  const why='<div class="tip" style="margin-top:8px">Needed for: changing anyone’s account type or permissions · inviting managers · invites with custom permissions · removing managers.</div>';
+  if(pinSet===false)return `<div class="panel pinpanel"><h3>🔒 Admin PIN</h3><div class="tip">Set up a 6–8 digit PIN. You’ll enter it before making Admin-only changes, so nobody else can make them from your phone.</div><button class="btn primary block" data-act="pinsetup">Set up Admin PIN</button>${why}</div>`;
+  const open=pinOpen();
+  return `<div class="panel pinpanel"><h3>${open?'🔓':'🔒'} Admin PIN</h3><div class="tip">${open?`<b>Unlocked</b> – locks again in ${Math.max(1,Math.ceil((pinUntil-Date.now())/60000))} min.`:'<b>Locked.</b> You’ll be asked for your PIN when you make an Admin-only change.'}</div>
+    <div class="shr">${open?'<button class="sbtn" data-act="pinlock">Lock now</button>':''}<button class="sbtn" data-act="pinchange">Change PIN</button><button class="sbtn" data-act="pinforgot">Forgot PIN</button></div>${why}</div>`;
 }
 function renderTeam(){
-  const groups=['main','manager','staff'].map(g=>{const l=users.filter(x=>x.role===g);return l.length?`<div class="panel"><h3>${g==='main'?'Admin':g==='manager'?'Managers':'Staff'} (${l.length})</h3>${l.map(memberRow).join('')}</div>`:''}).join('');
+  const groups=GROUPS.map(([g,t])=>{const l=users.filter(x=>(x.role||'staff')===g);return l.length?`<div class="panel"><h3>${t} (${l.length})</h3>${l.map(memberRow).join('')}</div>`:''}).join('');
+  const roles=rolesICanInvite();
   let inv='';
-  if(can('invite')){
+  if(roles.length){
+    if(!roles.includes(invRole))invRole=roles.includes('staff')?'staff':roles[0];
+    const mine=invites.filter(x=>!x.replacedBy&&(isAdmin()||x.byUid===authUser.uid||(lv(x.role)<lv(prof.role)&&sideOk(x.role))));
     inv=`<div class="panel newform"><h3>Invite someone</h3><div class="tip">New people join with a one-time link. They create their own email and password, then verify their email.</div>
       <label class="lbl">Who is this invite for?</label><input id="invfor" class="search" style="margin-top:0" maxlength="40" placeholder="Their name, e.g. Alex (helps you tell links apart)">
-      ${roleSeg('staff')}${permBox(null)}
+      <label class="lbl">Account type</label><select id="invrole" class="msel">${roles.slice().reverse().map(r=>`<option value="${r}" ${r===invRole?'selected':''}>${ROLE[r]}</option>`).join('')}</select>
+      <div class="tip" id="invabout" style="margin:-4px 0 10px">${esc(ROLE_ABOUT[invRole])}</div>
+      <div id="invperms">${invPermsHTML(invRole)}</div>
       <label class="lbl">Link expires after</label>
       <div class="seg" id="expseg">${EXP.map(([v,l],i)=>`<button class="${i===1?'on':''}" data-act="exppick" data-v="${v}">${l}</button>`).join('')}</div>
       <button class="btn primary block" data-act="minv">Create invite link</button>
       ${lastInvite?shareBox(lastInvite):''}
-      ${invites.length?'<label class="lbl">Recent invites</label>':''}
-      ${invites.filter(x=>!x.replacedBy).slice(0,10).map(x=>{const st=invStatus(x);return `<div class="inv ${x.token===lastInvite?'cur':''}"><span><b>${invWho(x)}</b> · ${ROLE[x.role]} · made ${new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} ${hm(x.at)}<br><span class="${st.cls}">${esc(st.t)}</span></span>${st.k==='active'?`<button class="sbtn" data-act="showinv" data-v="${x.token}">Share</button><button class="sbtn red" data-act="cancelinv" data-v="${x.token}">Cancel</button>`:st.k==='joined'?'':`<button class="sbtn" data-act="resend" data-v="${x.token}">New link</button>`}</div>`}).join('')}
+      ${mine.length?'<label class="lbl">Recent invites</label>':''}
+      ${mine.slice(0,10).map(x=>{const st=invStatus(x);return `<div class="inv ${x.token===lastInvite?'cur':''}"><span><b>${invWho(x)}</b> · ${ROLE[x.role]||x.role} · made ${new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} ${hm(x.at)}${x.by&&x.byUid!==authUser.uid?' by '+esc(x.by):''}<br><span class="${st.cls}">${esc(st.t)}</span></span>${st.k==='active'?`<button class="sbtn" data-act="showinv" data-v="${x.token}">Share</button><button class="sbtn red" data-act="cancelinv" data-v="${x.token}">Cancel</button>`:st.k==='joined'?'':`<button class="sbtn" data-act="resend" data-v="${x.token}">New link</button>`}</div>`}).join('')}
     </div>`;
   }
+  const sideName={sops:'S Ops',retail:'Retail'}[mySide()];
+  const doing=[can('invite')&&'invite',can('removeUsers')&&'remove',can('changeRole')&&'promote'].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1');
+  const intro=isAdmin()?'You can manage everyone. Admin-only changes need your PIN.':mySide()==='all'?`You can ${doing} people on both sides, up to S Ops / Retail Manager. Promotions stay on the same side.`:doing?`You can ${doing} ${can('bothSides')?'S Ops and Retail':sideName} people below you. Only the Admin can change individual permissions.`:'';
   $('#main').innerHTML=`<section class="stats"><h2>Team</h2>
-    <div class="tip">You're signed in as <b>${esc(prof.name)}</b> (${ROLE[prof.role]}). ${prof.role==='main'?'You can manage everyone.':prof.role==='manager'?'You can manage Staff, but not other Managers or the Admin.':'You can invite Staff.'}</div>
-    ${groups}${inv}</section>`;
+    <div class="tip">You're signed in as <b>${esc(prof.name)}</b> (${ROLE[prof.role]||'Staff'}). ${intro}</div>
+    ${pinPanel()}${fullBackupPanel()}${groups}${inv}
+    <details class="panel roleguide"><summary><b>What each account type can do</b></summary>${ROLES.slice().reverse().map(r=>`<div class="rg"><b>${ROLE[r]}</b><small>${esc(ROLE_ABOUT[r])}</small></div>`).join('')}</details></section>`;
 }
 function openMember(id){
-  const x=users.find(y=>y.id===id);if(!x||!canManage(x))return;
+  const x=users.find(y=>y.id===id);if(!x||!canEditPerms(x))return;
+  const roles=rolesFor(x);
   $('#sheetbox').innerHTML=`<h3>Edit ${esc(x.name)}</h3><div class="panel" style="margin:0;padding:0;background:none">
-    ${prof.role==='main'?roleSeg(x.role):`<div class="tip">Role: ${ROLE[x.role]}</div>`}
-    ${permBox(x.perms)}
-    <button class="btn primary block" data-act="msave" data-v="${x.id}">Save changes</button><div class="tip" style="margin-top:8px;text-align:center">You'll be asked to confirm.</div></div>`;
+    <label class="lbl">Account type</label><select id="mrole" class="msel">${roles.slice().reverse().map(r=>`<option value="${r}" ${r===x.role?'selected':''}>${ROLE[r]}</option>`).join('')}</select>
+    <div class="tip" style="margin:-4px 0 8px">Changing the account type resets the ticks to that type’s standard permissions.</div>
+    <div id="mperms">${canCustomPerms()?permBox(effPerms(x)):`<div class="permview"><b>They’ll get the standard permissions for the account type you pick.</b><div class="tip" style="margin:4px 0 0">Only the Admin can change individual permissions.</div></div>`}</div>
+    ${isAdmin()?'<div class="tip" style="margin-top:6px">🔒 Saving needs your Admin PIN.</div>':''}
+    <button class="btn primary block" data-act="msave" data-v="${x.id}">Save changes</button><div class="tip" style="margin-top:8px;text-align:center">You'll be asked to confirm${isAdmin()?'':' and type your password'}. The change is recorded in the activity log.</div></div>`;
   msaveArm=null;$('#sheet').classList.add('show');
 }
 function openAccount(){
   $('#sheetbox').innerHTML=`<h3>Your account</h3>
-    <div class="mrow"><span class="av" style="background:${avc(prof)}">${esc(initials(prof.name||'?'))}</span><div class="mi"><b>${esc(prof.name)}</b><small>${esc(authUser.email||'')}</small><small>${ROLE[prof.role]}</small></div></div>
-    <label class="lbl">Your permissions</label><div class="tip" style="margin:0 0 12px">${prof.role==='main'?'All permissions':esc(PERMS.filter(([k])=>prof.perms&&prof.perms[k]).map(p=>p[1]).join(' · ')||'Post and update replens')}</div>
+    <div class="mrow"><span class="av" style="background:${avc(prof)}">${esc(initials(prof.name||'?'))}</span><div class="mi"><b>${esc(prof.name)}</b><small>${esc(authUser.email||'')}</small><small>${ROLE[prof.role]||'Staff'}</small></div></div>
+    <label class="lbl">Your permissions</label><div class="tip" style="margin:0 0 12px">${isAdmin()?'All permissions':esc(permList(effPerms(prof)).join(' · '))}</div>
     <button class="btn ghost block" data-act="pwreset">Send me a password reset email</button>
-    <button class="btn primary block" style="margin-top:8px" data-act="signout">Sign out</button>`;
+    <button class="btn primary block" style="margin-top:8px" data-act="signout">Sign out</button>
+    <div class="tip" style="text-align:center;margin-top:12px">Replen v${APP_VERSION}</div>`;
   $('#sheet').classList.add('show');
 }
-function closeSheet(){$('#sheet').classList.remove('show')}
+function closeSheet(){$('#sheet').classList.remove('show');if(pinResolve){const r=pinResolve;pinResolve=null;r(false)}if(pwResolve){const r=pwResolve;pwResolve=null;r(false)}}
+
+/* ---------- ADMIN PIN ---------- */
+let pinUntil=0,pinMem='',pinSet=null,pinResolve=null;
+async function loadPinSet(){if(!isAdmin())return;try{const x=await getDoc(doc(db,'meta','pinset'));pinSet=x.exists()}catch(e){pinSet=false}if(view==='team'&&screen==='app')renderTeam()}
+function pinOpen(){return Date.now()<pinUntil-3000}
+function requirePin(why){if(!isAdmin()||pinOpen())return Promise.resolve(true);return new Promise(res=>{const prev=pinResolve;pinResolve=null;prev&&prev(false);openPinSheet(why);pinResolve=res})}
+const pinInput=(id,ph)=>`<input id="${id}" class="search pinin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="${ph}">`;
+function openPinSheet(why){
+  if(pinSet===false){openPinSetup(why);return}
+  $('#sheetbox').innerHTML=`<h3>🔒 Enter your Admin PIN</h3><div class="tip">${esc(why||'This is an Admin-only change.')}</div>${pinInput('pin','PIN')}
+    <button class="btn primary block" data-act="pinok">Unlock</button><button class="btn ghost block" style="margin-top:8px" data-act="pinforgot">Forgot PIN?</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Cancel</button>
+    <div class="tip" style="margin-top:8px">Once unlocked, Admin changes work for 10 minutes without asking again.</div>`;
+  $('#sheet').classList.add('show');setTimeout(()=>{const e=$('#pin');e&&e.focus()},150);
+}
+function openPinSetup(why){
+  $('#sheetbox').innerHTML=`<h3>Set up your Admin PIN</h3><div class="tip">${why?esc(why)+' ':''}Choose 6–8 digits that only you know. Don’t use your phone passcode or a date of birth. Your sign-in password matters even more – use a long one you don’t use anywhere else.</div>${pinInput('pin','New PIN')}${pinInput('pin2','Type it again')}
+    <button class="btn primary block" data-act="pincreate">Save PIN</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Cancel</button>`;
+  $('#sheet').classList.add('show');
+}
+// Every PIN try is counted in the database first. The rules refuse more than 5 tries in 15 minutes – even from a script.
+async function pinTry(){
+  const ref=doc(db,'meta','pintry');
+  return await runTransaction(db,async tx=>{
+    const x=await tx.get(ref);const d=x.exists()?x.data():null;const since=d?ms(d.since):0;
+    if(!d||Date.now()-since>LOCK_MIN*60000+10000){tx.set(ref,{n:1,since:serverTimestamp()});return {ok:true,left:PIN_TRIES-1}}
+    if((d.n||0)>=PIN_TRIES)return {ok:false,wait:since+LOCK_MIN*60000-Date.now()};
+    tx.update(ref,{n:(d.n||0)+1});return {ok:true,left:PIN_TRIES-1-(d.n||0)};
+  });
+}
+async function countedTry(){
+  let t;try{t=await pinTry()}catch(e){console.error(e);toast('Please wait a moment and try again',1);return null}
+  if(!t.ok){toast(`Too many wrong PINs. Try again in ${Math.max(1,Math.ceil(t.wait/60000))} min.`,1);return null}
+  return t;
+}
+async function unlockWith(pin){
+  const until=Date.now()+10*60000;
+  await setDoc(doc(db,'meta','unlock'),{pin,uid:authUser.uid,until:Timestamp.fromMillis(until),at:Date.now()});
+  pinUntil=until;pinMem=pin;
+  try{await updateDoc(doc(db,'meta','pintry'),{n:0})}catch(e){}
+}
+function wrongPin(t){const e=$('#pin')||$('#pinold');if(e){e.value='';e.focus()}toast(t.left>0?`Wrong PIN – ${t.left} ${t.left===1?'try':'tries'} left`:`Wrong PIN. That was the last try – wait ${LOCK_MIN} minutes.`,1)}
+function pinLog(summary){try{const bt=writeBatch(db);auditRec(bt,'admin.pin',{target:'pin',name:'Admin PIN',notify:true,summary});return bt.commit()}catch(e){}}
+function pinDone(ok,msg){const r=pinResolve;pinResolve=null;closeSheet();if(msg)toast(msg);r&&r(ok);if(view==='team'&&screen==='app')renderTeam()}
+const goodPin=p=>/^[0-9]{6,8}$/.test(p);
+/* ---------- PASSWORD RE-CHECK (managers promoting or removing people) ---------- */
+let pwResolve=null,pwOkUntil=0;
+async function recentAuth(){try{const t=await auth.currentUser.getIdTokenResult();const at=Date.parse(t.authTime);return Date.now()-at<4*60000}catch(e){return Date.now()<pwOkUntil}}
+async function requirePassword(why){
+  if(isAdmin())return true;
+  if(await recentAuth())return true;
+  return new Promise(res=>{const prev=pwResolve;pwResolve=null;prev&&prev(false);
+    $('#sheetbox').innerHTML=`<h3>🔑 Confirm it’s you</h3><div class="tip">${esc(why)} Type your own password to continue.</div>
+      <input id="pwck2" class="search" type="password" autocomplete="current-password" placeholder="Your password">
+      <button class="btn primary block" data-act="pwconfirm">Confirm</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Cancel</button>
+      <div class="tip" style="margin-top:8px">After this, you won’t be asked again for about 4 minutes.</div>`;
+    $('#sheet').classList.add('show');setTimeout(()=>{const e=$('#pwck2');e&&e.focus()},150);pwResolve=res});
+}
 
 /* ---------- HISTORY ---------- */
 function openHistory(){
-  const today=reqs().filter(r=>r.day===curDay).sort((a,b)=>b.at-a.at);
+  const today=reqsAll().filter(r=>r.day===curDay).sort((a,b)=>b.at-a.at);
   const months=[];const n=new Date();for(let i=0;i<12;i++){months.push(ymKey(new Date(n.getFullYear(),n.getMonth()-i,1)))}
   $('#sheetbox').innerHTML=`<h3>Today's replens <span class="meta">· ${new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})} · ${today.length}</span></h3>
-    ${today.length?today.map(r=>`<div class="hrow"><div class="ht">${hm(r.at)}</div><div class="hb">
+    ${today.length?today.map(r=>`<div class="hrow ${r.deleted?'deleted':''}"><div class="ht">${hm(r.at)}</div><div class="hb">
       <div class="hl"><span class="tag">${esc(r.loc)}</span><span class="pill ${r.status}">${ST[r.status]}</span>${r.urgent?'<span class="urg">URGENT</span>':''}</div>
       ${(r.items||[]).map(l=>`<div class="hi"><span>${esc(l.name)}</span><b>${esc(qtyText(l))}</b></div>`).join('')}
-      <small>#${r.no} · by ${esc(r.by)}${r.times&&r.times.done?' · delivered '+hm(r.times.done):''}</small></div></div>`).join(''):'<div class="empty small">No replens yet today.</div>'}
+      <small>#${r.no} · by ${esc(r.by)}${r.times&&r.times.done?' · delivered '+hm(r.times.done):''}${r.updatedBy?' · last updated by '+esc(r.updatedBy):''}${r.editedBy?' · edited by '+esc(r.editedBy)+(r.editedAt?' at '+hm(r.editedAt):''):''}</small>
+      ${r.deleted?`<div class="delnote">🗑 Deleted by <b>${esc(r.deletedBy||'?')}</b>${r.deletedAt?' at '+hm(r.deletedAt):''}</div>`:''}${can('viewAudit')?`<button class="sbtn" style="margin-top:6px" data-act="rlog" data-id="${r.id}">See every change</button>`:''}</div></div>`).join(''):'<div class="empty small">No replens yet today.</div>'}
     <div class="divider"></div>
-    <label class="lbl" style="margin-top:4px">Monthly history file</label>
+    ${can('exportExcel')?`<label class="lbl" style="margin-top:4px">Monthly Excel file</label>
     <select id="mon" class="msel">${months.map(m=>`<option value="${m}">${ymLabel(m)}</option>`).join('')}</select>
-    <button class="btn primary block" style="margin-top:0" data-act="csv">Download month (.csv)</button>
-    <div class="tip" style="margin-top:8px">Every replen is saved in the database. At midnight the board and this list start fresh for the new day; earlier days stay in the monthly file. One line per item, opens in Excel or Google Sheets.</div>`;
+    <label class="lbl">Password to open the file <small style="font-weight:400">(optional)</small></label>
+    <input id="xpw" class="search" style="margin-top:0" type="password" autocomplete="new-password" placeholder="Leave empty for no password">
+    <button class="btn primary block" data-act="csv">Download month (Excel)</button>
+    <div class="tip" style="margin-top:8px">One line per item, in a sortable table. Deleted replens are shown in red with who deleted them. Also includes a product summary${can('viewAudit')?' and the full activity log':''}. If you set a password, Excel asks for it when opening – it can’t be recovered, so keep it safe.<br>At midnight the board and this list start fresh; earlier days stay in the monthly file.</div>`:'<div class="tip">At midnight this list starts fresh for the new day.</div>'}`;
   $('#sheet').classList.add('show');$('#sheetbox').scrollTop=0;
 }
+function loadScript(src){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=src;e.onload=res;e.onerror=()=>{e.remove();rej(new Error('load'))};document.head.appendChild(e)})}
+const ALABEL={'replen.create':'Posted','replen.status':'Status changed','replen.edit':'Edited','replen.delete':'Deleted','item.add':'Product added','item.remove':'Product removed','item.stock':'Stock changed','item.limit':'Limit changed','item.photo':'Photo changed','user.remove':'Person removed','user.perms':'Permissions changed','invite.create':'Invite made','invite.cancel':'Invite cancelled','admin.pin':'Admin PIN','item.restore':'Products restored','admin.backup':'Full backup'};
 async function downloadMonth(ym){
+  const pwEl=document.getElementById('xpw'),pw=pwEl?pwEl.value:'';
+  if(pw&&pw.length<4)return toast('Use at least 4 characters for the password',1);
   toast('Preparing file…');
-  let list;try{const s=await getDocs(query(collection(db,'replens'),where('ym','==',ym)));list=s.docs.map(d=>d.data())}catch(e){return oops(e)}
-  const rows=[['Date','Time posted','Replen #','Deliver to','Item','Quantity','Size / unit','Urgent','Status','Posted by','Delivered at','Last updated by','Edited by','Note']];
-  list.sort((a,b)=>a.at-b.at).forEach(r=>(r.items||[]).forEach(l=>rows.push([new Date(r.at).toLocaleDateString('en-GB'),hm(r.at),r.no,r.loc,l.name,l.qty,l.unit==='units'?'Units':UL[l.unit],r.urgent?'Yes':'No',ST[r.status],r.by,r.times&&r.times.done?hm(r.times.done):'',r.updatedBy||'',r.editedBy||'',r.note||''])));
-  if(rows.length<2){toast('No replens in that month',1);return}
-  const csv='\ufeff'+rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),name=`Replen-history-${ym}.csv`;
-  try{const f=new File([blob],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod/.test(navigator.userAgent)){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
+  let list,acts=[];
+  try{const x=await getDocs(query(collection(db,'replens'),where('ym','==',ym)));list=x.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at)}catch(e){return oops(e)}
+  if(can('viewAudit')){try{const a=await getDocs(query(collection(db,'audit'),where('ym','==',ym)));acts=a.docs.map(d=>d.data()).sort((a,b)=>a.at-b.at)}catch(e){console.error(e)}}
+  if(!list.length&&!acts.length){toast('No replens in that month',1);return}
+  try{if(!window.ExcelJS)await loadScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');if(pw&&!window.XlsxPopulate)await loadScript('https://cdn.jsdelivr.net/npm/xlsx-populate@1.21.0/browser/xlsx-populate.min.js')}
+  catch(e){return toast('Couldn’t load the Excel maker – check your internet and try again',1)}
+  const wb=new ExcelJS.Workbook();wb.creator='Replen';wb.created=new Date();
+  const XD=t=>t?new Date(t-new Date(t).getTimezoneOffset()*60000):null;   // Excel shows the UK time it happened
+  const GREEN='FF0F3B2B',RED='FFC0392B',thin={style:'thin',color:{argb:'FFBFBFBF'}};
+  const D='dd/mm/yyyy',T='hh:mm',DT='dd/mm/yyyy hh:mm';
+  const sheet=(name,title,cols,rows,after)=>{
+    const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:3}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+    ws.mergeCells(1,1,1,Math.max(2,cols.length));const t=ws.getCell(1,1);t.value=title;t.font={bold:true,size:15,color:{argb:GREEN}};ws.getRow(1).height=24;
+    const s2=ws.getCell(2,1);s2.value=`Downloaded ${new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})} by ${prof.name}`;s2.font={italic:true,size:10,color:{argb:'FF666666'}};
+    const data=rows.length?rows:[cols.map(()=>'')];
+    ws.addTable({name:name.replace(/[^A-Za-z]/g,''),ref:'A3',headerRow:true,style:{theme:'TableStyleMedium7',showRowStripes:true},columns:cols.map(c=>({name:c.h,filterButton:true})),rows:data});
+    cols.forEach((c,i)=>{const col=ws.getColumn(i+1);let w=c.h.length+5;
+      data.forEach(r=>{const v=r[i];const len=v instanceof Date?(c.fmt===DT?17:c.fmt===D?11:6):String(v??'').length;if(len+3>w)w=len+3});
+      col.width=Math.min(c.max||45,Math.max(c.min||8,w));});
+    const hr=ws.getRow(3);hr.height=22;
+    for(let r=3;r<=3+data.length;r++){const row=ws.getRow(r);cols.forEach((c,i)=>{const cell=row.getCell(i+1);cell.border={top:thin,left:thin,bottom:thin,right:thin};
+      if(r===3){cell.font={bold:true,color:{argb:'FFFFFFFF'}};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:GREEN}};cell.alignment={vertical:'middle',wrapText:true}}
+      else{cell.alignment={vertical:'top',wrapText:!!c.wrap,horizontal:c.num?'center':undefined};if(c.fmt)cell.numFmt=c.fmt}})}
+    if(after)after(ws,data);
+    return ws;
+  };
+  // Sheet 1 – replens
+  const RC=[{h:'Date',fmt:D,min:12},{h:'Posted',fmt:T,min:9},{h:'Replen #',num:1,min:10},{h:'Deliver to'},{h:'Item',min:22},{h:'Quantity',num:1,min:10},{h:'Size / unit',min:14},{h:'Urgent',num:1},{h:'Status',min:11},{h:'Posted by'},{h:'Prepared at',fmt:T,min:12},{h:'On the way at',fmt:T,min:14},{h:'Delivered at',fmt:T,min:13},{h:'Minutes to deliver',num:1,min:12},{h:'Last updated by'},{h:'Edited by'},{h:'Edited at',fmt:DT,min:17},{h:'Deleted',num:1},{h:'Deleted by'},{h:'Deleted at',fmt:DT,min:17},{h:'Note',wrap:1,max:50,min:20}];
+  const rows=[];list.forEach(r=>(r.items||[]).forEach(l=>{const t=r.times||{};rows.push([XD(r.at),XD(r.at),r.no,r.loc,l.name,+l.qty||0,l.unit==='units'?'Units':UL[l.unit]||l.unit,r.urgent?'Yes':'No',ST[r.status]||r.status,r.by,XD(t.prep),XD(t.way),XD(t.done),t.done?Math.max(1,Math.round((t.done-r.at)/60000)):null,r.updatedBy||'',r.editedBy||'',XD(r.editedAt),r.deleted?'Yes':'No',r.deletedBy||'',XD(r.deletedAt),r.note||''])}));
+  sheet('Replens',`Replen history – ${ymLabel(ym)}`,RC,rows,(ws,data)=>{data.forEach((r,i)=>{const row=ws.getRow(4+i);if(r[17]==='Yes')row.eachCell(c=>{c.font={color:{argb:RED},italic:true}});else if(r[7]==='Yes')row.getCell(8).font={bold:true,color:{argb:RED}}})});
+  // Sheet 2 – product summary (not counting deleted replens)
+  const sum={};list.filter(r=>!r.deleted).forEach(r=>(r.items||[]).forEach(l=>{const o=sum[l.name]||(sum[l.name]={u:0,s:0,b:0,n:0});o.n++;if(l.unit==='units')o.u+=+l.qty||0;else if(l.unit==='small bag')o.s+=+l.qty||0;else o.b+=+l.qty||0}));
+  const SR=Object.entries(sum).sort((a,b)=>b[1].n-a[1].n).map(([n,o])=>[n,o.n,o.u,o.s,o.b]);
+  sheet('Summary',`Products requested – ${ymLabel(ym)} (deleted replens not counted)`,[{h:'Item',min:26},{h:'Times requested',num:1,min:12},{h:'Units',num:1},{h:'Small Black Bags',num:1,min:12},{h:'Large Black Bags',num:1,min:12}],SR);
+  // Sheet 3 – activity log
+  if(can('viewAudit'))sheet('Activity',`Activity log – ${ymLabel(ym)}`,[{h:'Date',fmt:D,min:12},{h:'Time',fmt:T,min:9},{h:'Who'},{h:'Role',min:12},{h:'Action',min:14},{h:'What happened',wrap:1,max:60,min:30},{h:'Before',wrap:1,max:45,min:16},{h:'After',wrap:1,max:45,min:16}],
+    acts.map(a=>[XD(a.at),XD(a.at),a.by,ROLE[a.byRole]||a.byRole||'',ALABEL[a.type]||a.type,a.summary||'',a.before||'',a.after||'']),
+    (ws,data)=>{data.forEach((r,i)=>{if(r[4]==='Deleted'||r[4]==='Person removed')ws.getRow(4+i).getCell(5).font={bold:true,color:{argb:RED}}})});
+  let blob;
+  try{const buf=await wb.xlsx.writeBuffer();
+    if(pw){const x=await XlsxPopulate.fromDataAsync(buf);blob=await x.outputAsync({type:'blob',password:pw})}
+    else blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }catch(e){console.error(e);return toast('Couldn’t make the Excel file – please try again',1)}
+  const name=`Replen-history-${ym}.xlsx`;
+  if(pwEl)pwEl.value='';
+  try{const f=new File([blob],name,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod/.test(navigator.userAgent)){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast(`${name} downloaded`);
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(`${name} downloaded${pw?' – password protected':''}`);
 }
 
 /* ---------- ACTIONS: AUTH ---------- */
@@ -963,7 +1371,18 @@ function pwCheck(pw,pw2){if(pw.length<8)return 'Password must be at least 8 char
 async function doLogin(){
   const em=val('em'),pw=document.getElementById('pw').value;if(!em||!pw)return toast('Enter your email and password',1);
   const keep=!!(document.getElementById('keep')||{}).checked;
-  busy=true;markSignIn(keep);try{await signInWithEmailAndPassword(auth,em,pw)}catch(e){clearSignIn();oops(e)}busy=false;
+  const lk='replen-lf-'+em.toLowerCase();let lf={n:0,until:0};try{lf=JSON.parse(localStorage.getItem(lk))||lf}catch(e){}
+  if(lf.until>Date.now())return toast(`Too many wrong passwords. Try again in ${Math.ceil((lf.until-Date.now())/60000)} min, or tap Forgot password.`,1);
+  busy=true;markSignIn(keep);
+  try{await signInWithEmailAndPassword(auth,em,pw);try{localStorage.removeItem(lk)}catch(e){}}
+  catch(e){clearSignIn();
+    if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-login-credentials'].includes(e.code)){
+      lf.n=(lf.n||0)+1;
+      if(lf.n>=LOGIN_TRIES){lf={n:0,until:Date.now()+LOCK_MIN*60000};toast(`Wrong email or password. Sign-in is paused for ${LOCK_MIN} minutes after ${LOGIN_TRIES} wrong tries – or tap Forgot password.`,1)}
+      else toast(`Wrong email or password – ${LOGIN_TRIES-lf.n} ${LOGIN_TRIES-lf.n===1?'try':'tries'} left`,1);
+      try{localStorage.setItem(lk,JSON.stringify(lf))}catch(_){}
+    }else oops(e)}
+  busy=false;
 }
 async function doSetup(){
   const nm=val('nm')||'Admin',em=val('em'),pw=document.getElementById('pw').value,pw2=document.getElementById('pw2').value;
@@ -973,7 +1392,7 @@ async function doSetup(){
     markSignIn('signup');const cred=await createUserWithEmailAndPassword(auth,em,pw);const u=cred.user;
     const b=writeBatch(db);
     b.set(doc(db,'meta','config'),{adminUid:u.uid,createdAt:serverTimestamp()});
-    b.set(doc(db,'users',u.uid),{name:nm,role:'main',perms:allP(true),createdAt:serverTimestamp()});
+    b.set(doc(db,'users',u.uid),{name:nm,role:'main',perms:{...PRESET.main},createdAt:serverTimestamp()});
     try{await b.commit()}catch(e){try{await u.delete()}catch(_){}throw {code:'setup-failed'}}
     try{await sendVerify(u)}catch(e){}
     authUser=u;signingUp=false;screen='verify';render();
@@ -1037,6 +1456,24 @@ function showReuseHelp(em){
 }
 
 /* ---------- ACTIONS: REPLENS & ITEMS ---------- */
+function editDiff(o,d,ni,note){
+  const out=[],old=new Map((o.items||[]).map(l=>[l.name,l])),nw=new Map(ni.map(l=>[l.name,l]));
+  if(o.loc!==d.loc)out.push(`Now going to ${d.loc} (was ${o.loc})`);
+  nw.forEach((l,n)=>{const was=old.get(n);if(!was)out.push(`Added ${n} – ${qtyText(l)}`);else if(qtyText(was)!==qtyText(l))out.push(`${n}: ${qtyText(was)} → ${qtyText(l)}`)});
+  old.forEach((l,n)=>{if(!nw.has(n))out.push(`Removed ${n}`)});
+  if(!!o.urgent!==!!d.urgent)out.push(d.urgent?'Now URGENT':'No longer urgent');
+  if((o.note||'')!==note)out.push(note?`Note: “${note}”`:'Note removed');
+  return (out.join(' · ')||'Details updated').slice(0,400);
+}
+function ackMap(){try{return JSON.parse(localStorage.getItem('replen-ack-'+authUser.uid))||{}}catch(e){return {}}}
+function unseenEdit(r){if(r&&r.id==='demo')return !!r.demoEdit;if(!r||!r.editedAt||r.deleted||r.status==='done'||r.editedByUid===authUser.uid)return false;return (ackMap()[r.id]||0)<r.editedAt}
+function ackEdit(id){const r=getR(id);if(!r)return;const m=ackMap();m[id]=r.editedAt;const keep={};Object.keys(m).forEach(k=>{if(getR(k))keep[k]=m[k]});try{localStorage.setItem('replen-ack-'+authUser.uid,JSON.stringify(keep))}catch(e){}}
+function updateEditBar(){
+  const bar=$('#editbar');if(!bar)return;
+  const list=screen==='app'&&!tourOn&&view!=='products'&&view!=='new'?reqs().filter(unseenEdit).sort((a,b)=>b.editedAt-a.editedAt):[];
+  if(!list.length){bar.style.display='none';return}
+  const r=list[0];bar.innerHTML=`<span>✏️ <b>#${r.no}</b> was updated by ${esc(r.editedBy||'someone')}${list.length>1?` <small>+${list.length-1} more</small>`:''}</span><button class="sbtn" data-act="seeedit" data-id="${r.id}">See changes</button>`;bar.style.display='';
+}
 function cleanItems(list){return list.map(l=>({name:String(l.name).slice(0,80),qty:Math.max(1,Math.min(999,parseInt(l.qty)||1)),unit:UNITS.includes(l.unit)?l.unit:'units'}))}
 async function post(){
   const d=D();
@@ -1047,14 +1484,20 @@ async function post(){
   if(busy)return;busy=true;
   try{
     if(editing){
-      await updateDoc(doc(db,'replens',editing),{loc:d.loc,items:cleanItems(d.items),urgent:!!d.urgent,note:(d.note||'').trim().slice(0,200),editedBy:prof.name});
+      const o=getR(editing)||{};const b=writeBatch(db);const ni=cleanItems(d.items),note=(d.note||'').trim().slice(0,200);
+      const ch=[];if(o.loc!==d.loc)ch.push(`location ${o.loc} → ${d.loc}`);if(itemsText(o.items)!==itemsText(ni))ch.push('items');if(!!o.urgent!==!!d.urgent)ch.push(d.urgent?'marked urgent':'urgent removed');if((o.note||'')!==note)ch.push('note');
+      const editSummary=editDiff(o,d,ni,note);
+      const aid=auditRec(b,'replen.edit',{target:editing,name:'#'+o.no,summary:`Edited #${o.no}${ch.length?' – '+ch.join(', '):''}`,before:`${o.loc} | ${itemsText(o.items)}${o.note?' | “'+o.note+'”':''}`,after:`${d.loc} | ${itemsText(ni)}${note?' | “'+note+'”':''}`});
+      b.update(doc(db,'replens',editing),{loc:d.loc,items:ni,urgent:!!d.urgent,note,editedBy:prof.name,editedByUid:authUser.uid,editedAt:Date.now(),editSummary,lastAudit:aid});
+      await b.commit();
       toast('Replen updated');editing=null;editDraft=null;
     }else{
       const ref=doc(collection(db,'replens')),now=Date.now();
       const no=await runTransaction(db,async tx=>{
         const cRef=doc(db,'meta','counter');const cs=await tx.get(cRef);const seq=(cs.exists()?cs.data().seq:0)+1;
         if(cs.exists())tx.update(cRef,{seq});else tx.set(cRef,{seq});
-        tx.set(ref,{no:seq,loc:d.loc,items:cleanItems(d.items),by:prof.name,byUid:authUser.uid,at:now,day:todayKey(now),ym:ymKey(now),status:'open',times:{},updatedBy:null,updatedByUid:null,urgent:!!d.urgent,note:(d.note||'').trim().slice(0,200),createdAt:serverTimestamp()});
+        tx.set(ref,{no:seq,loc:d.loc,items:cleanItems(d.items),by:prof.name,byUid:authUser.uid,at:now,day:todayKey(now),ym:ymKey(now),status:'open',side:mySide(),times:{},updatedBy:null,updatedByUid:null,urgent:!!d.urgent,note:(d.note||'').trim().slice(0,200),createdAt:serverTimestamp()});
+        auditRec(tx,'replen.create',{target:ref.id,name:'#'+seq,summary:`Posted #${seq} to ${d.loc}${d.urgent?' (urgent)':''}`,after:itemsText(cleanItems(d.items))});
         return seq;});
       draft={loc:'',items:[],urgent:false,note:''};saveDraft();buzz(30);toast(`Replen #${no} posted – everyone can see it`);
     }
@@ -1062,13 +1505,25 @@ async function post(){
   }catch(e){oops(e)}
   busy=false;
 }
+async function setStatus(r,to,extra){
+  const b=writeBatch(db);const aid=auditRec(b,'replen.status',{target:r.id,name:'#'+r.no,summary:`#${r.no}: ${ST[r.status]} → ${ST[to]}`,before:ST[r.status],after:ST[to]});
+  b.update(doc(db,'replens',r.id),{status:to,...extra,updatedBy:prof.name,updatedByUid:authUser.uid,lastAudit:aid});await b.commit();
+}
 async function adv(id){
-  const r=getR(id);if(!r)return;const nx={open:'prep',prep:'way',way:'done'}[r.status];if(!nx)return;
-  try{await updateDoc(doc(db,'replens',id),{status:nx,['times.'+nx]:Date.now(),updatedBy:prof.name,updatedByUid:authUser.uid});buzz(25);toast({prep:`#${r.no} is being prepared`,way:`#${r.no} is on the way`,done:`#${r.no} delivered ✅`}[nx])}catch(e){oops(e)}
+  if(id==='demo')return;if(!canMove())return toast('Your role can’t change replen status',1);
+  const r=getR(id);if(!r||r.deleted)return;const nx={open:'prep',prep:'way',way:'done'}[r.status];if(!nx)return;
+  try{await setStatus(r,nx,{['times.'+nx]:Date.now()});buzz(25);toast({prep:`#${r.no} is being prepared`,way:`#${r.no} is on the way`,done:`#${r.no} delivered ✅`}[nx])}catch(e){oops(e)}
 }
 async function back(id){
-  const r=getR(id);if(!r)return;const pv={prep:'open',way:'prep',done:'way'}[r.status];if(!pv)return;
-  try{await updateDoc(doc(db,'replens',id),{status:pv,['times.'+r.status]:deleteField(),updatedBy:prof.name,updatedByUid:authUser.uid});toast(`#${r.no} moved back to ${ST[pv]}`)}catch(e){oops(e)}
+  if(id==='demo')return;if(!canMove())return;
+  const r=getR(id);if(!r||r.deleted)return;const pv={prep:'open',way:'prep',done:'way'}[r.status];if(!pv)return;
+  try{await setStatus(r,pv,{['times.'+r.status]:deleteField()});toast(`#${r.no} moved back to ${ST[pv]}`)}catch(e){oops(e)}
+}
+async function softDelete(id){
+  const r=getR(id);if(!r||r.deleted)return;
+  const b=writeBatch(db);const aid=auditRec(b,'replen.delete',{target:id,name:'#'+r.no,notify:true,summary:`Deleted #${r.no} (${ST[r.status]}) posted by ${r.by} – ${r.loc}`,before:itemsText(r.items)});
+  b.update(doc(db,'replens',id),{deleted:true,deletedBy:prof.name,deletedByUid:authUser.uid,deletedAt:Date.now(),lastAudit:aid});
+  await b.commit();
 }
 
 /* ---------- CLICK HANDLER ---------- */
@@ -1090,7 +1545,7 @@ document.addEventListener('click',async e=>{
     case 'gologin':screen='login';render();break;
     case 'verified':checkVerified(true);break;
     case 'resendmail':if(Date.now()-lastVerifySent<60000)break;try{await sendVerify(auth.currentUser);toast('Email sent again – check Junk / Spam too')}catch(err){oops(err)}updateResendBtn();break;
-    case 'signout':closeSheet();view='board';editing=null;editCat=false;lastInvite=null;permSig='';clearSignIn();try{await signOut(auth)}catch(err){}break;
+    case 'signout':dailyBackupDone=false;pinUntil=0;pinMem='';pinSet=null;pwOkUntil=0;closeSheet();view='board';editing=null;editCat=false;lastInvite=null;permSig='';clearSignIn();try{await signOut(auth)}catch(err){}break;
     case 'skipjoin':joinToken=null;clearHash();if(auth.currentUser&&auth.currentUser.emailVerified)enterApp();else{screen='verify';render()}break;
     case 'closepage':try{window.close()}catch(err){}setTimeout(()=>{$('#main').innerHTML='<div class="empty"><b>You can close this tab now.</b></div>'},300);break;
     /* app */
@@ -1099,10 +1554,11 @@ document.addEventListener('click',async e=>{
     case 'adv':adv(id);break;
     case 'back':back(id);break;
     case 'del':
-      if(delArm===id){delArm=null;try{await deleteDoc(doc(db,'replens',id));toast('Replen deleted')}catch(err){oops(err)}}
+      if(!canDelR(getR(id)))break;
+      if(delArm===id){delArm=null;try{await softDelete(id);toast('Replen deleted – it stays in the history and activity log, marked as deleted')}catch(err){oops(err)}}
       else{delArm=id;renderBoard();setTimeout(()=>{if(delArm===id){delArm=null;if(view==='board')renderBoard()}},3000)}
       break;
-    case 'redit':{const r=getR(id);if(!r)break;editing=id;editDraft=JSON.parse(JSON.stringify({loc:r.loc,items:r.items||[],urgent:!!r.urgent,note:r.note||''}));view='new';editCat=false;render();window.scrollTo(0,0);break}
+    case 'redit':{const r=getR(id);if(!canEditR(r)){if(r&&r.byUid===authUser.uid&&!can('editReplen'))toast('It’s already on the way – it can’t be edited now',1);break}editing=id;editDraft=JSON.parse(JSON.stringify({loc:r.loc,items:r.items||[],urgent:!!r.urgent,note:r.note||''}));view='new';editCat=false;render();window.scrollTo(0,0);break}
     case 'ecancel':editing=null;editDraft=null;view='board';render();window.scrollTo(0,0);break;
     case 'loc':{const wasOther=!!d.loc&&!FIXED_LOCS.includes(d.loc);if(v==='Other'&&wasOther)break;d.loc=v;enforceLimits(d,true);if(!editing)saveDraft();$('#locbox').innerHTML=locsHTML(d);if(v==='Other'){const e=$('#locother');e&&e.focus()}renderLines();buzz();break}
     case 'urgent':d.urgent=!d.urgent;if(!editing)saveDraft();b.classList.toggle('on',d.urgent);buzz();break;
@@ -1119,51 +1575,119 @@ document.addEventListener('click',async e=>{
     case 'dec':d.items[i].qty=Math.max(1,(+d.items[i].qty||1)-1);if(!editing)saveDraft();renderLines();break;
     case 'post':post();break;
     case 'products':catArm=null;view='products';render();window.scrollTo(0,0);break;
-    case 'pdone':view='stats';render();window.scrollTo(0,0);toast('Products saved');break;
+    case 'pdone':view=showMgr()?'stats':'board';render();window.scrollTo(0,0);toast('Products saved');break;
     case 'pg':turnPage(+v);break;
     case 'ppg':turnProdPage(+v);break;
-    case 'oos':{const c=items.find(x=>x.id===v);if(!c)break;try{await updateDoc(doc(db,'items',v),{oos:!c.oos,oosBy:prof.name,oosAt:Date.now()});toast(c.oos?`${c.name} is back in stock`:`${c.name} marked out of stock`)}catch(err){oops(err)}break}
+    case 'oos':{const c=items.find(x=>x.id===v);if(!c)break;try{const bt=writeBatch(db);auditRec(bt,'item.stock',{target:v,name:c.name,summary:`${c.name} ${c.oos?'back in stock':'set out of stock'}`});bt.update(doc(db,'items',v),{oos:!c.oos,oosBy:prof.name,oosAt:Date.now()});await bt.commit();toast(c.oos?`${c.name} is back in stock`:`${c.name} marked out of stock`)}catch(err){oops(err)}break}
     case 'catrm':
-      if(catArm===v){catArm=null;const c=items.find(x=>x.id===v);try{await deleteDoc(doc(db,'items',v));toast(`${c?c.name:'Item'} removed`)}catch(err){oops(err)}}
+      if(catArm===v){catArm=null;await beforeChangeBackup();const c=items.find(x=>x.id===v);try{const bt=writeBatch(db);auditRec(bt,'item.remove',{target:v,name:c?c.name:'',summary:`Removed product ${c?c.name:''}`});bt.delete(doc(db,'items',v));await bt.commit();toast(`${c?c.name:'Item'} removed`)}catch(err){oops(err)}}
       else{catArm=v;setTimeout(()=>{if(catArm===v){catArm=null;renderPList()}},3000)}
       renderPList();break;
     case 'catadd':{
       const n=val('newcat2');if(!n)return;if(itemByName(n))return toast('That item is already on the list',1);
-      try{await setDoc(doc(collection(db,'items')),{name:n.slice(0,80),order:(items.length?Math.min(...items.map(x=>x.order??0)):0)-1,oos:false});$('#newcat2').value='';toast(`${n} added`)}catch(err){oops(err)}break}
+      try{const bt=writeBatch(db),ir=doc(collection(db,'items'));auditRec(bt,'item.add',{target:ir.id,name:n.slice(0,80),summary:`Added product ${n.slice(0,80)}`});bt.set(ir,{name:n.slice(0,80),order:(items.length?Math.min(...items.map(x=>x.order??0)):0)-1,oos:false});await bt.commit();$('#newcat2').value='';toast(`${n} added`)}catch(err){oops(err)}break}
     case 'gopost':{const pb=document.querySelector('#lines');if(pb)window.scrollTo({top:pb.getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});break}
     case 'help':closeSheet();startTour();break;
+    case 'bell':openNotices();break;
+    case 'backups':openBackups();break;
+    case 'fullbackup':fullBackup();break;
+    case 'fullbackupgo':fullBackupGo();break;
+    case 'backupnow':{const ok2=await makeBackup('man-'+Date.now(),'Backed up by hand');toast(ok2?'Backup saved':'Couldn’t save the backup',!ok2);if(ok2)openBackups();break}
+    case 'restore':restoreBackup(v);break;
+    case 'ack':ackEdit(id);buzz(15);renderBoard();updateEditBar();toast('Thanks – marked as seen');break;
+    case 'seeedit':{const r=getR(id);if(!r)break;if(view!=='board'){view='board';render()}if(!reqs().filter(x=>matches(x,filter)).some(x=>x.id===id)){filter='active';renderBoard()}
+      setTimeout(()=>{const c=document.getElementById('card-'+id);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}},120);break}
+    case 'goaudit':closeSheet();view='audit';render();window.scrollTo(0,0);break;
+    case 'afilter':auditF=v;$('#main .chips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v));renderAList();break;
+    case 'rlog':if(can('viewAudit')&&id!=='demo')openReplenLog(id);break;
     case 'hist':if(can('viewHistory'))openHistory();break;
     case 'install':{
       if(deferredPrompt){deferredPrompt.prompt();try{const c=await deferredPrompt.userChoice;if(c&&c.outcome==='accepted')toast('Replen added to your home screen')}catch(err){}deferredPrompt=null;break}
       const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
       $('#sheetbox').innerHTML=`<h3>Add Replen to your home screen</h3><ol class="steps-help">${ios?'<li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>':'<li>Tap your browser\'s <b>menu</b> (⋮ or ≡).</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Add</b> / <b>Install</b> to confirm.</li>'}</ol><div class="tip">Replen will then open like an app, straight from your home screen.</div><button class="btn primary block" data-act="closesheet">Got it</button>`;
       $('#sheet').classList.add('show');break}
-    case 'csv':downloadMonth($('#mon').value);break;
+    case 'csv':if(can('exportExcel'))downloadMonth($('#mon').value);break;
     case 'sheet':openAccount();break;
     case 'closesheet':closeSheet();break;
     case 'pwreset':try{await sendPasswordResetEmail(auth,authUser.email);toast('Reset email sent to '+authUser.email)}catch(err){oops(err)}break;
     /* team */
-    case 'rolepick':{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const pnl=b.closest('.newform');if(pnl)pnl.querySelectorAll('[data-p]').forEach(c=>c.checked=v==='manager');break}
     case 'medit':openMember(v);break;
     case 'msave':{
-      const x=users.find(y=>y.id===v);if(!x||!canManage(x))break;
+      const x=users.find(y=>y.id===v);if(!x||!canEditPerms(x))break;
       if(msaveArm!==v){msaveArm=v;b.textContent=`Tap again to confirm changes for ${x.name}`;b.classList.add('confirm');setTimeout(()=>{if(msaveArm===v){msaveArm=null;b.textContent='Save changes';b.classList.remove('confirm')}},5000);break}
       msaveArm=null;
-      const f=readForm(b.closest('.panel'));const perms={...allP(false),...(x.perms||{})};grantable().forEach(([k])=>perms[k]=!!f.perms[k]);
-      const upd={perms};if(prof.role==='main')upd.role=f.role;
-      try{await updateDoc(doc(db,'users',v),upd);closeSheet();toast(`${x.name} updated`)}catch(err){oops(err)}break}
-    case 'mdel':
-      if(teamArm===v){teamArm=null;const x=users.find(y=>y.id===v);if(x&&canManage(x)){try{await deleteDoc(doc(db,'users',v));toast(`${x.name} removed – they can no longer use the app. Their email can join again with a new invite.`)}catch(err){oops(err)}}}
+      const role=$('#mrole').value;if(!rolesFor(x).includes(role))return toast('You can’t give that account type',1);
+      let perms;
+      if(canCustomPerms()){const raw=x.perms||{};perms={};PK.forEach(k=>perms[k]=!!raw[k]);const f=readPerms($('#mperms'));grantable().forEach(([k])=>perms[k]=!!f[k])}
+      else perms={...PRESET[role]};
+      const before=effPerms(x),add=PERMS.filter(([k])=>perms[k]&&!before[k]).map(p=>p[1]),rem=PERMS.filter(([k])=>!perms[k]&&before[k]).map(p=>p[1]);
+      if(role===x.role&&!add.length&&!rem.length){closeSheet();toast('Nothing changed');break}
+      if(isAdmin()&&!await requirePin(`Changing ${x.name}'s account type or permissions needs your Admin PIN.`))break;
+      if(!isAdmin()&&!await requirePassword(`Changing ${x.name}'s account type is a protected action.`))break;
+      const parts=[];if(role!==x.role)parts.push(`${ROLE[x.role]||x.role} → ${ROLE[role]}`);if(add.length)parts.push('added: '+add.join(', '));if(rem.length)parts.push('removed: '+rem.join(', '));
+      try{const bt=writeBatch(db);const aid=auditRec(bt,'user.perms',{target:x.id,name:x.name,notify:true,summary:`Changed ${x.name} – ${parts.join(' · ')}`,before:`${ROLE[x.role]||x.role}: ${permList(before).join(', ')}`,after:`${ROLE[role]}: ${permList(perms).join(', ')}`});
+        bt.update(doc(db,'users',v),{role,perms,lastAudit:aid});await bt.commit();closeSheet();toast(`${x.name} updated`)}catch(err){oops(err)}break}
+    case 'mdel':{
+      if(teamArm===v){teamArm=null;const x=users.find(y=>y.id===v);
+        if(x&&canRemove(x)){
+          if(isAdmin()&&lv(x.role)>=3&&!await requirePin(`Removing a ${ROLE[x.role]} needs your Admin PIN.`)){renderTeam();break}
+          if(!isAdmin()&&!await requirePassword(`Removing ${x.name} is a protected action.`)){renderTeam();break}
+          try{const bt=writeBatch(db);auditRec(bt,'user.remove',{id:'rm_'+x.id+'_'+(x.inviteToken||'none'),target:x.id,name:x.name,notify:true,summary:`Removed ${x.name} (${ROLE[x.role]||x.role})`,before:`${ROLE[x.role]||x.role}: ${permList(effPerms(x)).join(', ')}`});bt.delete(doc(db,'users',v));await bt.commit();
+            toast(`${x.name} removed – they can no longer use the app. Their email can join again with a new invite.`)}catch(err){oops(err)}}}
       else{teamArm=v;setTimeout(()=>{if(teamArm===v){teamArm=null;if(view==='team')renderTeam()}},3000)}
-      renderTeam();break;
+      renderTeam();break}
+    case 'pwconfirm':{
+      const pw=document.getElementById('pwck2').value;if(!pw)return toast('Type your password',1);
+      const lk='replen-lf-'+String(authUser.email||'').toLowerCase();let lf={n:0,until:0};try{lf=JSON.parse(localStorage.getItem(lk))||lf}catch(e){}
+      if(lf.until>Date.now())return toast(`Too many wrong passwords. Try again in ${Math.ceil((lf.until-Date.now())/60000)} min.`,1);
+      try{await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(authUser.email,pw));await auth.currentUser.getIdToken(true);pwOkUntil=Date.now()+4*60000;try{localStorage.removeItem(lk)}catch(e){}
+        const r=pwResolve;pwResolve=null;closeSheet();r&&r(true)}
+      catch(err){
+        if(err&&err.code==='auth/too-many-requests')return oops(err);
+        lf.n=(lf.n||0)+1;if(lf.n>=LOGIN_TRIES){lf={n:0,until:Date.now()+LOCK_MIN*60000};toast(`Wrong password. Paused for ${LOCK_MIN} minutes after ${LOGIN_TRIES} wrong tries.`,1)}else toast(`Wrong password – ${LOGIN_TRIES-lf.n} ${LOGIN_TRIES-lf.n===1?'try':'tries'} left`,1);
+        try{localStorage.setItem(lk,JSON.stringify(lf))}catch(_){}const e=$('#pwck2');if(e){e.value='';e.focus()}}
+      break}
+    case 'pinsetup':openPinSetup('');break;
+    case 'pincreate':{
+      const p1=val('pin'),p2=val('pin2');if(!goodPin(p1))return toast('Use 6–8 digits',1);if(p1!==p2)return toast('The two PINs don’t match',1);
+      try{const bt=writeBatch(db);bt.set(doc(db,'meta','pin'),{pin:p1,at:Date.now()});bt.set(doc(db,'meta','pinset'),{set:true,at:Date.now()});await bt.commit();pinSet=true;pinLog('Admin PIN was set up');if(await countedTry())await unlockWith(p1);pinDone(true,'Admin PIN saved')}
+      catch(err){oops(err)}break}
+    case 'pinok':{
+      const pin=val('pin');if(!goodPin(pin))return toast('Your PIN is 6–8 digits',1);
+      const t=await countedTry();if(!t)break;
+      try{await unlockWith(pin);pinDone(true,'Admin tools unlocked for 10 minutes')}
+      catch(err){if(err&&err.code==='permission-denied')wrongPin(t);else oops(err)}
+      break}
+    case 'pinlock':{try{if(pinMem)await setDoc(doc(db,'meta','unlock'),{pin:pinMem,uid:authUser.uid,until:Timestamp.fromMillis(Date.now()),at:Date.now()})}catch(err){}pinUntil=0;pinMem='';toast('Admin tools locked');renderTeam();break}
+    case 'pinchange':
+      $('#sheetbox').innerHTML=`<h3>Change your Admin PIN</h3>${pinInput('pinold','Current PIN')}${pinInput('pin','New PIN (6–8 digits)')}${pinInput('pin2','New PIN again')}<button class="btn primary block" data-act="pinchangeok">Change PIN</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Cancel</button>`;
+      $('#sheet').classList.add('show');break;
+    case 'pinchangeok':{
+      const o=val('pinold'),p1=val('pin'),p2=val('pin2');if(!goodPin(p1))return toast('Use 6–8 digits',1);if(p1!==p2)return toast('The two new PINs don’t match',1);
+      const t=await countedTry();if(!t)break;
+      try{await setDoc(doc(db,'meta','pin'),{pin:p1,old:o,at:Date.now()});pinLog('Admin PIN was changed');if(await countedTry())await unlockWith(p1);pinDone(true,'PIN changed')}catch(err){if(err&&err.code==='permission-denied')wrongPin(t);else oops(err)}break}
+    case 'pinforgot':{
+      const keep=pinResolve;pinResolve=null;
+      $('#sheetbox').innerHTML=`<h3>Reset your Admin PIN</h3><div class="tip">Confirm it’s you with your account password, then choose a new PIN.</div>
+        <input id="pwck" class="search" type="password" autocomplete="current-password" placeholder="Your password">${pinInput('pin','New PIN (6–8 digits)')}${pinInput('pin2','New PIN again')}
+        <button class="btn primary block" data-act="pinresetok">Reset PIN</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Cancel</button>`;
+      $('#sheet').classList.add('show');pinResolve=keep;break}
+    case 'pinresetok':{
+      const pw=document.getElementById('pwck').value,p1=val('pin'),p2=val('pin2');if(!pw)return toast('Type your password',1);if(!goodPin(p1))return toast('Use 6–8 digits',1);if(p1!==p2)return toast('The two PINs don’t match',1);
+      try{await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(authUser.email,pw));await auth.currentUser.getIdToken(true)}catch(err){return toast('That password isn’t right',1)}
+      try{const bt=writeBatch(db);bt.set(doc(db,'meta','pin'),{pin:p1,at:Date.now()});bt.set(doc(db,'meta','pinset'),{set:true,at:Date.now()});await bt.commit();pinSet=true;pinLog('Admin PIN was reset using the Admin password');if(await countedTry())await unlockWith(p1);pinDone(true,'New PIN saved')}catch(err){oops(err)}break}
     case 'exppick':b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));break;
     case 'minv':{
-      const f=readForm(b.closest('.panel'));const eb=$('#expseg button.on'),ttl=eb?+eb.dataset.v:86400000;
-      const perms=allP(false);grantable().forEach(([k])=>perms[k]=!!f.perms[k]);
-      if(f.role==='manager'&&prof.role!=='main')return toast('Only the Admin can invite Managers',1);
+      const role=$('#invrole').value;if(!rolesICanInvite().includes(role))return toast('You can’t invite that account type',1);
+      let perms={...PRESET[role]};
+      const box=$('#invperms');if(canCustomPerms()&&box&&box.querySelector('[data-p]')){const f=readPerms(box);grantable().forEach(([k])=>perms[k]=!!f[k]);if(!isAdmin())PK.forEach(k=>{if(perms[k]&&!can(k))perms[k]=false})}
+      const custom=!samePerms(perms,PRESET[role]);if(!custom)perms={...PRESET[role]};
+      const eb=$('#expseg button.on'),ttl=eb?+eb.dataset.v:86400000,forName=val('invfor').slice(0,40);
+      if(needsPinFor(role,perms)&&!await requirePin(`Inviting a ${ROLE[role]}${custom?' with custom permissions':''} needs your Admin PIN.`))break;
       const token=randToken(),now=Date.now();
-      const forName=val('invfor').slice(0,40);
-      try{await setDoc(doc(db,'invites',token),{role:f.role,perms,forName,by:prof.name,byUid:authUser.uid,at:now,exp:Timestamp.fromMillis(now+ttl),ttl,used:false,cancelled:false,opens:0});lastInvite=token;toast(forName?`Invite link for ${forName} created`:'Invite link created');setTimeout(()=>{renderTeam();const e=$('#invurl');e&&e.scrollIntoView({block:'center'})},300)}catch(err){oops(err)}break}
+      try{const bt=writeBatch(db);bt.set(doc(db,'invites',token),{role,perms,forName,by:prof.name,byUid:authUser.uid,at:now,exp:Timestamp.fromMillis(now+ttl),ttl,used:false,cancelled:false,opens:0});
+        auditRec(bt,'invite.create',{target:token,name:forName||'',summary:`Invite for ${forName||'someone'} as ${ROLE[role]}${custom?' (custom permissions)':''}`,after:permList(perms).join(', ')});await bt.commit();
+        lastInvite=token;toast(forName?`Invite link for ${forName} created`:'Invite link created');setTimeout(()=>{renderTeam();const e=$('#invurl');e&&e.scrollIntoView({block:'center'})},300)}catch(err){oops(err)}break}
     case 'copyinv':{const el=$('#invurl'),url=el.value;const fb=()=>{el.select();try{document.execCommand('copy');toast('Link copied')}catch(err){toast('Press and hold the link to copy it')}};try{navigator.clipboard.writeText(url).then(()=>toast('Link copied'),fb)}catch(err){fb()}break}
     case 'showinv':lastInvite=v;renderTeam();setTimeout(()=>{const e=$('#invurl');e&&e.scrollIntoView({block:'center'})},50);break;
     case 'shareinv':{const x=invites.find(y=>y.token===v);if(!x)break;if(navigator.share)navigator.share({title:'Replen invite',text:shareMsg(x),url:inviteURL(v)}).catch(()=>{});else toast('Sharing isn\'t available here – use Copy',1);break}
@@ -1187,12 +1711,16 @@ document.addEventListener('click',async e=>{
       try{navigator.clipboard.writeText(txt).then(()=>toast('Invite message copied – paste it into your email'),fb)}catch(e){fb()}break}
     case 'shwa':{const x=invites.find(y=>y.token===v);if(!x)break;const txt=encodeURIComponent(shareMsg(x)+' '+inviteURL(v));const t0=Date.now();location.href='whatsapp://send?text='+txt;setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500)location.href='https://api.whatsapp.com/send?text='+txt},1200);break}
     case 'shteams':{const x=invites.find(y=>y.token===v);if(!x)break;if(navigator.share){navigator.share({title:'Replen invite',text:shareMsg(x),url:inviteURL(v)}).catch(()=>{});toast('Choose Teams from the list')}else{try{navigator.clipboard.writeText(shareMsg(x)+' '+inviteURL(v))}catch(err){}toast('Link copied – paste it into Teams');setTimeout(()=>{location.href='msteams://'},600)}break}
-    case 'cancelinv':try{await updateDoc(doc(db,'invites',v),{cancelled:true});if(lastInvite===v)lastInvite=null;toast('Invite cancelled')}catch(err){oops(err)}break;
+    case 'cancelinv':try{const o=invites.find(y=>y.token===v)||{};const bt=writeBatch(db);bt.update(doc(db,'invites',v),{cancelled:true});auditRec(bt,'invite.cancel',{target:v,name:o.forName||'',summary:`Cancelled invite for ${o.forName||'someone'} (${ROLE[o.role]||o.role})`});await bt.commit();if(lastInvite===v)lastInvite=null;toast('Invite cancelled')}catch(err){oops(err)}break;
     case 'resend':{
       const o=invites.find(y=>y.token===v);if(!o)break;const token=randToken(),now=Date.now(),ttl=o.ttl||86400000;
-      const perms=allP(false);grantable().forEach(([k])=>perms[k]=!!(o.perms&&o.perms[k]));
-      if(o.role==='manager'&&prof.role!=='main')return toast('Only the Admin can invite Managers',1);
-      try{await setDoc(doc(db,'invites',token),{role:o.role,perms,forName:o.forName||'',by:prof.name,byUid:authUser.uid,at:now,exp:Timestamp.fromMillis(now+ttl),ttl,used:false,cancelled:false,opens:0});await updateDoc(doc(db,'invites',v),{cancelled:true,replacedBy:token});lastInvite=token;toast(`New link${o.forName?' for '+o.forName:''} ready – the old link no longer works`);setTimeout(()=>{renderTeam();const e=$('#invurl');e&&e.scrollIntoView({block:'center'})},300)}catch(err){oops(err)}break}
+      if(!rolesICanInvite().includes(o.role))return toast(`You can’t invite a ${ROLE[o.role]||o.role}`,1);
+      let perms={...PRESET[o.role]};if(o.perms&&canCustomPerms()){PK.forEach(k=>perms[k]=!!o.perms[k]);if(!isAdmin())PK.forEach(k=>{if(perms[k]&&!can(k))perms[k]=false})}
+      if(samePerms(perms,PRESET[o.role]))perms={...PRESET[o.role]};
+      if(needsPinFor(o.role,perms)&&!await requirePin(`A new link for a ${ROLE[o.role]} needs your Admin PIN.`))break;
+      try{const bt=writeBatch(db);bt.set(doc(db,'invites',token),{role:o.role,perms,forName:o.forName||'',by:prof.name,byUid:authUser.uid,at:now,exp:Timestamp.fromMillis(now+ttl),ttl,used:false,cancelled:false,opens:0});bt.update(doc(db,'invites',v),{cancelled:true,replacedBy:token});
+        auditRec(bt,'invite.create',{target:token,name:o.forName||'',summary:`New invite link for ${o.forName||'someone'} as ${ROLE[o.role]} (old link stopped)`});await bt.commit();
+        lastInvite=token;toast(`New link${o.forName?' for '+o.forName:''} ready – the old link no longer works`);setTimeout(()=>{renderTeam();const e=$('#invurl');e&&e.scrollIntoView({block:'center'})},300)}catch(err){oops(err)}break}
   }
 });
 document.addEventListener('change',e=>{
@@ -1201,57 +1729,87 @@ document.addEventListener('change',e=>{
   fr.onload=()=>{const im=new Image();im.onload=async()=>{
     const z=320,cv=document.createElement('canvas');cv.width=cv.height=z;const s=Math.min(im.width,im.height);
     cv.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);
-    try{await updateDoc(doc(db,'items',id),{photo:cv.toDataURL('image/jpeg',.75)});toast('Photo saved')}catch(err){oops(err)}
+    try{const c=items.find(x=>x.id===id);const bt=writeBatch(db);auditRec(bt,'item.photo',{target:id,name:c?c.name:'',summary:`Changed the photo of ${c?c.name:'a product'}`});bt.update(doc(db,'items',id),{photo:cv.toDataURL('image/jpeg',.75)});await bt.commit();toast('Photo saved')}catch(err){oops(err)}
   };im.src=fr.result};
   fr.readAsDataURL(e.target.files[0]);
 });
 document.addEventListener('input',e=>{if(e.target.id==='note'){D().note=e.target.value;if(!editing)saveDraft();return}if(e.target.id==='locother'){const d=D();d.loc=e.target.value.trim().slice(0,60)||'Other';if(!editing)saveDraft();return}if(e.target.classList.contains('qty')){const i=+e.target.dataset.i,d=D(),lim=limitFor(d,d.items[i].name);if(lim&&(+e.target.value||0)>lim){e.target.value=lim;toast(`Max ${lim} units to ${LIMIT_LOC}`,1)}d.items[i].qty=e.target.value;if(!editing)saveDraft()}});
-document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.lim;if(!id)return;const n=parseInt(e.target.value)||0;const c=items.find(x=>x.id===id);try{await updateDoc(doc(db,'items',id),{maxShop:n>0?Math.min(n,999):null});toast(n>0?`${c?c.name:'Item'}: max ${n} units to ${LIMIT_LOC}`:`${c?c.name:'Item'}: no limit`)}catch(err){oops(err)}});
+document.addEventListener('change',e=>{
+  if(e.target.id==='invrole'){invRole=e.target.value;$('#invabout').textContent=ROLE_ABOUT[invRole];$('#invperms').innerHTML=invPermsHTML(invRole)}
+  if(e.target.id==='mrole'&&canCustomPerms()){$('#mperms').innerHTML=permBox(PRESET[e.target.value])}
+});
+document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.lim;if(!id)return;if(!can('manageLimits'))return;const n=parseInt(e.target.value)||0;const c=items.find(x=>x.id===id);try{const bt=writeBatch(db);auditRec(bt,'item.limit',{target:id,name:c?c.name:'',summary:`${c?c.name:'Item'}: ${LIMIT_LOC} limit ${c&&c.maxShop>0?c.maxShop:'none'} → ${n>0?n:'none'}`});bt.update(doc(db,'items',id),{maxShop:n>0?Math.min(n,999):null});await bt.commit();toast(n>0?`${c?c.name:'Item'}: max ${n} units to ${LIMIT_LOC}`:`${c?c.name:'Item'}: no limit`)}catch(err){oops(err)}});
 
 /* ---------- FIRST-TIME TOUR ---------- */
-let tourOn=false,tourI=0,tourSteps=[];
-function goView(v){if(view!==v){editCat=false;editing=null;editDraft=null;view=v;render();window.scrollTo(0,0)}}
+var tourOn=false,tourI=0,tourSteps=[],tourDemo=false,demoCard=null,realDraft=null,tourTimers=[];
+function goView(v){if(view!==v||v==='board'){editCat=false;editing=null;editDraft=null;view=v;render();window.scrollTo(0,0)}}
+function demoAdd(n){const d=draft;if(d.items.find(l=>l.name===n))return;const lim=limitFor(d,n);d.items.push(lim?{name:n,qty:Math.min(4,lim),unit:'units'}:{name:n,qty:2,unit:'small bag'})}
+function later(fn,ms){tourTimers.push(setTimeout(()=>{if(tourOn)fn()},ms))}
+function tapFx(sel){const el=typeof sel==='string'?document.querySelector(sel):sel;if(!el||!el.offsetParent)return;const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='tapfx';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function swipeFx(sel){const el=document.querySelector(sel);if(!el)return;const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='swipefx';d.innerHTML='<span>👆</span><b>Swipe</b>';d.style.left=(r.left+r.width*0.72)+'px';d.style.top=(r.top+Math.min(r.height/2,220))+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),2600);document.querySelectorAll('[data-act="pg"]').forEach(x=>{x.classList.add('pulse');setTimeout(()=>x.classList.remove('pulse'),2600)})}
 function buildTour(){
-  const mgr=prof&&prof.role!=='staff';
+  const lead=!basic(),mv=canMove(),phone=window.innerWidth<900;
   const T=[
-    {t:'Welcome to Replen 👋',x:'A quick 1-minute tour of how to ask for stock and deliver it. Tap Next.'},
-    {v:'board',sel:'nav [data-v="new"]',t:'Ask for stock',x:'Tap New replen whenever the floor needs something brought up.'},
-    {v:'new',sel:'#locbox',t:'1 · Where is it going?',x:'Pick the place it needs delivering to. Choose Other to type somewhere else.'},
-    {v:'new',sel:'.nright',t:'2 · Pick the products',x:'Tap a product to add it. Use the ‹ › arrows (or swipe) for more pages, or search by name.'},
-    {v:'new',sel:'#lines',t:'3 · Choose how much',x:'Each product you add appears here. Pick Units, Small Black Bag or Large Black Bag, then the amount.'},
-    {v:'new',sel:'#lines',t:'4 · Post it',x:'Add a note or mark it Urgent if you need to, then tap Post replen. Everyone sees it straight away.'},
-    {v:'board',sel:'.boardchips',t:'The Board',x:mgr?'Every replen, live. Active = not delivered yet · Unfinished = not started · Preparing / On the way = being handled · Done = delivered today.':'Every replen, live. Active = everything not delivered yet. On the way = being brought up now.'},
-    {v:'board',sel:'.card .acts',alt:'.boardchips',t:'Update as you go',x:'On a replen, tap Start preparing → On the way → Delivered. Made a mistake? Tap Undo.'},
+    {t:'Welcome to Replen 👋',x:'A quick tour. We’ll make a practice replen together so you can see how it works – it’s only an example and nothing is sent.',b:['Tap Next to go on, Back to go back','Skip tour closes it any time','Tap ? at the top to see it again']},
+    {v:'board',sel:'nav [data-v="new"]',t:'Ask for stock',x:'Tap New replen whenever the floor needs something brought up.',run:()=>tapFx('nav [data-v="new"]')},
+    {v:'new',sel:'#locbox',t:'1 · Where is it going?',x:'Tap the place it needs delivering to. We’ve tapped Shop Floor for you.',b:['Shop Floor','Lower Ground / Order Building Room','Lower Ground Stockroom 2','Other – type somewhere else'],
+      run:()=>{draft.loc=LOCS[0];$('#locbox').innerHTML=locsHTML(draft);renderLines();later(()=>tapFx('#locbox .on, #locbox button'),150)}},
+    {v:'new',sel:'.nright',t:'2 · Pick the products',x:'Tap a product to add it. We’ve added two for you.',b:[phone?'Swipe left or right on the products to see the next page':'Click the ‹ › arrows (or press ← →) to see the next page','You can also tap the ‹ › arrows under the products','Search by name at the top','Greyed out = out of stock, can’t be requested'],
+      run:()=>{const av=items.filter(c=>!c.oos).slice(0,2);av.forEach((c,i)=>later(()=>{demoAdd(c.name);renderLines();const g=$('#q');renderGrid(g?g.value:'');tapFx(`[data-act="add"][data-v="${CSS.escape(c.name)}"]`)},250+i*600));later(()=>swipeFx('#grid'),1500)}},
+    {v:'new',sel:'#lines',t:'3 · Choose how much',x:'Everything you add appears here.',b:['Units, Small Black Bag or Large Black Bag','– and + change the amount','✕ removes it']},
+    {v:'new',sel:'.postbox',alt:'#lines',t:'4 · Post it',x:'Last step:',b:['Add a note if you need to','Tap Urgent if it’s needed right now','Tap Post replen – everyone sees it straight away'],run:()=>{tapFx('[data-act="post"]')}},
+    {v:'board',sel:'.card.practice',alt:'.boardchips',t:'Your replen on the Board',x:'Here’s the practice replen, just as everyone would see it.',
+      run:()=>{demoCard={id:'demo',no:0,loc:draft.loc||LOCS[0],items:draft.items.length?draft.items.slice():[{name:'Example product',qty:2,unit:'small bag'}],by:prof.name,byUid:authUser.uid,at:Date.now(),status:'open',times:{},urgent:false,note:''};renderBoard()}},
+    {v:'board',sel:'.boardchips',t:'The Board',x:'Tap these to filter the Board:',b:lead?['Active – everything not delivered yet','Unfinished – nobody has started it','Preparing – being picked','On the way – being brought up','Done – delivered today','Posted by me – your own replens']:['Active – everything not delivered yet','On the way – being brought to you now']},
   ];
-  if(mgr){
-    if(can('viewHistory'))T.push({v:'board',sel:'#hist',t:'History',x:"See today's replens and download any month as a spreadsheet."});
-    if(showMgr())T.push({v:'board',sel:'nav [data-v="stats"]',t:'Manager tab',x:"Today's stats and your product tools live here."});
-    if(canProducts()){
-      T.push({v:'stats',sel:'.bigbtn',t:'Manage products',x:'Tap this to add products, set them out of stock or change limits.'});
+  if(mv)T.push({v:'board',sel:'.card.practice .acts',alt:'.boardchips',t:'Update as you go',x:'Tap the big button on a replen as you work on it. Watch:',b:['▶ Start preparing – you’re picking it','🚚 Mark on the way – you’re bringing it','✅ Mark delivered – it’s arrived','Undo – go back one step if you tapped by mistake'],
+    run:()=>{['prep','way'].forEach((st,i)=>later(()=>{tapFx('.card.practice [data-act="adv"]');later(()=>{if(demoCard){demoCard.status=st;renderBoard()}},350)},700+i*1500))}});
+  else T.push({v:'board',sel:'.card.practice',alt:'.boardchips',t:'Track your replen',x:'S Ops move your replen along. Watch it change:',b:['Unfinished – not started yet','Preparing – S Ops are picking it','On the way – being brought to you','Done – delivered'],
+    run:()=>{['prep','way','done'].forEach((st,i)=>later(()=>{if(demoCard){demoCard.status=st;renderBoard()}},800+i*1200))}});
+  T.push({v:'board',sel:'.card.practice',alt:'.boardchips',t:'When a replen is changed',x:'If someone edits a replen, everyone else sees it highlighted in gold:',b:['What changed is shown on the card','A reminder bar appears at the bottom','Tap Got it once you’ve read it – the highlight stays until you do'],
+    run:()=>{if(demoCard){demoCard.status='prep';demoCard.demoEdit=true;demoCard.editedBy='Alex';demoCard.editedAt=Date.now();demoCard.editSummary=`${demoCard.items[0].name}: ${qtyText(demoCard.items[0])} → 6 units`;renderBoard()}}});
+  if(can('editOwn')||can('editReplen'))T.push({v:'board',sel:'.card.practice .acts',alt:'.boardchips',t:'Made a mistake?',x:can('editReplen')?`Tap Edit on a replen to change the place, products or amounts${lv(prof.role)<=2?' – your own side’s replens, plus your own':''}.`:'Tap Edit on a replen you posted to change it – until it’s on the way.',run:()=>{if(demoCard){demoCard.demoEdit=false;demoCard.status='prep';renderBoard()}later(()=>tapFx('.card.practice [data-act="redit"]'),300)}});
+  if(lead){
+    if(can('viewHistory'))T.push({v:'board',sel:'#hist',t:'Today’s replens',x:'Tap here for:',b:["Today’s replens list",'Who edited or deleted each one',can('exportExcel')&&'The monthly Excel file (you can add a password)'].filter(Boolean)});
+    if(canProducts()&&!showMgr())T.push({v:'board',sel:'#stockbtn',t:'Out of stock 📦',x:'Tap here when a product runs out:',b:['Set out of stock – staff see it greyed out and can’t request it','Back in stock – when it returns']});
+    if(lv(prof.role)>=3)T.push({v:'board',sel:'#bell',t:'Notifications 🔔',x:'You’ll get a notification when:',b:['Someone is removed from the team','Someone’s permissions are changed','A replen is deleted']});
+    if(showMgr())T.push({v:'board',sel:'nav [data-v="stats"]',t:'Manager tab',x:'In here:',b:[can('viewStats')&&'Today’s stats',canProducts()&&'Manage products',can('viewAudit')&&'Activity log'].filter(Boolean)});
+    if(can('viewAudit'))T.push({v:'stats',sel:'[data-act="goaudit"]',t:'Activity log',x:'Every action is recorded and can’t be changed or deleted:',b:['Posted, moved, edited and deleted replens','Who did it and when','Team and product changes','Tap Log on a replen to see its whole story']});
+    if(canProducts()&&showMgr()){
+      T.push({v:'stats',sel:'.bigbtn',t:'Manage products',x:'Tap this to:',b:[can('manageItems')&&'Add or remove products and photos',can('manageStock')&&'Set products out of stock',can('manageLimits')&&'Change Shop Floor limits'].filter(Boolean)});
       if(can('manageItems'))T.push({v:'products',sel:'.prodview .panel',t:'Add a product',x:'Type the product name and tap Add. Then tap + Photo on it to give it a picture.'});
-      if(can('manageStock'))T.push({v:'products',sel:'.prow .pctl',t:'Out of stock',x:'Tap Set out of stock – staff will see it greyed out and can’t request it. Tap Back in stock when it returns. You can also set a Shop Floor limit here.'});
+      if(can('manageStock')||can('manageLimits'))T.push({v:'products',sel:'.prow .pctl',t:can('manageStock')?'Out of stock':'Shop Floor limits',x:'On each product:',b:[can('manageStock')&&'Set out of stock – staff see it greyed out and can’t request it',can('manageStock')&&'Back in stock – when it returns',can('manageLimits')&&`Max to ${LIMIT_LOC} – the most units that can be sent there`].filter(Boolean),run:()=>later(()=>tapFx('.prow .pctl .sbtn'),300)});
       T.push({v:'products',sel:'#donebar',t:'Done',x:'Changes save straight away. Tap Done to go back.'});
     }
-    if(showTeam())T.push({v:'board',sel:'nav [data-v="team"]',t:'Team tab',x:'See everyone in the team and invite new people.'});
-    if(can('invite')){
-      T.push({v:'team',sel:'#invfor',t:'Invite · step 1',x:'Type who the invite is for, then choose Staff or Manager and tick what they’re allowed to do.'});
-      T.push({v:'team',sel:'[data-act="minv"]',t:'Invite · step 2',x:'Tap Create invite link, then send it with WhatsApp, Email, Teams or Copy. Each link makes one account and expires.'});
+    if(showTeam())T.push({v:'board',sel:'nav [data-v="team"]',t:'Team tab',x:'In here:',b:['See everyone and their account type',rolesICanInvite().length&&'Invite new people',(can('removeUsers')||isAdmin())&&'Remove people who leave',(can('changeRole')||isAdmin())&&'Promote people (same side)',!isAdmin()&&(can('removeUsers')||can('changeRole'))&&'You’ll type your password to promote or remove someone'].filter(Boolean)});
+    if(isAdmin())T.push({v:'team',sel:'.pinpanel',t:'Your Admin PIN 🔒',x:'Set a PIN here. You’ll need it for:',b:['Changing anyone’s account type or permissions','Inviting managers or using custom permissions','Removing managers']});
+    if(rolesICanInvite().length){
+      T.push({v:'team',sel:'#invfor',t:'Invite · step 1',x:'Fill in:',b:['Who the invite is for','Their account type from the list',canCustomPerms()?'Untick or tick permissions if needed':'Permissions come with the account type','How long the link lasts']});
+      T.push({v:'team',sel:'[data-act="minv"]',t:'Invite · step 2',x:'Tap Create invite link, then send it with:',b:['WhatsApp, Teams, Email or Text','Or Copy the link','Each link makes one account and expires']});
     }
   }
-  T.push({v:'board',sel:'#helpbtn',t:"That's it!",x:'Tap ? any time to see this tour again.',last:true});
+  if(!standalone())T.push({v:'board',sel:'#inst',t:'Keep Replen one tap away 📲',x:'Save Replen so it’s easy to get back to:',b:['iPhone: in Safari tap Share, then Add to Home Screen','Android: tap ⋮ then Install app or Add to Home screen','Computer: press Ctrl + D (⌘ + D on Mac) to bookmark it','Or tap this button for help']});
+  T.push({v:'board',sel:'#helpbtn',t:"That's it!",x:'The practice replen disappears now – nothing was sent. Tap ? any time to see this tour again.',last:true});
   return T;
 }
-function startTour(){if(screen!=='app')return;tourSteps=buildTour();tourI=0;tourOn=true;$('#tour').style.display='';document.body.classList.add('touring');showStep()}
-function endTour(){tourOn=false;$('#tour').style.display='none';document.body.classList.remove('touring');try{localStorage.setItem('replen-tour-'+authUser.uid,'1')}catch(e){}goView('board')}
+function startTour(){if(screen!=='app')return;tourSteps=buildTour();tourI=0;tourOn=true;
+  if(!tourDemo){realDraft=draft;draft={loc:'',items:[],urgent:false,note:''};tourDemo=true;demoCard=null}
+  editing=null;editDraft=null;$('#tour').style.display='';document.body.classList.add('touring');showStep()}
+function endTour(){tourOn=false;tourTimers.forEach(clearTimeout);tourTimers=[];$('#tour').style.display='none';document.body.classList.remove('touring');
+  if(tourDemo){tourDemo=false;demoCard=null;if(realDraft)draft=realDraft;realDraft=null}
+  try{localStorage.setItem('replen-tour-'+authUser.uid,'1')}catch(e){}view='';goView('board')}
 function showStep(){
   const st=tourSteps[tourI];if(!st)return endTour();
+  tourTimers.forEach(clearTimeout);tourTimers=[];
   if(st.v)goView(st.v);
-  $('.t-step').textContent=`${tourI+1} of ${tourSteps.length}`;$('.t-title').textContent=st.t;$('.t-text').textContent=st.x;
+  $('.t-step').textContent=`${tourI+1} of ${tourSteps.length}`;$('.t-title').textContent=st.t;
+  $('.t-text').innerHTML=esc(st.x||'')+(st.b&&st.b.length?`<ul class="t-list">${st.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'');
   $('.t-back').style.visibility=tourI?'visible':'hidden';$('.t-next').textContent=st.last?'Finish':'Next';
+  if(st.run){try{st.run()}catch(e){console.error(e)}}
   let el=st.sel&&document.querySelector(st.sel);if((!el||!el.offsetParent)&&st.alt)el=document.querySelector(st.alt);
   if(el&&!el.offsetParent&&el.id!=='helpbtn')el=null;
   if(el){const r=el.getBoundingClientRect();if(r.top<80||r.bottom>window.innerHeight-90)el.scrollIntoView({block:'center'})}
-  setTimeout(()=>placeTour(el),el?260:0);
+  setTimeout(()=>{if(!tourOn)return;let e2=st.sel&&document.querySelector(st.sel);if((!e2||!e2.offsetParent)&&st.alt)e2=document.querySelector(st.alt);if(e2&&!e2.offsetParent&&e2.id!=='helpbtn')e2=null;placeTour(e2||el)},el?260:0);
 }
 function placeTour(el){
   const hole=$('.t-hole'),card=$('.t-card'),W=window.innerWidth,H=window.innerHeight,pad=8;
