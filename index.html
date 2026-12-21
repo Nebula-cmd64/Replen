@@ -529,7 +529,7 @@ async function sendVerify(u){lastVerifySent=Date.now();try{await sendEmailVerifi
 async function checkVerified(manual){
   const u=auth.currentUser;if(!u)return;
   try{await u.reload()}catch(e){if(manual)oops(e);return}
-  if(auth.currentUser.emailVerified){stopVerifyPoll();try{await auth.currentUser.getIdToken(true)}catch(e){}authUser=auth.currentUser;toast('Email verified ✓');enterApp()}
+  if(auth.currentUser.emailVerified){stopVerifyPoll();try{await auth.currentUser.getIdToken(true)}catch(e){}authUser=auth.currentUser;toast('Email verified ✓');screen='loading';render();setTimeout(()=>enterApp(),700)}
   else if(manual)toast('Not verified yet – open the email and tap the link first',1);
 }
 function startVerifyPoll(){if(verifyTimer)return;verifyTimer=setInterval(()=>{if(screen!=='verify'){stopVerifyPoll();return}checkVerified(false)},4000)}
@@ -544,17 +544,30 @@ window.addEventListener('focus',()=>{if(screen==='verify')checkVerified(false)})
 async function checkSetup(){try{const s=await getDoc(doc(db,'meta','config'));setupDone=s.exists()}catch(e){setupDone=true}}
 function stopAll(){stopData();if(profUnsub){profUnsub();profUnsub=null}prof=null}
 function stopData(){dataUnsubs.forEach(u=>u());dataUnsubs=[];rUnsubs.forEach(u=>u());rUnsubs=[];users=[];items=[];invites=[];rToday=new Map();rActive=new Map();seen=null;loadedA=loadedT=false}
-function enterApp(){
+let profRetry=0;
+function retryProfile(){
+  // Right after verifying an email the database can briefly still see the old, unverified sign-in.
+  // Wait, refresh the sign-in pass and try again before deciding there's no access.
+  if(profRetry>=6||(prof&&screen==='app'))return false;   // already in the app = really removed, don't wait
+  profRetry++;screen='loading';render();
+  if(profUnsub){profUnsub();profUnsub=null}
+  setTimeout(async()=>{try{if(auth.currentUser){await auth.currentUser.reload();await auth.currentUser.getIdToken(true);authUser=auth.currentUser}}catch(e){}enterApp(true)},1200*profRetry);
+  return true;
+}
+function enterApp(isRetry){
+  if(!isRetry)profRetry=0;
   screen='loading';render();
+  if(profUnsub){profUnsub();profUnsub=null}
   profUnsub=onSnapshot(doc(db,'users',authUser.uid),s=>{
-    if(!s.exists()){stopData();prof=null;screen='noaccess';render();return}
+    if(!s.exists()){if(retryProfile())return;stopData();prof=null;screen='noaccess';render();return}
+    profRetry=0;
     prof={id:s.id,...s.data()};
     if('email' in prof){updateDoc(doc(db,'users',authUser.uid),{email:deleteField()}).catch(e=>console.error(e))}
     const sig=prof.role+JSON.stringify(prof.perms||{});
     if(sig!==permSig||screen!=='app'){permSig=sig;startData()}
     const first=screen!=='app';screen='app';render();
     if(first){let seen=false;try{seen=localStorage.getItem('replen-tour-'+authUser.uid)==='1'}catch(e){}if(!seen)setTimeout(()=>{if(screen==='app'&&!tourOn)startTour()},900)}
-  },e=>{console.error(e);screen='noaccess';render()});
+  },e=>{console.error(e);if(retryProfile())return;screen='noaccess';render()});
 }
 function onErr(e){console.error(e);if(e&&e.code==='permission-denied')return;toast(friendly(e),1)}
 function startData(){
@@ -1159,8 +1172,18 @@ function buildTour(){
   ];
   if(mgr){
     if(can('viewHistory'))T.push({v:'board',sel:'#hist',t:'History',x:"See today's replens and download any month as a spreadsheet."});
-    if(showMgr())T.push({v:'board',sel:'nav [data-v="stats"]',t:'Manager',x:"Today's stats, and Manage products: add products, set out of stock, Shop Floor limits and photos."});
-    if(showTeam())T.push({v:'board',sel:'nav [data-v="team"]',t:'Team',x:'Invite people with a one-time link and choose what they can do.'});
+    if(showMgr())T.push({v:'board',sel:'nav [data-v="stats"]',t:'Manager tab',x:"Today's stats and your product tools live here."});
+    if(canProducts()){
+      T.push({v:'stats',sel:'.bigbtn',t:'Manage products',x:'Tap this to add products, set them out of stock or change limits.'});
+      if(can('manageItems'))T.push({v:'products',sel:'.prodview .panel',t:'Add a product',x:'Type the product name and tap Add. Then tap + Photo on it to give it a picture.'});
+      if(can('manageStock'))T.push({v:'products',sel:'.prow .pctl',t:'Out of stock',x:'Tap Set out of stock – staff will see it greyed out and can’t request it. Tap Back in stock when it returns. You can also set a Shop Floor limit here.'});
+      T.push({v:'products',sel:'#donebar',t:'Done',x:'Changes save straight away. Tap Done to go back.'});
+    }
+    if(showTeam())T.push({v:'board',sel:'nav [data-v="team"]',t:'Team tab',x:'See everyone in the team and invite new people.'});
+    if(can('invite')){
+      T.push({v:'team',sel:'#invfor',t:'Invite · step 1',x:'Type who the invite is for, then choose Staff or Manager and tick what they’re allowed to do.'});
+      T.push({v:'team',sel:'[data-act="minv"]',t:'Invite · step 2',x:'Tap Create invite link, then send it with WhatsApp, Email, Teams or Copy. Each link makes one account and expires.'});
+    }
   }
   T.push({v:'board',sel:'#helpbtn',t:"That's it!",x:'Tap ? any time to see this tour again.',last:true});
   return T;
