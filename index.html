@@ -287,6 +287,7 @@ body.touring #fab,body.touring #toast{display:none!important}
 .emailopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .emailopts .sbtn{padding:13px 8px;text-align:center;text-decoration:none;display:block}
 .emailopts .full{grid-column:1/-1;background:var(--brand);color:#fff}
+.reuse{border:2px solid var(--gold);margin-bottom:4px}
 /* ===== Theme: department-store green & gold + brunch-café pastels ===== */
 :root{--bg:#f7f1e6;--card:#fffdf8;--ink:#1f2a24;--muted:#6f6a5f;--line:#e8dcc6;--brand:#0f3b2b;--brand2:#1d5a41;--gold:#b8935a;--gold2:#d8bd86;--tint:#fbe6e8;--tintInk:#0f3b2b;--butter:#f7e7b4;--open:#d9632b;--prep:#c08a1e;--way:#3a6fb0;--done:#2f7d4f}
 html,body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -495,7 +496,7 @@ function clearHash(){try{history.replaceState(null,'',location.pathname+location
 function inviteURL(t){return location.origin+location.pathname+'#join-'+t}
 function friendly(e){
   const c=(e&&e.code)||'';
-  const M={'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email address doesn\'t look right.','auth/email-already-in-use':'An account with that email already exists. Try signing in instead.','auth/weak-password':'Password is too weak – use at least 8 characters.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection. Check your signal and try again.','auth/user-disabled':'This account has been disabled.','permission-denied':'You don\'t have permission to do that.','unavailable':'Can\'t reach the database. Check your internet connection.','invite-failed':'This invite link can no longer be used. Ask your manager to resend it.','setup-failed':'The Admin account has already been set up. Please sign in instead.'};
+  const M={'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email address doesn\'t look right.','auth/email-already-in-use':'An account with that email already exists. Try signing in instead.','auth/weak-password':'Password is too weak – use at least 8 characters.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection. Check your signal and try again.','auth/user-disabled':'This account has been disabled.','permission-denied':'You don\'t have permission to do that.','unavailable':'Can\'t reach the database. Check your internet connection.','invite-failed':'This invite link can no longer be used. Ask your manager to resend it.','setup-failed':'The Admin account has already been set up. Please sign in instead.','already-member':'You already have an account in this team – just sign in instead.'};
   return M[c]||M[c.replace('firestore/','')]||('Something went wrong'+(c?' ('+c+')':'')+'. Please try again.');
 }
 function oops(e){console.error(e);toast(friendly(e),1)}
@@ -665,8 +666,9 @@ function renderAuth(){
     m.innerHTML=`<form class="form auth" data-form="join"><h2>You're invited</h2>
       <div class="panel" style="margin-top:0"><b>${esc(joinInv.by)}</b> invited you to join Replen as <b>${ROLE[joinInv.role]}</b>.<div class="tip" style="margin:8px 0 0">${pl.length?'You will be able to: '+esc(pl.join(', '))+'.':'You will be able to post and update replens.'}</div></div>
       ${field('nm','Your name','text','name',joinInv.forName||'')}${field('em','Email','email','email')}${field('pw','Create a password (8+ characters)','password','new-password')}${field('pw2','Confirm password','password','new-password')}
+      <div id="reusebox"></div>
       <button class="btn primary block" type="submit">Create account &amp; join</button>
-      <div class="tip" style="margin-top:10px">Please finish in one go – this link can only be opened twice.</div></form>`;return}
+      <div class="tip" style="margin-top:10px">Please finish in one go – this link can only be opened twice. Keep this page open if you need to reset your password.</div></form>`;return}
   if(screen==='joinSignedIn'){m.innerHTML=`<div class="empty"><b>You're already signed in.</b><br><br>To use this invite for a new account, sign out first.<br><br><button class="btn primary" data-act="signout">Sign out</button> <button class="btn ghost" data-act="skipjoin">Keep using my account</button></div>`;return}
   if(screen==='verify'){const em=(auth.currentUser&&auth.currentUser.email)||'';m.innerHTML=`<div class="form auth"><h2>Verify your email</h2>
     <div class="vsteps">
@@ -972,16 +974,38 @@ async function doJoin(){
   const nm=val('nm'),em=val('em'),pw=document.getElementById('pw').value,pw2=document.getElementById('pw2').value;
   const bad=!nm?'Enter your name.':!em?'Enter an email address.':pwCheck(pw,pw2);if(bad)return toast(bad,1);
   if(!joinInv||Date.now()>ms(joinInv.exp))return toast('This invite has expired. Ask your manager to resend it.',1);
-  signingUp=true;
+  signingUp=true;let u,reused=false;
   try{
-    const cred=await createUserWithEmailAndPassword(auth,em,pw);const u=cred.user;
+    try{u=(await createUserWithEmailAndPassword(auth,em,pw)).user}
+    catch(e){
+      if(e.code!=='auth/email-already-in-use')throw e;
+      // This email has a login from before (e.g. the person was removed). Reuse it if they know the password.
+      try{u=(await signInWithEmailAndPassword(auth,em,pw)).user;reused=true}
+      catch(e2){if(e2.code==='auth/too-many-requests'||e2.code==='auth/network-request-failed')throw e2;throw {code:'email-reuse'}}
+    }
     const b=writeBatch(db);
     b.set(doc(db,'users',u.uid),{name:nm,role:joinInv.role,perms:joinInv.perms,inviteToken:joinToken,createdAt:serverTimestamp()});
     b.update(doc(db,'invites',joinToken),{used:true,usedUid:u.uid,usedBy:nm,usedAt:Date.now()});
-    try{await b.commit()}catch(e){console.error(e);try{await u.delete()}catch(_){}throw {code:'invite-failed'}}
+    try{await b.commit()}catch(e){console.error(e);if(reused){try{await signOut(auth)}catch(_){}}else{try{await u.delete()}catch(_){}}throw {code:reused?'already-member':'invite-failed'}}
+    clearHash();joinToken=null;authUser=u;signingUp=false;
+    // fresh start on this device: tour shows again, no leftover draft
+    try{localStorage.removeItem('replen-tour-'+u.uid)}catch(e){}draft={loc:'',items:[],urgent:false,note:''};saveDraft();
+    if(u.emailVerified){toast(`Welcome back to the team, ${nm}!`);try{await u.getIdToken(true)}catch(e){}screen='loading';render();setTimeout(()=>enterApp(),700);return}
     try{await sendVerify(u)}catch(e){}
-    clearHash();joinToken=null;authUser=u;signingUp=false;screen='verify';render();toast(`Welcome to the team, ${nm}!`);
-  }catch(e){signingUp=false;oops(e);if(e.code==='invite-failed'){joinWhy='This invite link can no longer be used.';screen='join';render()}}
+    screen='verify';render();toast(`Welcome to the team, ${nm}!`);
+  }catch(e){
+    signingUp=false;
+    if(e.code==='email-reuse'){showReuseHelp(em);return}
+    oops(e);
+    if(e.code==='invite-failed'){joinWhy='This invite link can no longer be used.';screen='join';render()}
+  }
+}
+function showReuseHelp(em){
+  const box=$('#reusebox');if(!box)return;
+  box.innerHTML=`<div class="panel reuse"><b>This email has been used with Replen before.</b>
+    <div class="tip" style="margin:6px 0 10px">Type the password you used last time in both password boxes and tap <b>Create account &amp; join</b> again. Forgotten it? Send yourself a reset email, set a new password, then come back to this page and use the new one.</div>
+    <button class="btn ghost block" style="margin-top:0" type="button" data-act="joinreset">Send password reset email</button></div>`;
+  box.scrollIntoView({block:'center',behavior:'smooth'});
 }
 
 /* ---------- ACTIONS: REPLENS & ITEMS ---------- */
@@ -1028,10 +1052,11 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,id=b.dataset.id,v=b.dataset.v,i=+b.dataset.i;
   if(a==='closesheet'&&e.target!==b)return;
-  if(screen!=='app'&&!['forgot','gosetup','gologin','verified','resend','signout','closepage','skipjoin','install','closesheet','resendmail'].includes(a))return;
+  if(screen!=='app'&&!['forgot','gosetup','gologin','verified','resend','signout','closepage','skipjoin','install','closesheet','resendmail','joinreset'].includes(a))return;
   const d=D();
   switch(a){
     /* sign-in screens */
+    case 'joinreset':{const em=val('em');if(!em)return toast('Type your email first',1);try{await sendPasswordResetEmail(auth,em)}catch(err){}toast('Reset email sent – check Junk / Spam too. Then come back here.');break}
     case 'forgot':{const em=val('em');if(!em)return toast('Type your email above first',1);try{await sendPasswordResetEmail(auth,em)}catch(err){}toast('If that email has an account, a reset link is on its way');break}
     case 'gosetup':screen='setup';render();break;
     case 'gologin':screen='login';render();break;
@@ -1100,7 +1125,7 @@ document.addEventListener('click',async e=>{
       const upd={perms};if(prof.role==='main')upd.role=f.role;
       try{await updateDoc(doc(db,'users',v),upd);closeSheet();toast(`${x.name} updated`)}catch(err){oops(err)}break}
     case 'mdel':
-      if(teamArm===v){teamArm=null;const x=users.find(y=>y.id===v);if(x&&canManage(x)){try{await deleteDoc(doc(db,'users',v));toast(`${x.name} removed – they can no longer sign in to the app`)}catch(err){oops(err)}}}
+      if(teamArm===v){teamArm=null;const x=users.find(y=>y.id===v);if(x&&canManage(x)){try{await deleteDoc(doc(db,'users',v));toast(`${x.name} removed – they can no longer use the app. Their email can join again with a new invite.`)}catch(err){oops(err)}}}
       else{teamArm=v;setTimeout(()=>{if(teamArm===v){teamArm=null;if(view==='team')renderTeam()}},3000)}
       renderTeam();break;
     case 'exppick':b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));break;
