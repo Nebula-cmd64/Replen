@@ -124,7 +124,7 @@ main{padding:12px 14px}
 .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
 .pill.open{background:var(--open)}.pill.prep{background:var(--prep)}.pill.way{background:var(--way)}.pill.done{background:var(--done)}
 .msel{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;margin-bottom:10px}
-body.locked nav,body.locked #who,body.locked #hist{display:none!important}
+body.locked nav,body.locked #who,body.locked #hist,body.locked #helpbtn{display:none!important}
 #fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px;border:2px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .postbox{background:var(--tint);border-radius:18px;padding:12px 12px 14px;margin:4px 0 4px}
 .postbox .btn.block{margin-top:12px}
@@ -261,6 +261,32 @@ code{background:var(--bg);padding:1px 5px;border-radius:5px}
   .nright .limb{font-size:10.5px;padding:2px 7px}
   .newwrap h2{margin-bottom:6px}
 }
+.chiphelp{font-size:12.5px;color:var(--muted);margin:-4px 2px 10px}
+#plist{display:block}
+@media (min-width:700px){.boardchips{flex-wrap:wrap;overflow:visible}}
+@media (min-width:900px){
+  #plist{display:grid;gap:12px;align-items:start}
+  #plist .prow{margin-top:0}
+  body.wide #donebar{max-width:1220px}
+  .prodview{padding-bottom:120px}
+}
+#tour{position:fixed;inset:0;z-index:40}
+#tour .t-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,20,15,.66);border:2px solid var(--gold);transition:all .25s ease;pointer-events:none}
+#tour .t-card{position:fixed;max-width:340px;width:calc(100% - 24px);background:var(--card);color:var(--ink);border-radius:18px;padding:16px 16px 12px;box-shadow:0 12px 30px rgba(0,0,0,.3);border:2px solid var(--gold2)}
+.t-step{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.3px}
+.t-title{margin:2px 0 6px;font-size:20px;color:var(--brand)}
+.t-text{margin:0 0 12px;font-size:15px;line-height:1.45}
+.t-btns{display:flex;align-items:center;gap:8px}
+.t-btns .btn{flex:0 0 auto;padding:10px 18px}
+.t-skip{color:var(--brand);font-weight:800;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.t-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--ink);font-size:16px;font-weight:800}
+.t-card .t-title{padding-right:36px}
+body.touring #fab,body.touring #toast{display:none!important}
+@media (max-width:430px){.hbtn{width:36px;height:36px}.hbtn svg{width:19px;height:19px}.hright{gap:6px}#who{padding:4px 8px 4px 4px}#who small{display:none}.brand b{font-size:21px}}
+@media (prefers-color-scheme: dark){.t-title{color:var(--gold2)}}
+.emailopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.emailopts .sbtn{padding:13px 8px;text-align:center;text-decoration:none;display:block}
+.emailopts .full{grid-column:1/-1;background:var(--brand);color:#fff}
 /* ===== Theme: department-store green & gold + brunch-café pastels ===== */
 :root{--bg:#f7f1e6;--card:#fffdf8;--ink:#1f2a24;--muted:#6f6a5f;--line:#e8dcc6;--brand:#0f3b2b;--brand2:#1d5a41;--gold:#b8935a;--gold2:#d8bd86;--tint:#fbe6e8;--tintInk:#0f3b2b;--butter:#f7e7b4;--open:#d9632b;--prep:#c08a1e;--way:#3a6fb0;--done:#2f7d4f}
 html,body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -310,7 +336,7 @@ nav button.on{color:var(--tintInk)}
 <div class="wrapall">
   <header>
     <div class="brand"><b>Replen</b><small id="sub"></small></div>
-    <div class="hright"><button id="inst" class="hbtn" data-act="install" aria-label="Add to Home Screen" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7"/><path d="M8.5 11.5 12 15l3.5-3.5"/></svg></button><button id="hist" class="hbtn" data-act="hist" aria-label="Replen history" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button><button id="who" data-act="sheet"></button></div>
+    <div class="hright"><button id="helpbtn" class="hbtn" data-act="help" aria-label="Show the tour" style="display:none;font-size:20px;font-weight:800;font-family:inherit">?</button><button id="inst" class="hbtn" data-act="install" aria-label="Add to Home Screen" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7"/><path d="M8.5 11.5 12 15l3.5-3.5"/></svg></button><button id="hist" class="hbtn" data-act="hist" aria-label="Replen history" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button><button id="who" data-act="sheet"></button></div>
   </header>
   <main id="main"><div class="empty">Loading…</div></main>
 </div>
@@ -318,6 +344,7 @@ nav button.on{color:var(--tintInk)}
 <div id="sheet" data-act="closesheet"><div class="box" id="sheetbox"></div></div>
 <button id="fab" data-act="gopost" style="display:none"></button>
 <div id="donebar" style="display:none"><span id="pcount"></span><button class="btn primary" data-act="pdone">Done</button></div>
+<div id="tour" style="display:none"><div class="t-hole"></div><div class="t-card" role="dialog" aria-live="polite"><button class="t-x" data-tour="skip" aria-label="Skip tour">✕</button><div class="t-step"></div><h3 class="t-title"></h3><p class="t-text"></p><div class="t-btns"><button class="t-skip" data-tour="skip">Skip tour</button><span style="flex:1"></span><button class="btn ghost t-back" data-tour="back">Back</button><button class="btn primary t-next" data-tour="next">Next</button></div></div></div>
 <div id="toast"></div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -426,7 +453,7 @@ const $=s=>document.querySelector(s);
 let app,auth,db;
 let screen='loading',authUser=null,prof=null,users=[],items=[],invites=[],setupDone=true,signingUp=false;
 let rToday=new Map(),rActive=new Map(),curDay='',dataUnsubs=[],rUnsubs=[],profUnsub=null,seeded=false,seen=null,loadedA=false,loadedT=false;
-let gridPage=0,verifyTimer=null,lastVerifySent=0,resendTimer=null;
+let prodPage=0,gridPage=0,verifyTimer=null,lastVerifySent=0,resendTimer=null;
 let view='board',filter='active',editing=null,editDraft=null,editCat=false,catArm=null,delArm=null,teamArm=null,lastInvite=null;
 let msaveArm=null,joinToken=null,joinInv=null,joinWhy='',busy=false,permSig='';
 let draft={loc:'',items:[],urgent:false,note:''};
@@ -525,7 +552,8 @@ function enterApp(){
     if('email' in prof){updateDoc(doc(db,'users',authUser.uid),{email:deleteField()}).catch(e=>console.error(e))}
     const sig=prof.role+JSON.stringify(prof.perms||{});
     if(sig!==permSig||screen!=='app'){permSig=sig;startData()}
-    screen='app';render();
+    const first=screen!=='app';screen='app';render();
+    if(first){let seen=false;try{seen=localStorage.getItem('replen-tour-'+authUser.uid)==='1'}catch(e){}if(!seen)setTimeout(()=>{if(screen==='app'&&!tourOn)startTour()},900)}
   },e=>{console.error(e);screen='noaccess';render()});
 }
 function onErr(e){console.error(e);if(e&&e.code==='permission-denied')return;toast(friendly(e),1)}
@@ -579,7 +607,7 @@ async function seedItems(){
 /* ---------- RENDER: SHELL ---------- */
 function render(){
   document.body.classList.toggle('locked',screen!=='app');
-  document.body.classList.toggle('wide',screen==='app'&&view==='new');
+  document.body.classList.toggle('wide',screen==='app'&&(view==='new'||view==='products'));
   if(screen==='verify')startVerifyPoll();else stopVerifyPoll();
   if(screen!=='app'){$('#nav').innerHTML='';$('#sub').textContent='';return renderAuth()}
   if(view==='stats'&&!showMgr())view='board';
@@ -594,6 +622,7 @@ function renderHeader(){
   if(!prof)return;
   $('#who').innerHTML=`<span class="av" style="background:${avc(prof)}">${esc(initials(prof.name||'?'))}</span><span><b>${esc(prof.name)}</b><small>${esc(roleLabel(prof))}</small></span><span class="chev">▾</span>`;
   $('#hist').style.display=can('viewHistory')?'':'none';
+  $('#helpbtn').style.display='';
   const act=reqs().filter(r=>r.status!=='done');
   $('#sub').textContent=`${act.length} active · ${act.filter(r=>r.urgent).length} urgent`;
 }
@@ -642,11 +671,13 @@ function renderAuth(){
 /* ---------- RENDER: BOARD ---------- */
 function matches(r,f){if(r.status==='done'&&r.day!==curDay)return false;return f==='active'?r.status!=='done':f==='mine'?r.byUid===authUser.uid:r.status===f}
 function renderBoard(){
-  const f=filter,all=reqs();
-  const fl=[['active','Active'],['open','Unfinished'],['prep','Preparing'],['way','On the way'],['done','Done'],['mine','Posted by me']];
+  const all=reqs();
+  const fl=prof.role==='staff'?[['active','Active'],['way','On the way']]:[['active','Active'],['open','Unfinished'],['prep','Preparing'],['way','On the way'],['done','Done'],['mine','Posted by me']];
+  if(!fl.some(([k])=>k===filter)){filter='active'}
+  const f=filter;
   const list=all.filter(r=>matches(r,f));
   list.sort((a,b)=>f==='done'?((b.times&&b.times.done||0)-(a.times&&a.times.done||0)):((a.status==='done')-(b.status==='done'))||(b.urgent-a.urgent)||(a.at-b.at));
-  $('#main').innerHTML=`<div class="chips">${fl.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="filter" data-v="${k}">${l}<i>${all.filter(r=>matches(r,k)).length}</i></button>`).join('')}</div>
+  $('#main').innerHTML=`<div class="chips boardchips">${fl.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="filter" data-v="${k}">${l}<i>${all.filter(r=>matches(r,k)).length}</i></button>`).join('')}</div><div class="chiphelp">${{active:'Everything not delivered yet',open:'Not started yet',prep:'Being prepared',way:'On the way',done:'Delivered today',mine:'Replens you posted'}[f]}</div>
     ${list.length?list.map(card).join(''):`<div class="empty">Nothing here 🎉<br><small>Tap <b>＋ New replen</b> to post one.</small></div>`}`;
 }
 function card(r){
@@ -737,8 +768,8 @@ function renderGrid(raw){
   g.innerHTML=!items.length?'<div class="empty small" style="grid-column:1/-1">Loading items…</div>':(tiles.slice(gridPage*per,gridPage*per+per).join('')||'<div class="empty small" style="grid-column:1/-1">No products match.</div>');
   $('#pager').innerHTML=pages>1?`<button class="pgb" data-act="pg" data-v="-1" ${gridPage===0?'disabled':''} aria-label="Previous page">‹</button><span class="pgi">Page ${gridPage+1} of ${pages}<small>${window.innerWidth<900?'Swipe or tap the arrows':'Use the arrows or ← → keys'}</small></span><button class="pgb" data-act="pg" data-v="1" ${gridPage>=pages-1?'disabled':''} aria-label="Next page">›</button>`:'';
 }
-window.addEventListener('resize',()=>{if(screen==='app'&&view==='new'&&$('#q'))renderGrid($('#q').value)});
-document.addEventListener('keydown',e=>{if(screen!=='app'||view!=='new')return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;if(e.key==='ArrowRight'){turnPage(1);e.preventDefault()}else if(e.key==='ArrowLeft'){turnPage(-1);e.preventDefault()}});
+window.addEventListener('resize',()=>{if(screen!=='app')return;if(view==='new'&&$('#q'))renderGrid($('#q').value);if(view==='products')renderPList()});
+document.addEventListener('keydown',e=>{if(screen!=='app'||(view!=='new'&&view!=='products'))return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;const fn=view==='new'?turnPage:turnProdPage;if(e.key==='ArrowRight'){fn(1);e.preventDefault()}else if(e.key==='ArrowLeft'){fn(-1);e.preventDefault()}});
 
 /* ---------- RENDER: MANAGER ---------- */
 function renderStats(){
@@ -767,18 +798,27 @@ function renderProducts(){
   $('#main').innerHTML=`<section class="stats prodview"><h2>Manage products</h2>
     ${can('manageItems')?`<div class="panel"><h3>Add a new product</h3><div class="addrow"><input id="newcat2" class="search" maxlength="80" placeholder="Product name"><button class="btn primary" data-act="catadd">Add</button></div><div class="tip" style="margin:8px 0 0">After adding, tap <b>+ Photo</b> on it to add a picture.</div></div>`:''}
     <input id="pq" class="search" placeholder="🔍 Search products…" autocomplete="off">
-    <div id="plist"></div></section>`;
-  renderPList();$('#pq').addEventListener('input',()=>renderPList());
+    <div id="plist"></div><div id="ppager" class="pager"></div></section>`;
+  prodPage=0;renderPList();$('#pq').addEventListener('input',()=>{prodPage=0;renderPList()});
+  const g=$('#plist');let sx=null,sy=null;
+  g.addEventListener('touchstart',e=>{const t=e.target;if(t&&t.tagName==='INPUT'){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  g.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)turnProdPage(dx<0?1:-1)},{passive:true});
 }
+function turnProdPage(dir){prodPage+=dir;renderPList();const l=$('#plist');if(l){const top=l.getBoundingClientRect().top;if(top<70||top>window.innerHeight*.6)window.scrollTo({top:window.scrollY+top-150,behavior:'smooth'})}}
 function renderPList(){
   const el=$('#plist');if(!el)return;const q=($('#pq')&&$('#pq').value||'').trim().toLowerCase();
   const list=items.filter(c=>!q||c.name.toLowerCase().includes(q));
   $('#pcount').textContent=`${items.length} products · ${items.filter(c=>c.oos).length} out of stock`;
-  el.innerHTML=list.map(c=>`<div class="prow ${c.oos?'oos':''}">${icon(c.name,'md')}<div class="pmain"><b>${esc(c.name)}</b>${c.oos?' <em class="oosb sm">Out of stock</em>':''}
+  const wide=window.innerWidth>=900,cols=wide?(el.clientWidth>=1000?3:2):1;
+  const rows=wide?Math.max(2,Math.min(5,Math.floor((window.innerHeight-el.getBoundingClientRect().top-window.scrollY-190)/150))):8;
+  const per=cols*rows,pages=Math.max(1,Math.ceil(list.length/per));prodPage=Math.max(0,Math.min(prodPage,pages-1));
+  el.style.gridTemplateColumns=wide?`repeat(${cols},minmax(0,1fr))`:'';
+  el.innerHTML=list.slice(prodPage*per,prodPage*per+per).map(c=>`<div class="prow ${c.oos?'oos':''}">${icon(c.name,'md')}<div class="pmain"><b>${esc(c.name)}</b>${c.oos?' <em class="oosb sm">Out of stock</em>':''}
     <div class="pctl">
       ${can('manageStock')?`<button class="sbtn ${c.oos?'':'red'}" data-act="oos" data-v="${c.id}">${c.oos?'Back in stock':'Set out of stock'}</button><label class="limin">Max to ${LIMIT_LOC}<input type="number" min="0" inputmode="numeric" data-lim="${c.id}" value="${c.maxShop>0?c.maxShop:''}" placeholder="None"></label>`:''}
       ${can('manageItems')?`<label class="phbtn">${c.photo?'Change photo':'+ Photo'}<input type="file" accept="image/*" data-photo="${c.id}" style="position:absolute;width:1px;height:1px;opacity:0"></label><button class="rmb ${catArm===c.id?'arm':''}" data-act="catrm" data-v="${c.id}">${catArm===c.id?'Tap to confirm':'Remove'}</button>`:''}
     </div></div></div>`).join('')||'<div class="empty small">No products match.</div>';
+  $('#ppager').innerHTML=pages>1?`<button class="pgb" data-act="ppg" data-v="-1" ${prodPage===0?'disabled':''} aria-label="Previous page">‹</button><span class="pgi">Page ${prodPage+1} of ${pages}<small>${wide?'Use the arrows or ← → keys':'Swipe or tap the arrows'}</small></span><button class="pgb" data-act="ppg" data-v="1" ${prodPage>=pages-1?'disabled':''} aria-label="Next page">›</button>`:'';
 }
 
 /* ---------- RENDER: TEAM ---------- */
@@ -802,7 +842,7 @@ function shareBox(t){
   return `<div class="invcard"><div class="invhead">Link for <b>${invWho(x)}</b> · ${ROLE[x.role]} · made ${hm(x.at)}</div>
   <div class="linkbox"><input id="invurl" readonly value="${esc(inviteURL(t))}"><button class="sbtn" data-act="copyinv">Copy</button></div>
   <div class="shr"><button class="sbtn full" data-act="shareinv" data-v="${t}">Share…</button><button class="sbtn" data-act="shwa" data-v="${t}">WhatsApp</button><button class="sbtn" data-act="shteams" data-v="${t}">Teams</button>
-  <a class="sbtn" href="mailto:?subject=${encodeURIComponent('Your Replen app invite')}&body=${encodeURIComponent(shareMsg(x)+' '+inviteURL(t))}">Email</a><a class="sbtn" href="sms:?&body=${encodeURIComponent(shareMsg(x)+' '+inviteURL(t))}">Text message</a></div>
+  <button class="sbtn" data-act="shemail" data-v="${t}">Email</button><a class="sbtn" href="sms:?&body=${encodeURIComponent(shareMsg(x)+' '+inviteURL(t))}">Text message</a></div>
   <div class="tip" style="margin-top:8px">This link makes one account and can be opened twice. If it expires or is used up, tap <b>New link</b> – the old link then stops working.</div></div>`;
 }
 function memberRow(x){
@@ -1015,6 +1055,7 @@ document.addEventListener('click',async e=>{
     case 'products':catArm=null;view='products';render();window.scrollTo(0,0);break;
     case 'pdone':view='stats';render();window.scrollTo(0,0);toast('Products saved');break;
     case 'pg':turnPage(+v);break;
+    case 'ppg':turnProdPage(+v);break;
     case 'oos':{const c=items.find(x=>x.id===v);if(!c)break;try{await updateDoc(doc(db,'items',v),{oos:!c.oos,oosBy:prof.name,oosAt:Date.now()});toast(c.oos?`${c.name} is back in stock`:`${c.name} marked out of stock`)}catch(err){oops(err)}break}
     case 'catrm':
       if(catArm===v){catArm=null;const c=items.find(x=>x.id===v);try{await deleteDoc(doc(db,'items',v));toast(`${c?c.name:'Item'} removed`)}catch(err){oops(err)}}
@@ -1024,6 +1065,7 @@ document.addEventListener('click',async e=>{
       const n=val('newcat2');if(!n)return;if(itemByName(n))return toast('That item is already on the list',1);
       try{await setDoc(doc(collection(db,'items')),{name:n.slice(0,80),order:(items.length?Math.min(...items.map(x=>x.order??0)):0)-1,oos:false});$('#newcat2').value='';toast(`${n} added`)}catch(err){oops(err)}break}
     case 'gopost':{const pb=document.querySelector('#lines');if(pb)window.scrollTo({top:pb.getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});break}
+    case 'help':closeSheet();startTour();break;
     case 'hist':if(can('viewHistory'))openHistory();break;
     case 'install':{
       if(deferredPrompt){deferredPrompt.prompt();try{const c=await deferredPrompt.userChoice;if(c&&c.outcome==='accepted')toast('Replen added to your home screen')}catch(err){}deferredPrompt=null;break}
@@ -1059,6 +1101,24 @@ document.addEventListener('click',async e=>{
     case 'copyinv':{const el=$('#invurl'),url=el.value;const fb=()=>{el.select();try{document.execCommand('copy');toast('Link copied')}catch(err){toast('Press and hold the link to copy it')}};try{navigator.clipboard.writeText(url).then(()=>toast('Link copied'),fb)}catch(err){fb()}break}
     case 'showinv':lastInvite=v;renderTeam();setTimeout(()=>{const e=$('#invurl');e&&e.scrollIntoView({block:'center'})},50);break;
     case 'shareinv':{const x=invites.find(y=>y.token===v);if(!x)break;if(navigator.share)navigator.share({title:'Replen invite',text:shareMsg(x),url:inviteURL(v)}).catch(()=>{});else toast('Sharing isn\'t available here – use Copy',1);break}
+    case 'shemail':{
+      const x=invites.find(y=>y.token===v);if(!x)break;
+      const sub='Your Replen app invite',body=shareMsg(x)+'\n\n'+inviteURL(v),E=encodeURIComponent;
+      $('#sheetbox').innerHTML=`<h3>Send the invite by email</h3><div class="tip">Choose the email you use. A new email opens with the invite already written – just add their address and send.</div>
+        <div class="emailopts">
+          <a class="sbtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&su=${E(sub)}&body=${E(body)}">Gmail</a>
+          <a class="sbtn" target="_blank" rel="noopener" href="https://outlook.office.com/mail/deeplink/compose?subject=${E(sub)}&body=${E(body)}">Outlook (work account)</a>
+          <a class="sbtn" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?subject=${E(sub)}&body=${E(body)}">Outlook.com / Hotmail</a>
+          <a class="sbtn" href="mailto:?subject=${E(sub)}&body=${E(body)}">Email app on this device</a>
+          <button class="sbtn full" data-act="copyemail" data-v="${v}">Copy the invite message</button>
+        </div>
+        <div class="tip" style="margin-top:10px">Nothing opens? Tap <b>Copy the invite message</b> and paste it into any email.</div>
+        <button class="btn ghost block" data-act="closesheet">Close</button>`;
+      $('#sheet').classList.add('show');break}
+    case 'copyemail':{
+      const x=invites.find(y=>y.token===v);if(!x)break;const txt=shareMsg(x)+'\n\n'+inviteURL(v);
+      const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Invite message copied – paste it into your email')}catch(e){toast('Copy failed – use the Copy button next to the link',1)}ta.remove()};
+      try{navigator.clipboard.writeText(txt).then(()=>toast('Invite message copied – paste it into your email'),fb)}catch(e){fb()}break}
     case 'shwa':{const x=invites.find(y=>y.token===v);if(!x)break;const txt=encodeURIComponent(shareMsg(x)+' '+inviteURL(v));const t0=Date.now();location.href='whatsapp://send?text='+txt;setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500)location.href='https://api.whatsapp.com/send?text='+txt},1200);break}
     case 'shteams':{const x=invites.find(y=>y.token===v);if(!x)break;if(navigator.share){navigator.share({title:'Replen invite',text:shareMsg(x),url:inviteURL(v)}).catch(()=>{});toast('Choose Teams from the list')}else{try{navigator.clipboard.writeText(shareMsg(x)+' '+inviteURL(v))}catch(err){}toast('Link copied – paste it into Teams');setTimeout(()=>{location.href='msteams://'},600)}break}
     case 'cancelinv':try{await updateDoc(doc(db,'invites',v),{cancelled:true});if(lastInvite===v)lastInvite=null;toast('Invite cancelled')}catch(err){oops(err)}break;
@@ -1081,6 +1141,61 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='note'){D().note=e.target.value;if(!editing)saveDraft();return}if(e.target.id==='locother'){const d=D();d.loc=e.target.value.trim().slice(0,60)||'Other';if(!editing)saveDraft();return}if(e.target.classList.contains('qty')){const i=+e.target.dataset.i,d=D(),lim=limitFor(d,d.items[i].name);if(lim&&(+e.target.value||0)>lim){e.target.value=lim;toast(`Max ${lim} units to ${LIMIT_LOC}`,1)}d.items[i].qty=e.target.value;if(!editing)saveDraft()}});
 document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.lim;if(!id)return;const n=parseInt(e.target.value)||0;const c=items.find(x=>x.id===id);try{await updateDoc(doc(db,'items',id),{maxShop:n>0?Math.min(n,999):null});toast(n>0?`${c?c.name:'Item'}: max ${n} units to ${LIMIT_LOC}`:`${c?c.name:'Item'}: no limit`)}catch(err){oops(err)}});
+
+/* ---------- FIRST-TIME TOUR ---------- */
+let tourOn=false,tourI=0,tourSteps=[];
+function goView(v){if(view!==v){editCat=false;editing=null;editDraft=null;view=v;render();window.scrollTo(0,0)}}
+function buildTour(){
+  const mgr=prof&&prof.role!=='staff';
+  const T=[
+    {t:'Welcome to Replen 👋',x:'A quick 1-minute tour of how to ask for stock and deliver it. Tap Next.'},
+    {v:'board',sel:'nav [data-v="new"]',t:'Ask for stock',x:'Tap New replen whenever the floor needs something brought up.'},
+    {v:'new',sel:'#locbox',t:'1 · Where is it going?',x:'Pick the place it needs delivering to. Choose Other to type somewhere else.'},
+    {v:'new',sel:'.nright',t:'2 · Pick the products',x:'Tap a product to add it. Use the ‹ › arrows (or swipe) for more pages, or search by name.'},
+    {v:'new',sel:'#lines',t:'3 · Choose how much',x:'Each product you add appears here. Pick Units, Small Black Bag or Large Black Bag, then the amount.'},
+    {v:'new',sel:'#lines',t:'4 · Post it',x:'Add a note or mark it Urgent if you need to, then tap Post replen. Everyone sees it straight away.'},
+    {v:'board',sel:'.boardchips',t:'The Board',x:mgr?'Every replen, live. Active = not delivered yet · Unfinished = not started · Preparing / On the way = being handled · Done = delivered today.':'Every replen, live. Active = everything not delivered yet. On the way = being brought up now.'},
+    {v:'board',sel:'.card .acts',alt:'.boardchips',t:'Update as you go',x:'On a replen, tap Start preparing → On the way → Delivered. Made a mistake? Tap Undo.'},
+  ];
+  if(mgr){
+    if(can('viewHistory'))T.push({v:'board',sel:'#hist',t:'History',x:"See today's replens and download any month as a spreadsheet."});
+    if(showMgr())T.push({v:'board',sel:'nav [data-v="stats"]',t:'Manager',x:"Today's stats, and Manage products: add products, set out of stock, Shop Floor limits and photos."});
+    if(showTeam())T.push({v:'board',sel:'nav [data-v="team"]',t:'Team',x:'Invite people with a one-time link and choose what they can do.'});
+  }
+  T.push({v:'board',sel:'#helpbtn',t:"That's it!",x:'Tap ? any time to see this tour again.',last:true});
+  return T;
+}
+function startTour(){if(screen!=='app')return;tourSteps=buildTour();tourI=0;tourOn=true;$('#tour').style.display='';document.body.classList.add('touring');showStep()}
+function endTour(){tourOn=false;$('#tour').style.display='none';document.body.classList.remove('touring');try{localStorage.setItem('replen-tour-'+authUser.uid,'1')}catch(e){}goView('board')}
+function showStep(){
+  const st=tourSteps[tourI];if(!st)return endTour();
+  if(st.v)goView(st.v);
+  $('.t-step').textContent=`${tourI+1} of ${tourSteps.length}`;$('.t-title').textContent=st.t;$('.t-text').textContent=st.x;
+  $('.t-back').style.visibility=tourI?'visible':'hidden';$('.t-next').textContent=st.last?'Finish':'Next';
+  let el=st.sel&&document.querySelector(st.sel);if((!el||!el.offsetParent)&&st.alt)el=document.querySelector(st.alt);
+  if(el&&!el.offsetParent&&el.id!=='helpbtn')el=null;
+  if(el){const r=el.getBoundingClientRect();if(r.top<80||r.bottom>window.innerHeight-90)el.scrollIntoView({block:'center'})}
+  setTimeout(()=>placeTour(el),el?260:0);
+}
+function placeTour(el){
+  const hole=$('.t-hole'),card=$('.t-card'),W=window.innerWidth,H=window.innerHeight,pad=8;
+  card.style.visibility='hidden';card.style.left='0px';card.style.top='0px';
+  if(!el){hole.style.cssText='left:50%;top:50%;width:0;height:0';card.style.left=Math.max(12,(W-card.offsetWidth)/2)+'px';card.style.top=Math.max(80,(H-card.offsetHeight)/2)+'px';card.style.visibility='visible';return}
+  const r=el.getBoundingClientRect();
+  const x=Math.max(4,r.left-pad),y=Math.max(4,r.top-pad),w=Math.min(W-8,r.width+pad*2),h=Math.min(H-8,r.height+pad*2);
+  hole.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  const cw=card.offsetWidth,ch=card.offsetHeight;let cx,cy;
+  if(y+h+12+ch<=H-10){cy=y+h+12;cx=Math.min(Math.max(12,r.left+r.width/2-cw/2),W-cw-12)}
+  else if(y-ch-12>=10){cy=y-ch-12;cx=Math.min(Math.max(12,r.left+r.width/2-cw/2),W-cw-12)}
+  else if(x-cw-16>=8){cx=x-cw-16;cy=Math.max(10,Math.min(H-ch-10,y+20))}
+  else if(W-(x+w)-cw-16>=8){cx=x+w+16;cy=Math.max(10,Math.min(H-ch-10,y+20))}
+  else{cx=Math.max(12,(W-cw)/2);cy=Math.max(10,H-ch-90)}
+  card.style.left=cx+'px';card.style.top=cy+'px';card.style.visibility='visible';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(!b)return;e.stopPropagation();const a=b.dataset.tour;
+  if(a==='skip')endTour();else if(a==='back'){tourI=Math.max(0,tourI-1);showStep()}else{if(tourI>=tourSteps.length-1)endTour();else{tourI++;showStep()}}},true);
+document.addEventListener('keydown',e=>{if(!tourOn)return;if(e.key==='Escape')endTour();else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(tourI>=tourSteps.length-1)endTour();else{tourI++;showStep()}}else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();tourI=Math.max(0,tourI-1);showStep()}},true);
+window.addEventListener('resize',()=>{if(tourOn)showStep()});
 const standalone=()=>window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(!standalone())$('#inst').style.display='';
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!standalone())$('#inst').style.display=''});
