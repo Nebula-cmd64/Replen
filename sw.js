@@ -19,12 +19,8 @@ self.addEventListener('notificationclick', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'Replen', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    const open = list.find(c => c.visibilityState === 'visible' && c.url.startsWith(self.registration.scope));
-    // If Replen is open on screen it already shows its own pop-up, so don't double up.
-    // (iPhones must always show one, or they stop delivering notifications.)
-    const iOS = /iPhone|iPad|iPod|Macintosh/.test(self.navigator.userAgent) && /Safari/.test(self.navigator.userAgent) && !/Chrome|CriOS|Android/.test(self.navigator.userAgent);
-    if (open && !iOS) return;
+  e.waitUntil(Promise.resolve().then(() => {
+    // Always show it – also while Replen is open on screen
     return self.registration.showNotification(d.title || 'Replen', {
       body: d.body || '', tag: d.tag || 'replen', renotify: true,
       icon: 'icon-192.png', badge: 'icon-192.png', vibrate: [120, 60, 120],
