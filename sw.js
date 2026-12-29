@@ -1,6 +1,9 @@
 // Service worker: lets phones install Replen to the home screen and shows its notifications.
 // It does not cache anything, so everyone always gets the latest version.
+const SW_VERSION = '2.15';
 self.addEventListener('install', () => self.skipWaiting());
+// The app asks which version is running (used by the notification check)
+self.addEventListener('message', e => { if (e.data === 'replen-sw-version' && e.ports[0]) e.ports[0].postMessage(SW_VERSION); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
